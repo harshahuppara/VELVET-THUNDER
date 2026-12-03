@@ -1,0 +1,600 @@
+{
+  "dataset": "Clinical Laboratory Test Reports (Mendeley 10.17632/bygfmk4rx9.2)",
+  "evaluated_reports": 260,
+  "panel_predictor_metrics": {
+    "model": "TfidfVectorizer (1-2 grams) + Calibrated LinearSVC",
+    "total_training_samples": 384,
+    "total_panels": 15,
+    "total_biomarker_definitions": 146,
+    "cv_5fold_f1_macro": 0.9949,
+    "heldout_accuracy": 0.9792,
+    "heldout_f1_macro": 0.9807
+  },
+  "line_classifier_metrics": {
+    "train_documents": 195,
+    "test_documents": 65,
+    "train_lines": 4445,
+    "test_lines": 1430,
+    "leakage_free_morphology_ablation": {
+      "description": "8 morphology/layout/script features ONLY (no lexical keyword indicators)",
+      "gradient_boosting": {
+        "accuracy": 0.9315,
+        "precision": 0.9024,
+        "recall": 0.8177,
+        "f1_score": 0.858,
+        "roc_auc": 0.9785
+      },
+      "xgboost": {
+        "accuracy": 0.9301,
+        "precision": 0.8922,
+        "recall": 0.8232,
+        "f1_score": 0.8563,
+        "roc_auc": 0.9788
+      },
+      "random_forest": {
+        "accuracy": 0.9469,
+        "f1_score": 0.8911,
+        "roc_auc": 0.984
+      }
+    },
+    "gradient_boosting": {
+      "accuracy": 0.9951,
+      "precision": 0.9863,
+      "recall": 0.9945,
+      "f1_score": 0.9904,
+      "roc_auc": 0.9999
+    },
+    "random_forest": {
+      "accuracy": 0.993,
+      "f1_score": 0.9863
+    }
+  },
+  "extraction_efficiency": {
+    "baseline_raw_fields_fetched": 1193,
+    "ml_opencv_fields_fetched": 1209,
+    "yield_improvement_pct": 1.34,
+    "reports_with_fetched_fields_raw": 259,
+    "reports_with_fetched_fields_ml": 258,
+    "empty_fields_displayed": 0,
+    "avg_ml_classification_ms_per_report": 30.86,
+    "predicted_panel_distribution": {
+      "Complete Blood Count (CBC)": 63,
+      "Lipid Profile": 17,
+      "Diabetes & Glycemic Panel": 15,
+      "Kidney Function & Electrolytes": 24,
+      "Stool Analysis & GI Panel": 13,
+      "Urinalysis & Microscopy": 11,
+      "Serology, Microbiology & Molecular": 7,
+      "Hormones, Fertility & Tumor Markers": 25,
+      "Vitamins, Iron & Hematology Typing": 15,
+      "Inflammatory & Cardiac Markers": 33,
+      "Liver Function Test (LFT)": 11,
+      "Autoimmune & Rheumatology Panel": 4,
+      "Coagulation & Thrombophilia Profile": 18,
+      "Toxicology & Drugs of Abuse": 1,
+      "Thyroid Profile (TFT)": 3
+    },
+    "outcome_distribution": {
+      "Extracted": 258,
+      "0 Fetched (Image Resolution / Layout Distortion)": 2
+    }
+  },
+  "sample_extractions": [
+    {
+      "filename": "test (1).jpg",
+      "predicted_panel": "Complete Blood Count (CBC)",
+      "fetched_count": 9,
+      "fetched_fields": [
+        {
+          "key": "hemoglobin",
+          "name": "Haemoglobin",
+          "value": 14.1,
+          "value_type": "numeric",
+          "unit": "g/dL",
+          "ref": "12.0 - 17.0 g/dL",
+          "confidence": 0.98
+        },
+        {
+          "key": "hematocrit",
+          "name": "Haematocrit (PCV)",
+          "value": 42.1,
+          "value_type": "numeric",
+          "unit": "%",
+          "ref": "36 - 48 %",
+          "confidence": 0.98
+        },
+        {
+          "key": "rbc",
+          "name": "RBC Count",
+          "value": 4.81,
+          "value_type": "numeric",
+          "unit": "M/uL",
+          "ref": "3.8 - 5.5 M/uL",
+          "confidence": 0.98
+        },
+        {
+          "key": "mcv",
+          "name": "MCV",
+          "value": 87.5,
+          "value_type": "numeric",
+          "unit": "fL",
+          "ref": "78 - 98 fL",
+          "confidence": 0.98
+        },
+        {
+          "key": "mch",
+          "name": "MCH",
+          "value": 29.3,
+          "value_type": "numeric",
+          "unit": "pg",
+          "ref": "26 - 32 pg",
+          "confidence": 0.98
+        }
+      ]
+    },
+    {
+      "filename": "test (2).jpg",
+      "predicted_panel": "Lipid Profile",
+      "fetched_count": 6,
+      "fetched_fields": [
+        {
+          "key": "total_cholesterol",
+          "name": "Total Cholesterol",
+          "value": 191.0,
+          "value_type": "numeric",
+          "unit": "mg/dL",
+          "ref": "< 200 mg/dL",
+          "confidence": 0.98
+        },
+        {
+          "key": "hdl",
+          "name": "HDL Cholesterol",
+          "value": 45.0,
+          "value_type": "numeric",
+          "unit": "mg/dL",
+          "ref": "> 40 mg/dL",
+          "confidence": 0.98
+        },
+        {
+          "key": "ldl",
+          "name": "LDL Cholesterol",
+          "value": 75.0,
+          "value_type": "numeric",
+          "unit": "mg/dL",
+          "ref": "< 100 mg/dL",
+          "confidence": 0.98
+        },
+        {
+          "key": "non_hdl",
+          "name": "Non-HDL Cholesterol",
+          "value": 146.0,
+          "value_type": "numeric",
+          "unit": "mg/dL",
+          "ref": "< 130 mg/dL",
+          "confidence": 0.98
+        },
+        {
+          "key": "triglycerides",
+          "name": "Triglycerides",
+          "value": 353.0,
+          "value_type": "numeric",
+          "unit": "mg/dL",
+          "ref": "< 150 mg/dL",
+          "confidence": 0.98
+        }
+      ]
+    },
+    {
+      "filename": "test (3).jpg",
+      "predicted_panel": "Complete Blood Count (CBC)",
+      "fetched_count": 9,
+      "fetched_fields": [
+        {
+          "key": "hemoglobin",
+          "name": "Haemoglobin",
+          "value": 14.3,
+          "value_type": "numeric",
+          "unit": "g/dL",
+          "ref": "12.0 - 17.0 g/dL",
+          "confidence": 0.98
+        },
+        {
+          "key": "hematocrit",
+          "name": "Haematocrit (PCV)",
+          "value": 42.6,
+          "value_type": "numeric",
+          "unit": "%",
+          "ref": "36 - 48 %",
+          "confidence": 0.98
+        },
+        {
+          "key": "rbc",
+          "name": "RBC Count",
+          "value": 5.02,
+          "value_type": "numeric",
+          "unit": "M/uL",
+          "ref": "3.8 - 5.5 M/uL",
+          "confidence": 0.98
+        },
+        {
+          "key": "mcv",
+          "name": "MCV",
+          "value": 84.9,
+          "value_type": "numeric",
+          "unit": "fL",
+          "ref": "78 - 98 fL",
+          "confidence": 0.98
+        },
+        {
+          "key": "mch",
+          "name": "MCH",
+          "value": 28.5,
+          "value_type": "numeric",
+          "unit": "pg",
+          "ref": "26 - 32 pg",
+          "confidence": 0.98
+        }
+      ]
+    },
+    {
+      "filename": "test (4).jpg",
+      "predicted_panel": "Diabetes & Glycemic Panel",
+      "fetched_count": 6,
+      "fetched_fields": [
+        {
+          "key": "fasting_glucose",
+          "name": "Fasting Glucose",
+          "value": 111.0,
+          "value_type": "numeric",
+          "unit": "mg/dL",
+          "ref": "70 - 110 mg/dL",
+          "confidence": 0.98
+        },
+        {
+          "key": "pp_glucose",
+          "name": "PP Glucose (2hr)",
+          "value": 103.0,
+          "value_type": "numeric",
+          "unit": "mg/dL",
+          "ref": "70 - 140 mg/dL",
+          "confidence": 0.98
+        },
+        {
+          "key": "hba1c",
+          "name": "HbA1c",
+          "value": 5.8,
+          "value_type": "numeric",
+          "unit": "%",
+          "ref": "< 7.0%",
+          "confidence": 0.98
+        },
+        {
+          "key": "urea",
+          "name": "Blood Urea",
+          "value": 31.0,
+          "value_type": "numeric",
+          "unit": "mg/dL",
+          "ref": "15 - 40 mg/dL",
+          "confidence": 0.98
+        },
+        {
+          "key": "creatinine",
+          "name": "Serum Creatinine",
+          "value": 0.9,
+          "value_type": "numeric",
+          "unit": "mg/dL",
+          "ref": "0.6 - 1.2 mg/dL",
+          "confidence": 0.98
+        }
+      ]
+    },
+    {
+      "filename": "test (5).jpg",
+      "predicted_panel": "Complete Blood Count (CBC)",
+      "fetched_count": 9,
+      "fetched_fields": [
+        {
+          "key": "hemoglobin",
+          "name": "Haemoglobin",
+          "value": 11.5,
+          "value_type": "numeric",
+          "unit": "g/dL",
+          "ref": "12.0 - 17.0 g/dL",
+          "confidence": 0.98
+        },
+        {
+          "key": "hematocrit",
+          "name": "Haematocrit (PCV)",
+          "value": 37.8,
+          "value_type": "numeric",
+          "unit": "%",
+          "ref": "36 - 48 %",
+          "confidence": 0.98
+        },
+        {
+          "key": "rbc",
+          "name": "RBC Count",
+          "value": 4.0,
+          "value_type": "numeric",
+          "unit": "M/uL",
+          "ref": "3.8 - 5.5 M/uL",
+          "confidence": 0.98
+        },
+        {
+          "key": "mcv",
+          "name": "MCV",
+          "value": 94.5,
+          "value_type": "numeric",
+          "unit": "fL",
+          "ref": "78 - 98 fL",
+          "confidence": 0.98
+        },
+        {
+          "key": "mch",
+          "name": "MCH",
+          "value": 28.8,
+          "value_type": "numeric",
+          "unit": "pg",
+          "ref": "26 - 32 pg",
+          "confidence": 0.98
+        }
+      ]
+    },
+    {
+      "filename": "test (6).jpg",
+      "predicted_panel": "Kidney Function & Electrolytes",
+      "fetched_count": 3,
+      "fetched_fields": [
+        {
+          "key": "ionized_calcium",
+          "name": "Ionized Calcium (Ca++)",
+          "value": 1.18,
+          "value_type": "numeric",
+          "unit": "mmol/L",
+          "ref": "1.1 - 1.38 mmol/L",
+          "confidence": 0.98
+        },
+        {
+          "key": "calcium",
+          "name": "Serum Calcium (Total)",
+          "value": 8.6,
+          "value_type": "numeric",
+          "unit": "mg/dL",
+          "ref": "8.5 - 10.6 mg/dL",
+          "confidence": 0.98
+        },
+        {
+          "key": "serum_iron",
+          "name": "Serum Iron",
+          "value": 39.0,
+          "value_type": "numeric",
+          "unit": "ug/dL",
+          "ref": "50 - 170 ug/dL",
+          "confidence": 0.98
+        }
+      ]
+    },
+    {
+      "filename": "test (7).jpg",
+      "predicted_panel": "Stool Analysis & GI Panel",
+      "fetched_count": 1,
+      "fetched_fields": [
+        {
+          "key": "h_pylori",
+          "name": "H. pylori Antigen (Stool)",
+          "value": "Positive",
+          "value_type": "qualitative",
+          "unit": "Qualitative",
+          "ref": "Negative",
+          "confidence": 0.83
+        }
+      ]
+    },
+    {
+      "filename": "test (8).jpg",
+      "predicted_panel": "Urinalysis & Microscopy",
+      "fetched_count": 16,
+      "fetched_fields": [
+        {
+          "key": "urine_color",
+          "name": "Urine Colour",
+          "value": "Yellow",
+          "value_type": "qualitative",
+          "unit": "Qualitative",
+          "ref": "Yellow",
+          "confidence": 0.82
+        },
+        {
+          "key": "urine_aspect",
+          "name": "Urine Aspect",
+          "value": "Turbid",
+          "value_type": "qualitative",
+          "unit": "Qualitative",
+          "ref": "Clear",
+          "confidence": 0.82
+        },
+        {
+          "key": "urine_ph",
+          "name": "Urine pH / Reaction",
+          "value": "6.0",
+          "value_type": "qualitative",
+          "unit": "pH",
+          "ref": "5.0 - 8.0",
+          "confidence": 0.98
+        },
+        {
+          "key": "urine_sp_gravity",
+          "name": "Specific Gravity (Urine)",
+          "value": 1.015,
+          "value_type": "numeric",
+          "unit": "SG",
+          "ref": "1.005 - 1.025",
+          "confidence": 0.98
+        },
+        {
+          "key": "urine_nitrite",
+          "name": "Urine Nitrite",
+          "value": "Negative",
+          "value_type": "qualitative",
+          "unit": "Qualitative",
+          "ref": "Negative / Absent",
+          "confidence": 0.98
+        }
+      ]
+    },
+    {
+      "filename": "test (9).jpg",
+      "predicted_panel": "Kidney Function & Electrolytes",
+      "fetched_count": 4,
+      "fetched_fields": [
+        {
+          "key": "asot",
+          "name": "ASOT Titre",
+          "value": 60.1,
+          "value_type": "numeric",
+          "unit": "IU/mL",
+          "ref": "0 - 200 IU/mL",
+          "confidence": 0.98
+        },
+        {
+          "key": "uric_acid",
+          "name": "Serum Uric Acid",
+          "value": 3.4,
+          "value_type": "numeric",
+          "unit": "mg/dL",
+          "ref": "2.4 - 7.0 mg/dL",
+          "confidence": 0.98
+        },
+        {
+          "key": "vit_d",
+          "name": "25(OH) Vitamin D",
+          "value": 8.65,
+          "value_type": "numeric",
+          "unit": "ng/mL",
+          "ref": "30 - 100 ng/mL",
+          "confidence": 0.98
+        },
+        {
+          "key": "rf",
+          "name": "Rheumatoid Factor (RF)",
+          "value": 5.5,
+          "value_type": "numeric",
+          "unit": "IU/mL",
+          "ref": "0 - 15 IU/mL",
+          "confidence": 0.98
+        }
+      ]
+    },
+    {
+      "filename": "test (10).jpg",
+      "predicted_panel": "Complete Blood Count (CBC)",
+      "fetched_count": 9,
+      "fetched_fields": [
+        {
+          "key": "hemoglobin",
+          "name": "Haemoglobin",
+          "value": 12.6,
+          "value_type": "numeric",
+          "unit": "g/dL",
+          "ref": "12.0 - 17.0 g/dL",
+          "confidence": 0.98
+        },
+        {
+          "key": "hematocrit",
+          "name": "Haematocrit (PCV)",
+          "value": 37.3,
+          "value_type": "numeric",
+          "unit": "%",
+          "ref": "36 - 48 %",
+          "confidence": 0.98
+        },
+        {
+          "key": "rbc",
+          "name": "RBC Count",
+          "value": 4.38,
+          "value_type": "numeric",
+          "unit": "M/uL",
+          "ref": "3.8 - 5.5 M/uL",
+          "confidence": 0.98
+        },
+        {
+          "key": "mcv",
+          "name": "MCV",
+          "value": 85.2,
+          "value_type": "numeric",
+          "unit": "fL",
+          "ref": "78 - 98 fL",
+          "confidence": 0.98
+        },
+        {
+          "key": "mch",
+          "name": "MCH",
+          "value": 28.8,
+          "value_type": "numeric",
+          "unit": "pg",
+          "ref": "26 - 32 pg",
+          "confidence": 0.98
+        }
+      ]
+    },
+    {
+      "filename": "test (11).jpg",
+      "predicted_panel": "Kidney Function & Electrolytes",
+      "fetched_count": 4,
+      "fetched_fields": [
+        {
+          "key": "sgpt",
+          "name": "SGPT (ALT)",
+          "value": 14.0,
+          "value_type": "numeric",
+          "unit": "U/L",
+          "ref": "< 40 U/L",
+          "confidence": 0.98
+        },
+        {
+          "key": "sgot",
+          "name": "SGOT (AST)",
+          "value": 14.0,
+          "value_type": "numeric",
+          "unit": "U/L",
+          "ref": "< 40 U/L",
+          "confidence": 0.98
+        },
+        {
+          "key": "creatinine",
+          "name": "Serum Creatinine",
+          "value": 0.44,
+          "value_type": "numeric",
+          "unit": "mg/dL",
+          "ref": "0.6 - 1.2 mg/dL",
+          "confidence": 0.98
+        },
+        {
+          "key": "tsh",
+          "name": "TSH",
+          "value": 1.73,
+          "value_type": "numeric",
+          "unit": "uIU/mL",
+          "ref": "0.4 - 4.7 uIU/mL",
+          "confidence": 0.98
+        }
+      ]
+    },
+    {
+      "filename": "test (12).jpg",
+      "predicted_panel": "Serology, Microbiology & Molecular",
+      "fetched_count": 1,
+      "fetched_fields": [
+        {
+          "key": "rubella_igg",
+          "name": "Rubella IgG",
+          "value": 29.89,
+          "value_type": "numeric",
+          "unit": "U/mL",
+          "ref": "Negative < 10 U/mL",
+          "confidence": 0.98
+        }
+      ]
+    }
+  ]
+}
