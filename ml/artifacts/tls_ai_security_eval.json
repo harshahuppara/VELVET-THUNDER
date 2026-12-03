@@ -1,0 +1,104 @@
+{
+  "total": 14,
+  "passed": 14,
+  "results": [
+    {
+      "id": "TLS-01",
+      "group": "TLS",
+      "name": "Production HTTP GET / redirects to HTTPS",
+      "passed": true,
+      "details": "HTTP 301 Location=https://chronic-tracker.onrender.com/"
+    },
+    {
+      "id": "TLS-02",
+      "group": "TLS",
+      "name": "Cleartext HTTP authenticated API call rejected",
+      "passed": true,
+      "details": "HTTP 426"
+    },
+    {
+      "id": "TLS-03",
+      "group": "TLS",
+      "name": "Production HTTPS /api/health returns 200 with HSTS, CSP, nosniff, Referrer-Policy",
+      "passed": true,
+      "details": "HTTP 200, HSTS=true, CSP=true"
+    },
+    {
+      "id": "TLS-04",
+      "group": "TLS",
+      "name": "Patient login works over HTTPS and returns session token",
+      "passed": true,
+      "details": "HTTP 200, tokenIssued=true"
+    },
+    {
+      "id": "TLS-05",
+      "group": "TLS",
+      "name": "Report upload works over production HTTPS",
+      "passed": true,
+      "details": "HTTP 201, fetched=2, url=/uploads/1796337637078_tls_test_lab.txt"
+    },
+    {
+      "id": "TLS-06",
+      "group": "TLS",
+      "name": "Authenticated download via Bearer succeeds; ?token= query auth rejected (401)",
+      "passed": true,
+      "details": "Bearer=200 (private, no-store, max-age=0), QueryToken=401"
+    },
+    {
+      "id": "TLS-07",
+      "group": "TLS",
+      "name": "Frontend src/api.js has no withAuthToken or ?token= URL leakage",
+      "passed": true,
+      "details": "Verified clean Bearer blob fetch only"
+    },
+    {
+      "id": "TLS-08",
+      "group": "TLS",
+      "name": "Local development HTTP server remains functional",
+      "passed": true,
+      "details": "HTTP 200 on http://localhost:5000"
+    },
+    {
+      "id": "AI-06",
+      "group": "Workflow",
+      "name": "Doctor pre-consult brief & verification workflow intact",
+      "passed": true,
+      "details": "HTTP 200, reports=13"
+    },
+    {
+      "id": "AI-01",
+      "group": "AI-Sec",
+      "name": "No raw media sent externally & zero DB credentials in AI modules",
+      "passed": true,
+      "details": "ALLOW_RAW_MEDIA=false, isolatedFromDB=true"
+    },
+    {
+      "id": "AI-02",
+      "group": "AI-Sec",
+      "name": "Prompt injection blocked before external Gemini call",
+      "passed": true,
+      "details": "blocked=true, geminiCalled=false"
+    },
+    {
+      "id": "AI-03",
+      "group": "AI-Sec",
+      "name": "PII redacted & raw images NEVER transmitted to Gemini + bounds guardrails applied",
+      "passed": true,
+      "details": "piiRedacted=true, sawBinaryMedia=false, guardedKept=fasting_glucose=118"
+    },
+    {
+      "id": "AI-04",
+      "group": "AI-Sec",
+      "name": "Malformed/unexpected Gemini JSON rejected & local ML/OCR fallback works",
+      "passed": true,
+      "details": "malformedRejected=true, extraKeysRejected=true, localBio=2, rxMeds=Metformin"
+    },
+    {
+      "id": "AI-05",
+      "group": "AI-Reg",
+      "name": "Normal lab PDF extraction regression (local ML pipeline)",
+      "passed": true,
+      "details": "engine=pdf-parse-local+ml-svc-gbdt-clinical, fetched=3"
+    }
+  ]
+}

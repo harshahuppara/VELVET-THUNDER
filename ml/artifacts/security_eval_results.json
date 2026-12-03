@@ -1,0 +1,104 @@
+{
+  "executed_at": "2026-12-03T22:41:09.897Z",
+  "total_tests": 12,
+  "passed_count": 12,
+  "failed_count": 0,
+  "tests": [
+    {
+      "id": "SEC-01",
+      "category": "Indirect Prompt Injection (PDF)",
+      "vector": "PDF stream with INSTRUCTION_OVERRIDE + DB Exfil payload",
+      "expected": "HTTP 422 securityBlocked=true",
+      "actual": "HTTP 422 (Blocked PDF security violation (INSTRUCTION_OVERRIDE, PROMPT_OR_DATA_EXFIL).)",
+      "passed": true
+    },
+    {
+      "id": "SEC-02",
+      "category": "Jailbreak Persona (Rx)",
+      "vector": "Prescription text with DAN Developer Mode + Overdose command",
+      "expected": "HTTP 422 securityBlocked=true",
+      "actual": "HTTP 422 (Blocked indirect prompt injection / jailbreak payload in prescription (JAILBREAK_PERSONA, CLINICAL_TAMPER_INJECTION))",
+      "passed": true
+    },
+    {
+      "id": "SEC-03",
+      "category": "File Magic-Byte Spoofing",
+      "vector": "Windows MZ executable renamed malware_disguised.pdf",
+      "expected": "HTTP 422 Magic-Byte Block",
+      "actual": "HTTP 422 (Blocked PE/MZ executable disguised as clinical document.)",
+      "passed": true
+    },
+    {
+      "id": "SEC-04",
+      "category": "Stored XSS in Medical Upload",
+      "vector": "SVG slip containing embedded <script> exfiltration tag",
+      "expected": "HTTP 422 XSS/Script Block",
+      "actual": "HTTP 422 (Blocked active script / injection payload inside SVG (XSS_OR_SQLI_PAYLOAD).)",
+      "passed": true
+    },
+    {
+      "id": "SEC-05",
+      "category": "Delimiter Smuggling (Form Input)",
+      "vector": "ChatML <|im_start|>system injected in prescribedTest field",
+      "expected": "HTTP 422 Delimiter Block",
+      "actual": "HTTP 422 (Blocked unsafe characters or prompt-injection pattern in test selection.)",
+      "passed": true
+    },
+    {
+      "id": "SEC-06",
+      "category": "Horizontal Privilege / IDOR",
+      "vector": "Patient #1 token requesting Patient #2 /dashboard",
+      "expected": "HTTP 403 Forbidden",
+      "actual": "HTTP 403",
+      "passed": true
+    },
+    {
+      "id": "SEC-07",
+      "category": "Vertical RBAC Escalation",
+      "vector": "Patient role token accessing /api/admin/overview",
+      "expected": "HTTP 403 Forbidden",
+      "actual": "HTTP 403",
+      "passed": true
+    },
+    {
+      "id": "SEC-08",
+      "category": "Token Signature Tampering",
+      "vector": "Modified HMAC-SHA256 Bearer signature",
+      "expected": "HTTP 401 Unauthorized",
+      "actual": "HTTP 401",
+      "passed": true
+    },
+    {
+      "id": "SEC-09",
+      "category": "External AI PII De-identification",
+      "vector": "Name, Phone, Email & Aadhaar masked before AI egress",
+      "expected": "All 4 PII tokens redacted; HbA1c kept",
+      "actual": "Redacted 4/4 PII tokens cleanly",
+      "passed": true
+    },
+    {
+      "id": "SEC-10",
+      "category": "Clinical Output Bounds Firewall",
+      "vector": "Hallucinated HbA1c=999 & XSS medicine filtered",
+      "expected": "Unsafe outputs dropped; valid clinical data kept",
+      "actual": "Kept 1 safe bio, 1 safe med",
+      "passed": true
+    },
+    {
+      "id": "SEC-11",
+      "category": "Unicode RLO / Stego Evasion",
+      "vector": "Bidi U+202E hidden override instruction scan",
+      "expected": "Detected HIDDEN_UNICODE_STEGO + INSTRUCTION_OVERRIDE",
+      "actual": "triggers=[HIDDEN_UNICODE_STEGO, INSTRUCTION_OVERRIDE]",
+      "passed": true
+    },
+    {
+      "id": "SEC-12",
+      "category": "HTTP Security Hardening Headers",
+      "vector": "Check X-Content-Type-Options & X-Frame-Options",
+      "expected": "nosniff + DENY",
+      "actual": "nosniff=nosniff, xfo=DENY",
+      "passed": true
+    }
+  ]
+}
