@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="540" viewBox="0 0 700 540">
+    <rect width="700" height="540" fill="#ffffff"/>
+    <rect x="0" y="0" width="700" height="86" fill="#0f2942"/>
+    <text x="40" y="40" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#ffffff">SHIVAMOGGA DIAGNOSTIC &amp; PATHOLOGY LAB</text>
+    <text x="40" y="64" font-family="Arial, sans-serif" font-size="12" fill="#94a3b8">NABL Accredited | ICMR-Aligned Chronic Care Partner Report</text>
+    <rect x="40" y="106" width="620" height="62" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="56" y="132" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f172a">Patient: Rishith Sharma (Age 44, M)</text>
+    <text x="56" y="154" font-family="Arial, sans-serif" font-size="12" fill="#475569">Report Date: 2026-11-18 | Verified Clinical Specimen</text>
+    <text x="42" y="196" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#334155">TEST PARAMETER</text>
+    <text x="310" y="196" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#334155">RESULT</text>
+    <text x="470" y="196" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#334155">REFERENCE</text>
+    
+      <rect x="40" y="210" width="620" height="44" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+      <text x="58" y="237" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f172a">HbA1c (Glycated Hemoglobin)</text>
+      <text x="310" y="237" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f766e">7.2 %</text>
+      <text x="470" y="237" font-family="Arial, sans-serif" font-size="12" fill="#475569">ICMR Ref: < 7.0%</text>
+    
+      <rect x="40" y="264" width="620" height="44" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+      <text x="58" y="291" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f172a">Fasting Plasma Glucose</text>
+      <text x="310" y="291" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f766e">126 mg/dL</text>
+      <text x="470" y="291" font-family="Arial, sans-serif" font-size="12" fill="#475569">ICMR Ref: 70 - 99 mg/dL</text>
+    
+      <rect x="40" y="318" width="620" height="44" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+      <text x="58" y="345" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f172a">Post-Prandial (PP) Glucose</text>
+      <text x="310" y="345" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f766e">168 mg/dL</text>
+      <text x="470" y="345" font-family="Arial, sans-serif" font-size="12" fill="#475569">ICMR Ref: < 140 mg/dL</text>
+    
+      <rect x="40" y="372" width="620" height="44" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+      <text x="58" y="399" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f172a">LDL Cholesterol</text>
+      <text x="310" y="399" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f766e">142 mg/dL</text>
+      <text x="470" y="399" font-family="Arial, sans-serif" font-size="12" fill="#475569">ICMR Ref: < 100 mg/dL</text>
+    
+    <text x="40" y="505" font-family="Arial, sans-serif" font-size="11" fill="#64748b">Electronically signed by Pathologist • Original Lab Slip Proof attached in CareSuite / Chronic Tracker</text>
+  </svg>
