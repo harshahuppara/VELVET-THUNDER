@@ -1,0 +1,1115 @@
+image,ground_truth,in_train_vocab,crnn_raw,crnn_refined,cer_raw_pct,cer_refined_pct,confidence,exact_match
+P0001.jpg,Nexcital,False,Moxvcal,Moxvcal,62.5,62.5,0.386,False
+P0002.jpg,Inderen,False,Arstron,Arstron,71.43,71.43,0.444,False
+P0003.jpg,Indever,True,Aradon,Aradon,100.0,100.0,0.304,False
+P0004.jpg,Losita,False,Deton,Deton,100.0,100.0,0.604,False
+P0005.jpg,Rivotril,True,Potal,Povital,62.5,62.5,0.395,False
+P0006.jpg,Asynta,True,Fltit,Fltit,83.33,83.33,0.472,False
+P0007.jpg,Napa,True,Nap,napa,25.0,0.0,0.622,True
+P0008.jpg,Econate,False,Emotet,Emotet,57.14,57.14,0.452,False
+P0009.jpg,Exeptim,False,Eepiin,Eepiin,42.86,42.86,0.387,False
+P0010.jpg,Napa,True,Napa,napa,0.0,0.0,0.897,True
+P0011.jpg,Kacin,True,Naxin,Naxin,40.0,40.0,0.412,False
+P0012.jpg,Lubilay,False,Coliax,Coliax,71.43,71.43,0.329,False
+P0013.jpg,T-Cef,False,Tabet,Tablet,60.0,80.0,0.691,False
+P0014.jpg,Algin,True,Algin,Algin,0.0,0.0,0.602,True
+P0015.jpg,Dexter,True,Dexter,Dexter,0.0,0.0,0.667,True
+P0016.jpg,Escilex,True,etil x,etil x,42.86,42.86,0.304,False
+P0017.jpg,Traxy 500,False,Fexn ex,Fexn ex,77.78,77.78,0.397,False
+P0018.jpg,Setra,False,Befoon,Befoon,100.0,100.0,0.352,False
+P0019.jpg,HPR DS,True,Algax,Algax,100.0,100.0,0.408,False
+P0020.jpg,palpitation,False,Oetrien,Oetrien,72.73,72.73,0.437,False
+P0021.jpg,Napa,True,Fecbroine,Fecbroine,225.0,225.0,0.252,False
+P0022.jpg,Kacin,True,Omiortin,Omiortin,120.0,120.0,0.503,False
+P0023.jpg,Zimax,True,Xinc b,xinc B,100.0,100.0,0.494,False
+P0024.jpg,Dexter,True,Emop,Emop,83.33,83.33,0.577,False
+P0025.jpg,Panied,False,Fmex,flemex,83.33,83.33,0.317,False
+P0026.jpg,Nimens,False,Rele,Regler,83.33,100.0,0.445,False
+P0027.jpg,Elija,False,Neurmal,Nurnal,100.0,100.0,0.684,False
+P0028.jpg,Comet,True,Eun,Eun,100.0,100.0,0.295,False
+P0029.jpg,bengel,False,Deet,Deet,66.67,66.67,0.717,False
+P0030.jpg,Relvis,False,Peget,Peget,83.33,83.33,0.318,False
+P0031.jpg,Medroxy,False,Reil,Reil,85.71,85.71,0.428,False
+P0032.jpg,myosit,False,Malbua,Malbua,83.33,83.33,0.389,False
+P0033.jpg,Furocef,True,morit,morit,85.71,85.71,0.425,False
+P0034.jpg,Torat,False,Frep,Frep,80.0,80.0,0.49,False
+P0035.jpg,Dextal,False,Toxe,Toxe,83.33,83.33,0.522,False
+P0036.jpg,Thyrox,True,Nortef,Nortef,100.0,100.0,0.416,False
+P0037.jpg,Voligel,False,Rexovin,Rexovin,100.0,100.0,0.448,False
+P0038.jpg,Sandin,False,Alet,Alect,83.33,83.33,0.453,False
+P0039.jpg,Paloxi,True,Emotin,Emotin,83.33,83.33,0.599,False
+P0040.jpg,Domin,True,Dooal,Dooal,60.0,60.0,0.386,False
+P0041.jpg,Sergel,True,Domin,domin,100.0,100.0,0.546,False
+P0042.jpg,HPR DS,True,Syp,syp,100.0,100.0,0.323,False
+P0043.jpg,Nitrofur,False,Cilox,Cilox,75.0,75.0,0.381,False
+P0044.jpg,Doxycap,True,molragil,molragil,100.0,100.0,0.384,False
+P0046.jpg,Omep,True,papu,papu,100.0,100.0,0.499,False
+P0047.jpg,Doxycap,True,Iijjn,Iijjn,100.0,100.0,0.401,False
+P0048.jpg,Robac,False,Dmrogef,Dmrogef,100.0,100.0,0.366,False
+P0049.jpg,Omep,True,Rollax,Rollax,125.0,125.0,0.542,False
+P0050.jpg,CORTAN,True,Oip,Oip,83.33,83.33,0.421,False
+P0051.jpg,VASCO,True,Dexvax,Dexa,120.0,100.0,0.488,False
+P0052.jpg,Losectil,False,Bolin,Bolin,75.0,75.0,0.477,False
+P0053.jpg,Paloxi,True,cildboen,cildboen,100.0,100.0,0.34,False
+P0054.jpg,Precabil,False,Aonoial,Aonoial,87.5,87.5,0.303,False
+P0055.jpg,Fougest,False,Ronitil,Ronitil,85.71,85.71,0.382,False
+P0056.jpg,Omep,True,Reugit,Reugit,150.0,150.0,0.363,False
+P0057.jpg,RUPIN,False,Boltalin,voltalin,120.0,120.0,0.535,False
+P0058.jpg,FEXO,True,Boin,Boin,100.0,100.0,0.464,False
+P0059.jpg,Omep,True,Fo,Fo,100.0,100.0,0.387,False
+P0060.jpg,Maxpro,True,Neronen,Neuroxen,116.67,116.67,0.532,False
+P0061.jpg,Sergel,True,vapron,vapron,100.0,100.0,0.437,False
+P0062.jpg,Disopan,False,Cefie,Cefim,100.0,100.0,0.331,False
+P0063.jpg,Indever,True,cepen,cepen,71.43,71.43,0.455,False
+P0064.jpg,N-MAX SO,False,nac b,nac b,62.5,62.5,0.45,False
+P0065.jpg,Sergel,True,mucef,mucef,83.33,83.33,0.335,False
+P0066.jpg,Domin,True,Cexefir,Cexefir,120.0,120.0,0.35,False
+P0067.jpg,Profenid Gel,False,Clcoil,Clcoil,83.33,83.33,0.35,False
+P0068.jpg,Rudi 120,False,FafcalaDs,FafcalaDs,112.5,112.5,0.211,False
+P0069.jpg,Sergel,True,Cilin,Cilin,100.0,100.0,0.385,False
+P0070.jpg,Indever 10,False,Deolis,Deolis,80.0,80.0,0.299,False
+P0071.jpg,Etorix,True,Feftias,Feftias,100.0,100.0,0.266,False
+P0072.jpg,Traxyl,True,Molti s,Molti s,116.67,116.67,0.261,False
+P0073.jpg,Apeelo,False,Foxax,Foxax,100.0,100.0,0.482,False
+P0074.jpg,myolax,True,Calbors,Calbo,116.67,83.33,0.282,False
+P0075.jpg,Tenocab,False,Mexe Ds,Mexe Ds,85.71,85.71,0.335,False
+P0076.jpg,Mixit,False,Tormil,Tormil,100.0,100.0,0.48,False
+P0077.jpg,Radifil,False,Elii,Elii,71.43,71.43,0.294,False
+P0078.jpg,Nervion,True,neeix,neeix,57.14,57.14,0.424,False
+P0079.jpg,Povital,True,toxio s,toxio s,71.43,71.43,0.273,False
+P0080.jpg,Napa,True,naxlax,naxlax,75.0,75.0,0.35,False
+P0081.jpg,Voligel,False,vilcad,vilcad,71.43,71.43,0.353,False
+P0082.jpg,Apeelo,False,Ailil,Ailil,66.67,66.67,0.299,False
+P0083.jpg,Radifil,False,Arldtil,Arlila,57.14,71.43,0.429,False
+P0084.jpg,Vonocab,True,Neuroil,Neurolin,100.0,100.0,0.59,False
+P0085.jpg,Thyrox,True,Torax,Torax,50.0,50.0,0.481,False
+P0086.jpg,Voligel,False,Nugil,Nugil,71.43,71.43,0.466,False
+P0087.jpg,Etorix,True,Esltrol,Esltrol,83.33,83.33,0.462,False
+P0088.jpg,Apeelo,False,Algelix,Algelix,66.67,66.67,0.358,False
+P0089.jpg,myolax,True,Alxgan,Alxgan,83.33,83.33,0.339,False
+P0090.jpg,Nervion,True,Nexroin,Neurolin,42.86,57.14,0.624,False
+P0091.jpg,Esahil,False,Detet,Detet,100.0,100.0,0.503,False
+P0092.jpg,Kinate,True,Rifil,Rifil,83.33,83.33,0.368,False
+P0093.jpg,Frulae,False,Filac,Filac,50.0,50.0,0.401,False
+P0094.jpg,Mixit,False,milgal,milgal,80.0,80.0,0.358,False
+P0095.jpg,Radifil,False,Rolin,Arlin,71.43,71.43,0.514,False
+P0096.jpg,Nervion,True,Nexrin,nervion,42.86,0.0,0.678,True
+P0097.jpg,Povital,True,Frnitil,Frnitil,57.14,57.14,0.426,False
+P0098.jpg,Fylox,True,Fexlax,Fexlax,60.0,60.0,0.466,False
+P0099.jpg,Vonocab,True,Neroel,Neroel,85.71,85.71,0.564,False
+P0100.jpg,Etorix,True,Estrox,Estrox,50.0,50.0,0.389,False
+P0101.jpg,Telmacal,True,Talumil,Talumil,62.5,62.5,0.479,False
+P0102.jpg,Rosu,True,Poxun,Poxun,75.0,75.0,0.383,False
+P0103.jpg,Apeelo,False,Aracin,Aracin,83.33,83.33,0.472,False
+P0104.jpg,Myolax,True,Bepgilin,Bepgilin,116.67,116.67,0.239,False
+P0105.jpg,Cora DX,False,Canao -0,Canao -0,71.43,71.43,0.267,False
+P0106.jpg,Vonocab,True,Deoaif,Deoaif,85.71,85.71,0.286,False
+P0107.jpg,Duloxen,False,colborin,colborin,71.43,71.43,0.48,False
+P0108.jpg,Fixocard,True,Fiasoril,Fiasoril,75.0,75.0,0.321,False
+P0109.jpg,Pregan,False,Fogin,Fogin,66.67,66.67,0.434,False
+P0110.jpg,Emep,True,Emep,Emep,0.0,0.0,0.536,True
+P0111.jpg,myotax,False,moptaon,moptaon,66.67,66.67,0.318,False
+P0112.jpg,Napronex,True,Nepronps,Nepronps,37.5,37.5,0.491,False
+P0113.jpg,Avloclav,True,Aialin,amilin,75.0,75.0,0.305,False
+P0114.jpg,Klobid,False,vilbtit,vilbtit,83.33,83.33,0.472,False
+P0115.jpg,Montelon,True,Moltalin,voltalin,37.5,50.0,0.641,False
+P0116.jpg,Vonocab,True,Norool,Norsol,71.43,85.71,0.488,False
+P0117.jpg,Napa,True,Napa,napa,0.0,0.0,0.765,True
+P0118.jpg,Esohil,True,Eeetit,Eeetit,66.67,66.67,0.455,False
+P0119.jpg,Vonocab,True,Monoal,Menoral,42.86,57.14,0.535,False
+P0120.jpg,Kinate,True,Riifit,Riifit,83.33,83.33,0.269,False
+P0121.jpg,Ulfix,False,Lilgin,Lilgin,80.0,80.0,0.512,False
+P0122.jpg,Montelon,True,Moriain,Moriain,62.5,62.5,0.533,False
+P0123.jpg,Ezylife,False,Fexfix,Fexfix,85.71,85.71,0.352,False
+P0124.jpg,TRD Couture,False,Tape ns,Tape ns,90.91,90.91,0.307,False
+P0125.jpg,Turboclav,True,totalin,voltalin,77.78,88.89,0.568,False
+P0126.jpg,Esotid,True,Emtal,Emtal,66.67,66.67,0.467,False
+P0127.jpg,Nortum,False,Nonron,Nonron,66.67,66.67,0.487,False
+P0128.jpg,Rupa,True,tapac,tapac,75.0,75.0,0.376,False
+P0129.jpg,Montelon,True,Montalin,Montair,25.0,50.0,0.58,False
+P0130.jpg,Napa one,True,Nepm-x,Nepm-x,75.0,75.0,0.351,False
+P0131.jpg,Apeelo,False,Alglix,alix,83.33,83.33,0.416,False
+P0132.jpg,Prestal,False,Roxfil,Roxfil,71.43,71.43,0.386,False
+P0133.jpg,Cidex,False,O-ilon,O-ilon,100.0,100.0,0.286,False
+P0134.jpg,Etorix,True,Etorin,etorix,16.67,0.0,0.509,True
+P0135.jpg,Esohil,True,Eesitil,Esotil,50.0,16.67,0.493,False
+P0136.jpg,Napa one,True,Mrin-D,Mrin-D,100.0,100.0,0.23,False
+P0137.jpg,Nexe,True,Napa,napa,75.0,75.0,0.909,False
+P0138.jpg,Montelon,True,Ceme ps,Ceme ps,87.5,87.5,0.195,False
+P0139.jpg,Scluprud,False,Clprat,Clprat,50.0,50.0,0.323,False
+P0140.jpg,Synogen,True,Fmpgpex,Fmpgpex,85.71,85.71,0.38,False
+P0141.jpg,Indever,True,Eisacax,Eisacax,100.0,100.0,0.392,False
+P0142.jpg,Xyflo,True,Algfin,Algin,100.0,100.0,0.612,False
+P0143.jpg,Bilaxe,True,Bitaax,Bitaax,50.0,50.0,0.366,False
+P0144.jpg,Dexnaaf,True,Demet,Demet,71.43,71.43,0.434,False
+P0145.jpg,Xiva,True,Aitox,Aitox,100.0,100.0,0.354,False
+P0146.jpg,Tuspel,False,Toeet,Todet,66.67,66.67,0.431,False
+P0147.jpg,Clavutil,True,Emtil,Stemetil,62.5,62.5,0.457,False
+P0148.jpg,TRD Couture,False,Toleolit,Toleolit,81.82,81.82,0.347,False
+P0149.jpg,Merthomol,False,Neltroan,Neltroan,66.67,66.67,0.471,False
+P0150.jpg,Synogen,True,Coltalax,Coltalax,114.29,114.29,0.407,False
+P0151.jpg,Neurou,False,Nexrmax,Nexrmax,66.67,66.67,0.554,False
+P0152.jpg,Trypt,False,Rogin,Rogin,100.0,100.0,0.384,False
+P0153.jpg,Tuspel,False,Eempex,Eempex,66.67,66.67,0.453,False
+P0154.jpg,Methox,False,Mexrnax,Mexrnax,66.67,66.67,0.44,False
+P0155.jpg,Follison,True,Feibaal,Feibaal,87.5,87.5,0.328,False
+P0156.jpg,Bilaxe,True,Totral,Totral,100.0,100.0,0.367,False
+P0157.jpg,Trilock 10,False,Fia,Fia,90.0,90.0,0.497,False
+P0158.jpg,Rifagut,True,fetriae,fetriae,100.0,100.0,0.427,False
+P0159.jpg,Costan,False,cetron,Ceftron,66.67,66.67,0.557,False
+P0160.jpg,Levox,False,Flgax,Flgax,80.0,80.0,0.417,False
+P0161.jpg,Cortan,True,Texumax,Texumax,100.0,100.0,0.45,False
+P0162.jpg,Limbix,False,Omaal,normanal,83.33,116.67,0.372,False
+P0163.jpg,Indever,True,Fmiboacal,Fmiboacal,114.29,114.29,0.303,False
+P0164.jpg,Xyflo,True,Fomapex,Fomapex,140.0,140.0,0.432,False
+P0165.jpg,Bilaxe,True,nexax,nexax,66.67,66.67,0.539,False
+P0166.jpg,Beklo,True,Relon,Relon,60.0,60.0,0.457,False
+P0167.jpg,Coragen-D,False,coipi-D,Clopid,55.56,77.78,0.283,False
+P0168.jpg,TRD Coutine,False,Meboiale,Meboiale,81.82,81.82,0.335,False
+P0169.jpg,prelics CR,False,Traninps,Traninps,80.0,80.0,0.331,False
+P0170.jpg,Cortan,True,Eetrox,Eetrox,100.0,100.0,0.443,False
+P0171.jpg,Trilock 10,False,Fiax,Fiax,90.0,90.0,0.446,False
+P0172.jpg,Brezofil,False,Eemogi,Eemogi,62.5,62.5,0.279,False
+P0173.jpg,Dinovo,True,Neurmome,Neurmome,116.67,116.67,0.529,False
+P0174.jpg,Nexemig,False,Fep mae,Fep mae,71.43,71.43,0.303,False
+P0175.jpg,Elodep 5,True,Empef,Empef,75.0,75.0,0.373,False
+P0176.jpg,Rifagut,True,Eefrex,Eefrex,85.71,85.71,0.376,False
+P0177.jpg,Itoklav 50,False,Flicoe,wficore,90.0,100.0,0.371,False
+P0178.jpg,Coragen-D,False,Manbcone,Manbcone,88.89,88.89,0.287,False
+P0179.jpg,Clavutil,True,Neuroale,Neuroale,100.0,100.0,0.605,False
+P0180.jpg,ALOS,False,diet,Diet,100.0,100.0,0.513,False
+P0181.jpg,Cortan,True,cetrex,cetrex,83.33,83.33,0.355,False
+P0182.jpg,Bilax,False,Balmax,Baumax,40.0,60.0,0.447,False
+P0183.jpg,Trilock,False,Foicax,Foicax,85.71,85.71,0.416,False
+P0184.jpg,Nexum Mups 20,True,Neromex,Neruopex,76.92,69.23,0.356,False
+P0185.jpg,ocof,False,Di,Di,100.0,100.0,0.554,False
+P0186.jpg,Dinovo,True,Eimax,Zimax,83.33,83.33,0.442,False
+P0187.jpg,Nexemig,False,Neurmax,Neurmax,57.14,57.14,0.424,False
+P0188.jpg,Coragen-D,False,Calga D,Calga D,66.67,66.67,0.25,False
+P0189.jpg,Neuroxen,True,Neurmae,Neurmae,37.5,37.5,0.54,False
+P0190.jpg,Rosuva 5,False,Omgaex,Omgaex,75.0,75.0,0.356,False
+P0191.jpg,Termitan,False,Omriae,Omriae,62.5,62.5,0.313,False
+P0192.jpg,Limtab,False,Fanans,Fanans,100.0,100.0,0.215,False
+P0193.jpg,Nexum Mups 20,True,Lime,Lime,92.31,92.31,0.462,False
+P0194.jpg,Limbix,False,Oomtalin,Oomtalin,100.0,100.0,0.346,False
+P0195.jpg,Indever 20,False,Flulae,Flulae,90.0,90.0,0.357,False
+P0196.jpg,Zo.mups 20,False,Emipe,Emipe,80.0,80.0,0.549,False
+P0197.jpg,Mervax,False,Naxux,Naxux,83.33,83.33,0.461,False
+P0198.jpg,Beklo,True,Relon,Relon,60.0,60.0,0.535,False
+P0199.jpg,Coragen-D,False,cmipa-D,cmipa-D,66.67,66.67,0.282,False
+P0200.jpg,Clavutil,True,Ematil,Ematil,50.0,50.0,0.456,False
+P0201.jpg,Trilock 10,False,Flimex,flemex,90.0,90.0,0.379,False
+P0202.jpg,Brezofil 200,False,Fmepeas,Fmepeas,91.67,91.67,0.309,False
+P0203.jpg,Beklo,True,Deo,Deo,60.0,60.0,0.374,False
+P0204.jpg,Rifagut,True,Folorpe,Folorpe,100.0,100.0,0.355,False
+P0205.jpg,Zo.mups 20,False,Emae,Emae,90.0,90.0,0.544,False
+P0206.jpg,Ecosprin Plus,True,Omepazle,Omeprazole,84.62,76.92,0.697,False
+P0207.jpg,Rosuva 5,False,Fexv f,Fexv f,75.0,75.0,0.4,False
+P0208.jpg,Termitan,False,Texofren,tofen,62.5,75.0,0.433,False
+P0209.jpg,Limtab,False,Deotral,Esoral,83.33,83.33,0.457,False
+P0210.jpg,Nexum Mups 20,True,Nermex,Nermex,76.92,76.92,0.498,False
+P0211.jpg,Clavutil,True,Cmsil,Cmsil,62.5,62.5,0.382,False
+P0212.jpg,Zolfin,True,Tegi,Tegi,83.33,83.33,0.468,False
+P0213.jpg,Beklo,True,Folon,Folison,80.0,120.0,0.399,False
+P0214.jpg,Zo.mups 20,False,Eemapex,Eemapex,80.0,80.0,0.52,False
+P0215.jpg,Neuroxen,True,Naurnal,Nurnal,62.5,62.5,0.492,False
+P0216.jpg,TRD Coutine,False,Teltaiaal,Teltaiaal,90.91,90.91,0.28,False
+P0217.jpg,Methomol,False,Neuroan,Neuroxen,75.0,75.0,0.475,False
+P0218.jpg,Neuroxen,True,Neuroaex,Neuroaex,25.0,25.0,0.562,False
+P0219.jpg,Cor algen-D,False,Calpa D,Calpa D,63.64,63.64,0.358,False
+P0220.jpg,DDR 30,True,Dape,Dape,83.33,83.33,0.365,False
+P0221.jpg,Elodep 5,True,Eloapef,Eloapef,50.0,50.0,0.378,False
+P0222.jpg,Itokine,True,Ermsiax,Ermsiax,85.71,85.71,0.398,False
+P0223.jpg,Neuming,False,Neurmex,Neurmex,57.14,57.14,0.553,False
+P0224.jpg,Rivotril,True,Foxotit,Foxotit,62.5,62.5,0.352,False
+P0225.jpg,Duoblock,False,Donbaan,Donbaan,75.0,75.0,0.404,False
+P0226.jpg,Nexum Mups 20,True,nepe mae,nepe mae,69.23,69.23,0.412,False
+P0227.jpg,Clavutil,True,Omistil,Omistil,62.5,62.5,0.539,False
+P0228.jpg,Itokine,True,Frosdac,Frosdac,85.71,85.71,0.451,False
+P0229.jpg,Cinaron,False,Oemex,Oemex,100.0,100.0,0.459,False
+P0230.jpg,Zo.mups 20,False,Empex,Empex,80.0,80.0,0.516,False
+P0231.jpg,Atoz,False,Omeprale,Omeprazole,200.0,200.0,0.573,False
+P0232.jpg,Sup. Apelz,False,O-p aze,O-p aze,60.0,60.0,0.296,False
+P0233.jpg,TRD Coutine,False,Teilal,Teilal,90.91,90.91,0.363,False
+P0234.jpg,Beklo,True,eox,eox,80.0,80.0,0.409,False
+P0235.jpg,Coralgue D,False,Cilg D,Cilg D,50.0,50.0,0.273,False
+P0236.jpg,Zo.mups 20,False,Emigef,emixef,90.0,90.0,0.363,False
+P0237.jpg,Ancor 5,False,Amaoc b,Amaoc b,57.14,57.14,0.355,False
+P0238.jpg,Itolcive 80,False,Fmi s,Fmi s,81.82,81.82,0.374,False
+P0239.jpg,Zolfin,True,Eeifix,Eeifix,66.67,66.67,0.341,False
+P0240.jpg,Coralgue D,False,Caloae,calacef,60.0,60.0,0.509,False
+P0241.jpg,Trilock 10,False,Tminax,Tminax,80.0,80.0,0.462,False
+P0242.jpg,Zo.mups 20,False,Emispex,Emispex,80.0,80.0,0.491,False
+P0243.jpg,Levox,False,Zeex,Zeex,60.0,60.0,0.42,False
+P0244.jpg,Bilan,True,Bilax,bilaxe,20.0,40.0,0.55,False
+P0245.jpg,Trilock,False,Toniaac,Toniaac,71.43,71.43,0.392,False
+P0246.jpg,Ambrox,True,Amitrax,Amitrax,50.0,50.0,0.505,False
+P0247.jpg,Nexum Mups 20,True,Nalroae,Nalroae,92.31,92.31,0.323,False
+P0248.jpg,Texit,True,texit,Texit,0.0,0.0,0.84,True
+P0249.jpg,Esomand,False,esroax,Esomax,57.14,28.57,0.502,False
+P0250.jpg,Rolac,True,Rexe,Rex,80.0,80.0,0.515,False
+P0251.jpg,Max dol,False,vonocit,vonocit,100.0,100.0,0.349,False
+P0252.jpg,Bromen,False,Dermax,Dermax,83.33,83.33,0.534,False
+P0253.jpg,Nexum Mups 20,True,nelemps,nelemps,61.54,61.54,0.46,False
+P0254.jpg,Macrobac,True,volraal,volraal,75.0,75.0,0.4,False
+P0255.jpg,Periodontitis,False,pasoacin,pasoacin,76.92,76.92,0.313,False
+P0256.jpg,clavutil,True,Claotil,clavutil,25.0,0.0,0.528,True
+P0257.jpg,Esover,False,Elax,Relaxo,83.33,100.0,0.44,False
+P0258.jpg,Rolac,True,neil,neil,100.0,100.0,0.398,False
+P0259.jpg,Lestarin,False,ciftadin,ciftadin,50.0,50.0,0.402,False
+P0260.jpg,clavutil,True,Calaodil,Calaodil,50.0,50.0,0.453,False
+P0261.jpg,Esmax,True,esmax,Esmax,0.0,0.0,0.433,True
+P0262.jpg,Renova,True,Fexixis,Fexixis,100.0,100.0,0.368,False
+P0263.jpg,Maxsulin,True,Teft eaxan,Teft eaxan,112.5,112.5,0.409,False
+P0264.jpg,Brezofil,False,cereil,cereil,62.5,62.5,0.5,False
+P0265.jpg,Adovas,False,ailaal,ailaal,66.67,66.67,0.396,False
+P0266.jpg,Monfast,True,nonax,nonax,57.14,57.14,0.476,False
+P0267.jpg,Texit,True,texvit,Texit,20.0,0.0,0.695,True
+P0268.jpg,Esover,False,elode,Elodep 5,50.0,83.33,0.316,False
+P0269.jpg,Fixcef Plus,False,Fexoxix,Fexoxix,81.82,81.82,0.322,False
+P0270.jpg,Nexum Mups 20,True,NaucuoDs,NaucuoDs,76.92,76.92,0.32,False
+P0271.jpg,Texit,True,toxit,toxit,20.0,20.0,0.69,False
+P0272.jpg,Alfix,False,allix,alix,20.0,20.0,0.381,False
+P0273.jpg,Monfast,True,moltit,Motigut,57.14,57.14,0.419,False
+P0274.jpg,Neopenem,False,Mepen,Meropen,50.0,50.0,0.497,False
+P0275.jpg,Dexter,True,Rexin,Dexin,66.67,50.0,0.631,False
+P0276.jpg,Emprelina,False,emiin,emiin,55.56,55.56,0.666,False
+P0277.jpg,Maxsulin,True,Nexin,Dexin,62.5,62.5,0.551,False
+P0278.jpg,Rolip,False,Are,Are,100.0,100.0,0.273,False
+P0279.jpg,Clonapex,True,Clmapex,clonapex,25.0,0.0,0.428,True
+P0280.jpg,Denvar,True,Ronmat,Ronmat,66.67,66.67,0.412,False
+P0281.jpg,Nexe,True,nexe,nexe,0.0,0.0,0.863,True
+P0282.jpg,Flux,True,Fulax,Fulax,50.0,50.0,0.53,False
+P0283.jpg,Filmet,True,Filmet,filmet,0.0,0.0,0.646,True
+P0284.jpg,??r??,False,torax,Torax,80.0,80.0,0.652,False
+P0285.jpg,??r??,False,torax,Torax,80.0,80.0,0.668,False
+P0286.jpg,Fixgut,True,Fiugit,Fiugit,33.33,33.33,0.513,False
+P0287.jpg,Clonapex,True,Cerope,Meropen,62.5,75.0,0.563,False
+P0288.jpg,Ceevit,True,Rexit,Frenxit,50.0,66.67,0.722,False
+P0289.jpg,Rafino Forte,False,Ceftrite,Ceftrite,75.0,75.0,0.297,False
+P0290.jpg,Voltalin,True,voltalin,voltalin,0.0,0.0,0.663,True
+P0291.jpg,BONID,False,Rev B,Rev B,100.0,100.0,0.448,False
+P0292.jpg,Avolac,True,Fepraef,Fepraef,100.0,100.0,0.368,False
+P0293.jpg,Xinc B,True,naln B,naln B,66.67,66.67,0.469,False
+P0294.jpg,Nexum Mups 20,True,nexloes,nexloes,69.23,69.23,0.29,False
+P0295.jpg,Texit,True,texit,Texit,0.0,0.0,0.772,True
+P0296.jpg,Fixgut,True,Cexem,Cexem,83.33,83.33,0.45,False
+P0297.jpg,Nexe,True,nexe,nexe,0.0,0.0,0.867,True
+P0298.jpg,Alc,False,Ta,tas,100.0,100.0,0.317,False
+P0299.jpg,Indo,True,Iex,Iex,75.0,75.0,0.31,False
+P0300.jpg,Nexe,True,nex,nexe,25.0,0.0,0.603,True
+P0301.jpg,Seko,False,Dee,Dee,75.0,75.0,0.337,False
+P0302.jpg,Nexe,True,nexe,nexe,0.0,0.0,0.797,True
+P0303.jpg,Zolivox,False,Folinax,Folinax,42.86,42.86,0.499,False
+P0304.jpg,Renova,True,Rerorax,Trerox,50.0,66.67,0.431,False
+P0305.jpg,Fixgut,True,Figit,Figit,33.33,33.33,0.409,False
+P0306.jpg,Alcet,True,Aincet,Aincet,40.0,40.0,0.493,False
+P0307.jpg,Spilac,True,Biilac,Biilac,33.33,33.33,0.434,False
+P0308.jpg,Avolac,True,anaac,anaac,50.0,50.0,0.449,False
+P0309.jpg,Abicon,False,Tefeem,Tefeem,100.0,100.0,0.377,False
+P0310.jpg,Xyflo,True,Roe,Roe,100.0,100.0,0.323,False
+P0311.jpg,Kindial-D,False,Matalal-D,Matalal-D,55.56,55.56,0.224,False
+P0312.jpg,Hemofir FZ,False,Merpae,Meropen,80.0,80.0,0.411,False
+P0313.jpg,Brodin,False,Omin,domin,50.0,50.0,0.403,False
+P0314.jpg,Gestrenol,False,cmntril,cmntril,66.67,66.67,0.375,False
+P0315.jpg,Feup,False,Fn f,Fn f,75.0,75.0,0.321,False
+P0316.jpg,Ossica,True,Dein,Dexin,83.33,83.33,0.564,False
+P0317.jpg,Esohil,True,emastit,emastit,83.33,83.33,0.44,False
+P0318.jpg,Bilaxe,True,Doiax,Doximax,66.67,83.33,0.413,False
+P0319.jpg,mixit,False,moxit,toxit,20.0,40.0,0.532,False
+P0320.jpg,Vonocab,True,Neurovil,Neurovil,100.0,100.0,0.59,False
+P0321.jpg,Itogut,False,Flit,Flit,83.33,83.33,0.403,False
+P0322.jpg,Syrup,True,Dexep,Dexep,80.0,80.0,0.371,False
+P0323.jpg,Etorix,True,Esfomax,Esomax,66.67,50.0,0.447,False
+P0324.jpg,Ezytake,False,Eepain,Eepain,71.43,71.43,0.449,False
+P0325.jpg,Bilaxe,True,Bilinax,Biltin,50.0,50.0,0.528,False
+P0326.jpg,Palonron,False,Flomer,Filoter,75.0,75.0,0.386,False
+P0327.jpg,Vonocab,True,Normal,Normal,71.43,71.43,0.558,False
+P0328.jpg,kinate,True,Nontal,Nontal,83.33,83.33,0.465,False
+P0329.jpg,Gintabac,False,Cexolin,Cexolin,100.0,100.0,0.331,False
+P0330.jpg,Tuspel,False,Toral,Torax,66.67,83.33,0.536,False
+P0331.jpg,Telmocal,False,Tolamal,Tolamal,50.0,50.0,0.496,False
+P0332.jpg,mixit,False,mongit,mongit,60.0,60.0,0.359,False
+P0333.jpg,Rodiflex,False,Arlgfin,Arlin,87.5,87.5,0.423,False
+P0334.jpg,Napxon,False,Nexpum,Nexum,83.33,66.67,0.505,False
+P0335.jpg,Dexnaaf,True,Demef,Demef,57.14,57.14,0.456,False
+P0336.jpg,Bilaxe,True,Cilinax,Cilinax,66.67,66.67,0.419,False
+P0337.jpg,Esohil,True,emdil,Sedil,50.0,50.0,0.4,False
+P0338.jpg,Vonocab,True,votronal,votronal,57.14,57.14,0.427,False
+P0339.jpg,Ruchigold,True,Algi0,Algin,88.89,88.89,0.237,False
+P0340.jpg,Ciponaal,False,Cerme,Cerme,87.5,87.5,0.397,False
+P0341.jpg,Azibact,False,Altacat,Altacat,57.14,57.14,0.433,False
+P0342.jpg,Vonocab,True,Normal,Normal,71.43,71.43,0.578,False
+P0343.jpg,Eylox,False,Syin,Syin,80.0,80.0,0.502,False
+P0344.jpg,Montelon,True,Mortalin,Mortalin,37.5,37.5,0.615,False
+P0345.jpg,Napa,True,Napa,napa,0.0,0.0,0.865,True
+P0346.jpg,Neopem,False,Napon,Napronex,66.67,83.33,0.557,False
+P0347.jpg,Napxon,False,Napron,Napronex,16.67,50.0,0.664,False
+P0348.jpg,Xiva,True,Doo,Doo,100.0,100.0,0.407,False
+P0349.jpg,xyflo,True,Rogi,Rogi,100.0,100.0,0.456,False
+P0350.jpg,Esohil,True,esail,esail,33.33,33.33,0.374,False
+P0351.jpg,Kinate,True,Rolal,Rolae,83.33,66.67,0.396,False
+P0352.jpg,Alben,False,Alin,atlin,40.0,60.0,0.7,False
+P0353.jpg,Bilaxe,True,Bilirax,bilaxe,50.0,0.0,0.369,True
+P0354.jpg,Vonocab,True,Monoacil,Monoacil,57.14,57.14,0.417,False
+P0355.jpg,Sponocid,False,cefrail,Cefrid,87.5,75.0,0.364,False
+P0356.jpg,Texit,True,texit,Texit,0.0,0.0,0.783,True
+P0357.jpg,Katomor,False,Motrmen,Motrmen,71.43,71.43,0.539,False
+P0358.jpg,Purtisol,False,Roriil,Roriil,62.5,62.5,0.329,False
+P0359.jpg,Monas,True,xone,Xone-B,60.0,80.0,0.457,False
+P0360.jpg,Normant,False,Meuoil,merocil,100.0,85.71,0.417,False
+P0361.jpg,Loxodol,True,casadal,casadal,71.43,71.43,0.358,False
+P0362.jpg,Nexe,True,Nexe,nexe,0.0,0.0,0.52,True
+P0363.jpg,Vonocab,True,Elab sl,Elab sl,100.0,100.0,0.283,False
+P0364.jpg,Avolac,True,Alalac,Alalac,33.33,33.33,0.42,False
+P0365.jpg,Apeclo,True,nelboiale,nelboiale,133.33,133.33,0.348,False
+P0366.jpg,Prestel,False,Frtal,Frtal,57.14,57.14,0.416,False
+P0367.jpg,Cinamycin,False,Oorupe,Oorupe,100.0,100.0,0.299,False
+P0368.jpg,Flamex,True,Flxomex,flemex,33.33,16.67,0.474,False
+P0369.jpg,Nexpro,True,Neurem,Neurem,66.67,66.67,0.642,False
+P0370.jpg,Ezytake,False,Feptalin,Feptalin,85.71,85.71,0.365,False
+P0371.jpg,Anustat,True,Anostat,anustat,14.29,0.0,0.493,True
+P0372.jpg,Telmacal,True,Toltrmal,Toltrmal,50.0,50.0,0.466,False
+P0373.jpg,Coralcal,False,Ceroail,Ceroail,62.5,62.5,0.389,False
+P0374.jpg,Apeclo,True,Algin,Algin,83.33,83.33,0.506,False
+P0375.jpg,Myolax,True,Poxglin,Poxglin,100.0,100.0,0.361,False
+P0376.jpg,Dexnaaf,True,Dexmet,Dexmet,57.14,57.14,0.564,False
+P0377.jpg,Raditil,True,Prftil,Prftil,57.14,57.14,0.431,False
+P0378.jpg,Apeclo,True,Alac,Avolac,66.67,83.33,0.402,False
+P0379.jpg,Myolax,True,Frxpiax,Frxpiax,83.33,83.33,0.298,False
+P0380.jpg,Decoral,False,Dermal,Dermal,42.86,42.86,0.579,False
+P0381.jpg,Vonocab,True,Nooal,Nooal,57.14,57.14,0.435,False
+P0382.jpg,Fylox,True,Eyin,Eyin,80.0,80.0,0.38,False
+P0383.jpg,Montelon,True,Mmitin,Tmiptin,62.5,75.0,0.57,False
+P0384.jpg,Bilaxe,True,ciliax,ciliax,50.0,50.0,0.427,False
+P0385.jpg,Dexila,False,Dexlin,Dexin,50.0,33.33,0.712,False
+P0386.jpg,Dexnaaf,True,Dermet,Dermet,71.43,71.43,0.565,False
+P0387.jpg,Napxon,False,Nepram,Esipram,66.67,100.0,0.488,False
+P0388.jpg,Apeclo,True,Alin,atlin,83.33,83.33,0.541,False
+P0389.jpg,Nexpro,True,Nexrax,Nexrax,50.0,50.0,0.576,False
+P0390.jpg,Bilaxe,True,coilax,coilax,50.0,50.0,0.367,False
+P0391.jpg,Rostil,False,Rexeil,Frenxil,50.0,66.67,0.625,False
+P0392.jpg,Bionic,False,claomac,claomac,83.33,83.33,0.321,False
+P0393.jpg,Napa,True,Napa,napa,0.0,0.0,0.939,True
+P0394.jpg,Prestel,False,Aonotal,Aonotal,71.43,71.43,0.434,False
+P0395.jpg,Tajenta,True,Tortin,tryptin,85.71,85.71,0.615,False
+P0396.jpg,Ecosprin,True,ceorin,Sekorin,50.0,50.0,0.566,False
+P0397.jpg,Mixit,False,Rasit,Rasit,60.0,60.0,0.396,False
+P0398.jpg,Medragust,False,Morpgil,Morpgil,66.67,66.67,0.342,False
+P0399.jpg,Dexnaat,False,Dermal,Dermal,57.14,57.14,0.501,False
+P0400.jpg,Tojenta,False,Toypatin,tryptin,71.43,85.71,0.455,False
+P0401.jpg,Diaryl,True,ciil,ciil,66.67,66.67,0.361,False
+P0402.jpg,Tarlica,True,Texlix,Texlix,57.14,57.14,0.485,False
+P0403.jpg,Raditil,True,Frastil,Frastil,42.86,42.86,0.332,False
+P0404.jpg,Fylox,True,Fllax,Fllax,40.0,40.0,0.368,False
+P0405.jpg,Bilaxe,True,Liiax,Liiax,50.0,50.0,0.34,False
+P0406.jpg,Dexnaaf,True,Deomal,Deomal,57.14,57.14,0.48,False
+P0407.jpg,myolax,True,Rrxax,Rrxax,66.67,66.67,0.421,False
+P0408.jpg,Raditil,True,Aostat,anustat,71.43,85.71,0.353,False
+P0409.jpg,Montelon,True,Motalin,voltalin,37.5,50.0,0.669,False
+P0410.jpg,Dexnaaf,True,Dermal,Dermal,57.14,57.14,0.453,False
+P0411.jpg,Apeclo,True,Alin,atlin,83.33,83.33,0.573,False
+P0412.jpg,Nebanol,False,Naltrmil,Naltrmil,85.71,85.71,0.486,False
+P0413.jpg,Prestel,False,Frnstat,Frnstat,57.14,57.14,0.445,False
+P0414.jpg,Gestirenol,False,Rectroil,Reconil,60.0,70.0,0.469,False
+P0415.jpg,Coraleal,False,Corabcal,coral cal,25.0,25.0,0.325,False
+P0416.jpg,Orofer,False,Dra,Dra,83.33,83.33,0.276,False
+P0417.jpg,Dexnaaf,True,Dermal,Dermal,57.14,57.14,0.498,False
+P0418.jpg,Xyflo,True,Xoin,Xoin,80.0,80.0,0.44,False
+P0419.jpg,Bilaxe,True,Biltaax,bilaxe,50.0,0.0,0.433,True
+P0420.jpg,Utifos,False,Celfax,Celfax,83.33,83.33,0.283,False
+P0421.jpg,Elodep,False,Elasax,Elasax,66.67,66.67,0.334,False
+P0422.jpg,Tryptin,True,trpgil,trpgil,42.86,42.86,0.429,False
+P0423.jpg,Itokine,True,Emalal,Emalal,100.0,100.0,0.366,False
+P0424.jpg,Atoz,False,Meprale,Omeprazole,175.0,200.0,0.546,False
+P0425.jpg,Nexum Mups 20,True,Naub auax,Naub auax,69.23,69.23,0.388,False
+P0426.jpg,Clavutil,True,clmodil,clmodil,50.0,50.0,0.395,False
+P0427.jpg,Bilau,False,Rolax,Rolae,60.0,60.0,0.533,False
+P0428.jpg,Trilock,False,Filcax,lnfilax,71.43,85.71,0.564,False
+P0429.jpg,ocof,False,Case,Case,100.0,100.0,0.403,False
+P0430.jpg,Cortan,True,ceptaax,ceptaax,66.67,66.67,0.378,False
+P0431.jpg,Ecosprin,True,cmpren,cmpren,50.0,50.0,0.31,False
+P0432.jpg,Rosuva,True,Rexva,Rexva,50.0,50.0,0.522,False
+P0433.jpg,Telmidip,True,toaobaal,toaobaal,87.5,87.5,0.365,False
+P0434.jpg,Zo.mups 20,False,Emape,Emape,80.0,80.0,0.604,False
+P0435.jpg,Levox,False,calox,Calbo,60.0,100.0,0.377,False
+P0436.jpg,Bilau,False,Rolac,rolac,60.0,60.0,0.473,False
+P0437.jpg,Trilock,False,Toilax,lutilax,57.14,85.71,0.519,False
+P0438.jpg,Brezofil,False,Sagel,Sagel,87.5,87.5,0.277,False
+P0439.jpg,Ambrox,True,Amistpon,Amistpon,83.33,83.33,0.498,False
+P0440.jpg,Telmidip,True,Calbuae,Calbuae,87.5,87.5,0.401,False
+P0441.jpg,Nexe,True,Nexe,nexe,0.0,0.0,0.787,True
+P0442.jpg,Bilau,False,Arain,Arlin,100.0,80.0,0.478,False
+P0443.jpg,Itokine,True,Emoiaal,Emoiaal,85.71,85.71,0.35,False
+P0444.jpg,Nexum Mups 20,True,Nexmax,Nexmax,69.23,69.23,0.491,False
+P0445.jpg,Brodil,False,Bimosdil,Bimosdil,50.0,50.0,0.386,False
+P0446.jpg,Bilaxe,True,hilaax,hutilax,50.0,66.67,0.406,False
+P0447.jpg,pantonix,True,Montomin,Montomin,50.0,50.0,0.556,False
+P0448.jpg,Bilaxe,True,cieax,cieax,50.0,50.0,0.358,False
+P0449.jpg,Tigover,False,Toron,Toron,71.43,71.43,0.415,False
+P0450.jpg,Raditril,False,Roltil,Ruotinl,50.0,62.5,0.483,False
+P0451.jpg,melpred,True,Arilaat,Arlila,100.0,85.71,0.407,False
+P0452.jpg,Esohil,True,Eestil,Esotil,50.0,16.67,0.457,False
+P0453.jpg,Apeelo,False,Alil,Arlila,66.67,66.67,0.591,False
+P0454.jpg,Telmiaip,False,Talilax,Arlila,62.5,75.0,0.439,False
+P0455.jpg,Rivo,True,Alaal,Alaal,125.0,125.0,0.496,False
+P0456.jpg,Bilaxe,True,Dotixax,Dotixax,83.33,83.33,0.389,False
+P0457.jpg,Napa,True,Napa,napa,0.0,0.0,0.871,True
+P0458.jpg,xyflo,True,Ayin,Ayin,80.0,80.0,0.48,False
+P0459.jpg,Tuspel,False,Toral,Torax,66.67,83.33,0.479,False
+P0460.jpg,Esohil,True,Eidil,Sedil,50.0,50.0,0.357,False
+P0461.jpg,Rivo,True,Filac,Filac,100.0,100.0,0.369,False
+P0462.jpg,Adora,False,Flax,flamex,100.0,120.0,0.612,False
+P0463.jpg,Nexe,True,nex,nexe,25.0,0.0,0.487,True
+P0464.jpg,Ligazid,True,Aegit,Aegit,71.43,71.43,0.407,False
+P0465.jpg,Telmiva,False,Teimax,Terbi max,57.14,71.43,0.495,False
+P0466.jpg,Furotil,False,Frnin,Afrin,57.14,71.43,0.429,False
+P0467.jpg,Alatol,False,hitral,histal,83.33,66.67,0.358,False
+P0468.jpg,Coralcal,False,Cmidit,Cmidit,87.5,87.5,0.353,False
+P0469.jpg,Nexe,True,Nape,Nape,50.0,50.0,0.77,False
+P0470.jpg,Itokine,True,Esmorax,Esmax,100.0,100.0,0.392,False
+P0471.jpg,Tryptin,True,Trpaal,Trpaal,57.14,57.14,0.45,False
+P0472.jpg,Nexe mups,True,Neurmoaex,Neurmoaex,77.78,77.78,0.456,False
+P0473.jpg,Duoblock,False,Deroroax,Deroroax,75.0,75.0,0.372,False
+P0474.jpg,Inderal,False,Emisraac,Emisraac,85.71,85.71,0.375,False
+P0475.jpg,Coralcal,False,cetaal,cetaal,50.0,50.0,0.475,False
+P0476.jpg,Bilaxe,True,Bilax,bilaxe,16.67,0.0,0.405,True
+P0477.jpg,Vonocab,True,Norool,Norsol,71.43,85.71,0.415,False
+P0478.jpg,Gavinaaf,False,Caltoaef,calacef,62.5,75.0,0.284,False
+P0479.jpg,Rhinomist,False,Aalbonit,Aalbonit,66.67,66.67,0.38,False
+P0480.jpg,Nopxon,False,Nexrom,nexpro,66.67,66.67,0.536,False
+P0481.jpg,Carticare,False,Meltrnan,Meltrnan,77.78,77.78,0.44,False
+P0482.jpg,Vonocab,True,Moraal,Menoral,71.43,57.14,0.543,False
+P0483.jpg,Bilaxe,True,Ciliorax,Ciliorax,83.33,83.33,0.395,False
+P0484.jpg,Raditil,True,Aosadlil,Aosadlil,71.43,71.43,0.355,False
+P0485.jpg,Ralee,False,Flucac,Flucac,120.0,120.0,0.44,False
+P0486.jpg,Prestel,False,Arntal,Antazol,57.14,85.71,0.445,False
+P0487.jpg,Rofixim,False,Algtin,Algin,85.71,85.71,0.56,False
+P0488.jpg,Nexpro,True,Nexrax,Nexrax,50.0,50.0,0.589,False
+P0489.jpg,Vonorab,False,Normal,Normal,57.14,57.14,0.554,False
+P0490.jpg,kinate,True,Moltaal,Moltaal,100.0,100.0,0.394,False
+P0491.jpg,Algin,True,Algin,Algin,0.0,0.0,0.676,True
+P0492.jpg,ucrafate,False,Caoafil,Caoafil,75.0,75.0,0.405,False
+P0493.jpg,Gavinaaf,False,Oertrazle,Oertrazle,100.0,100.0,0.539,False
+P0494.jpg,Duracef,True,Omrmnal,normanal,85.71,85.71,0.436,False
+P0495.jpg,Nexe,True,nexe,nexe,0.0,0.0,0.823,True
+P0496.jpg,Fixgul,False,pigit,pigit,66.67,66.67,0.328,False
+P0497.jpg,Rolac,True,Rexlac,Rexlac,40.0,40.0,0.545,False
+P0498.jpg,Napa,True,Napa,napa,0.0,0.0,0.907,True
+P0499.jpg,Alcet,True,aincal,aincal,80.0,80.0,0.447,False
+P0500.jpg,Arlin,True,Aan,Aan,60.0,60.0,0.419,False
+P0501.jpg,Spilac,True,erac,etorac,66.67,66.67,0.385,False
+P0502.jpg,Lactu,False,ceil,ceil,100.0,100.0,0.466,False
+P0503.jpg,Nexe mups,True,Nexeomps,Nexe-Mups,22.22,11.11,0.535,False
+P0504.jpg,Algin,True,Algin,Algin,0.0,0.0,0.821,True
+P0505.jpg,Nexpro,True,Napa,napa,66.67,66.67,0.814,False
+P0506.jpg,Kinate,True,Botaac,rotalac,83.33,100.0,0.465,False
+P0507.jpg,Amilin,True,Amistin,Amitip,33.33,33.33,0.512,False
+P0508.jpg,Utromeg,True,Clnrape,clonapex,85.71,100.0,0.412,False
+P0509.jpg,Apeelo,False,Araal,Araal,66.67,66.67,0.363,False
+P0510.jpg,Prestel,False,Arntat,anustat,71.43,71.43,0.491,False
+P0511.jpg,Fylox,True,Eypge,Eypge,80.0,80.0,0.397,False
+P0512.jpg,Avloclav,True,aisalin,amilin,75.0,75.0,0.487,False
+P0513.jpg,Klabid,False,hilbacat,hilbacat,100.0,100.0,0.358,False
+P0514.jpg,Dexila,False,Dextil,Deixil,33.33,33.33,0.67,False
+P0515.jpg,Atozen,False,Alain,atlin,66.67,50.0,0.612,False
+P0516.jpg,Napa,True,Napa,napa,0.0,0.0,0.937,True
+P0517.jpg,Mixit,False,Moait,Moait,40.0,40.0,0.415,False
+P0518.jpg,Normens,True,Noromal,Normal,57.14,42.86,0.536,False
+P0519.jpg,Raditil,True,Aristat,Histat,71.43,85.71,0.439,False
+P0520.jpg,Vonocab,True,vormaal,normanal,57.14,85.71,0.465,False
+P0521.jpg,Furotil Plus,True,Feitil,Feitil,66.67,66.67,0.366,False
+P0522.jpg,Algin,True,texi,Texit,80.0,80.0,0.435,False
+P0523.jpg,hemofix,True,Mroac,rolac,85.71,85.71,0.24,False
+P0524.jpg,kindical D,False,viltulae,viltulae,80.0,80.0,0.32,False
+P0525.jpg,Gestrenol,False,Cetraal,Cetraal,55.56,55.56,0.518,False
+P0526.jpg,Feup,False,Fme,Fme,75.0,75.0,0.449,False
+P0527.jpg,Cidex,False,Oitlox,Oitlox,80.0,80.0,0.329,False
+P0528.jpg,Nexpro,True,Napa,napa,66.67,66.67,0.82,False
+P0529.jpg,Bilaxe,True,Citilax,Citilax,66.67,66.67,0.4,False
+P0530.jpg,Airmont,False,Aitrmat,Aitrmat,42.86,42.86,0.512,False
+P0531.jpg,Sardopa,False,Betarax,Barmax,100.0,71.43,0.432,False
+P0532.jpg,Adovas,False,Alaax,Alaax,66.67,66.67,0.503,False
+P0533.jpg,Normens,True,Meromo-e,Meromo-e,85.71,85.71,0.393,False
+P0534.jpg,Loxodol,True,ceafal,ceafal,85.71,85.71,0.384,False
+P0535.jpg,Nexe,True,nex,nexe,25.0,0.0,0.585,True
+P0536.jpg,Seko,False,Dee,Dee,75.0,75.0,0.662,False
+P0537.jpg,Nexe,True,nexe,nexe,0.0,0.0,0.848,True
+P0538.jpg,Indo,True,Dnjet,Dnjet,100.0,100.0,0.602,False
+P0539.jpg,Seko,False,Deet,Deet,75.0,75.0,0.768,False
+P0540.jpg,Nexe,True,nalc s,nalc s,125.0,125.0,0.427,False
+P0541.jpg,Texit,True,texit,Texit,0.0,0.0,0.822,True
+P0542.jpg,Finix,True,fin B,fin B,40.0,40.0,0.429,False
+P0543.jpg,Nexe,True,naxe,naxe,25.0,25.0,0.51,False
+P0544.jpg,Seko,False,cexe,cexe,75.0,75.0,0.52,False
+P0545.jpg,Seko,False,Cei,Cei,75.0,75.0,0.413,False
+P0546.jpg,Esonix,True,Fexex,Fexex,83.33,83.33,0.493,False
+P0547.jpg,K-flex,False,Flux,Flux,50.0,50.0,0.51,False
+P0548.jpg,herpex,False,Cecicec,Cecicec,83.33,83.33,0.292,False
+P0549.jpg,Indo,True,F-met,F-met,125.0,125.0,0.425,False
+P0550.jpg,Nexe,True,nexe,nexe,0.0,0.0,0.713,True
+P0551.jpg,Seko,False,Diet,Diet,100.0,100.0,0.517,False
+P0552.jpg,Seko,False,Dee,Dee,75.0,75.0,0.571,False
+P0553.jpg,Nexe,True,Naxe,Naxe,25.0,25.0,0.596,False
+P0554.jpg,Nexe,True,Nae,Nae,50.0,50.0,0.67,False
+P0555.jpg,Seko,False,Dee,Dee,75.0,75.0,0.58,False
+P0556.jpg,Indo,True,Tablet,Tablet,150.0,150.0,0.806,False
+P0557.jpg,Nexe,True,nexe,nexe,0.0,0.0,0.823,True
+P0558.jpg,Arlin,True,Atin,atlin,40.0,20.0,0.654,False
+P0559.jpg,Ceevit,True,cexeit,ceevit,33.33,0.0,0.483,True
+P0560.jpg,Dexnaaf,True,Demel,Demel,71.43,71.43,0.488,False
+P0561.jpg,Bilaxe,True,Liliax,lutilax,50.0,66.67,0.451,False
+P0562.jpg,Ezytake,False,festilix,festilix,100.0,100.0,0.264,False
+P0563.jpg,viodin,False,voflin,Volinac,50.0,66.67,0.519,False
+P0564.jpg,Anustat,True,Amistat,emistat,28.57,42.86,0.439,False
+P0565.jpg,Tryptin,True,Fextin,Fextin,57.14,57.14,0.472,False
+P0566.jpg,Montelon,True,monitlin,monitlin,37.5,37.5,0.571,False
+P0567.jpg,Lyric,False,corix,Torix,60.0,60.0,0.336,False
+P0568.jpg,Dextac,True,Dextor,Dexter,33.33,33.33,0.545,False
+P0569.jpg,Flexi,False,Flex,Wiflex,20.0,60.0,0.48,False
+P0570.jpg,Beklo,True,celil,celil,80.0,80.0,0.457,False
+P0571.jpg,Xiva,True,Doo,Doo,100.0,100.0,0.248,False
+P0572.jpg,Xyflo,True,Algin,Algin,100.0,100.0,0.678,False
+P0573.jpg,Bilaxe,True,Citinax,Citinax,83.33,83.33,0.421,False
+P0574.jpg,Dexnaaf,True,Dermef,Dermef,57.14,57.14,0.629,False
+P0575.jpg,Frenxit,True,Fromtat,Fromtat,57.14,57.14,0.413,False
+P0576.jpg,Bexitrol,True,ceostil,cefotil,62.5,62.5,0.485,False
+P0577.jpg,Methicap,True,nataia s,nataia s,75.0,75.0,0.286,False
+P0578.jpg,Cefotil,True,ceftil,cefotil,14.29,0.0,0.513,True
+P0579.jpg,Nexe,True,nexe,nexe,0.0,0.0,0.838,True
+P0580.jpg,HPR DS,True,hinac,hinac,83.33,83.33,0.39,False
+P0581.jpg,Fixocard,True,alubcoil,alubcoil,87.5,87.5,0.332,False
+P0582.jpg,Telmacal,True,Tolameal,Tolameal,50.0,50.0,0.473,False
+P0583.jpg,Tajenta,True,Torlin,Toradolin,85.71,100.0,0.631,False
+P0584.jpg,Diaryl,True,Seep,Seep,100.0,100.0,0.339,False
+P0585.jpg,mixit,False,Rosit,Rosit,60.0,60.0,0.456,False
+P0586.jpg,Dexnaaf,True,Dermel,Dermel,71.43,71.43,0.562,False
+P0587.jpg,Povital,True,Total,Total,42.86,42.86,0.507,False
+P0588.jpg,Flamyd,True,Flmex,flemex,50.0,50.0,0.485,False
+P0589.jpg,Delanix,False,Celonax,clonapex,42.86,85.71,0.423,False
+P0590.jpg,Torax,True,toxa,toxa,40.0,40.0,0.664,False
+P0591.jpg,Fixgut,True,flxgit,flxgit,33.33,33.33,0.582,False
+P0592.jpg,Ratinol,True,citmal,citmal,71.43,71.43,0.431,False
+P0593.jpg,Lactomore,True,Caftroae,Caftroae,55.56,55.56,0.49,False
+P0594.jpg,Novotril,True,Monotil,Monotil,37.5,37.5,0.523,False
+P0595.jpg,Voltalin,True,voltalin,voltalin,0.0,0.0,0.671,True
+P0596.jpg,Telmivas,True,Toilax,lutilax,62.5,75.0,0.369,False
+P0597.jpg,Pantonix,True,Fentimax,Fentimax,62.5,62.5,0.358,False
+P0598.jpg,fusid,False,fexal,Fixal,80.0,80.0,0.46,False
+P0599.jpg,Anfree,False,Arogax,Arogax,83.33,83.33,0.381,False
+P0600.jpg,Disopan,False,Dexgin,Dexin,71.43,71.43,0.572,False
+P0601.jpg,Amlocal,False,Alioex,alix,71.43,71.43,0.253,False
+P0602.jpg,escilex,True,Esloe,Esloe,57.14,57.14,0.419,False
+P0603.jpg,Estes 300,False,Elif-0,Elif-0,77.78,77.78,0.33,False
+P0604.jpg,escilex,True,Colton,cotson,85.71,100.0,0.34,False
+P0605.jpg,Analac,False,Alox,Paloxi,66.67,83.33,0.382,False
+P0606.jpg,Zimax,True,Foo,Foo,100.0,100.0,0.275,False
+P0607.jpg,Dexter,True,Dexter,Dexter,0.0,0.0,0.749,True
+P0608.jpg,Xinc,True,Relix,Relix,125.0,125.0,0.453,False
+P0609.jpg,Ben A,False,Eom f,Eom f,80.0,80.0,0.362,False
+P0610.jpg,Dexter,True,Dexter,Dexter,0.0,0.0,0.787,True
+P0611.jpg,Vorinox,False,vooacax,vooacax,57.14,57.14,0.352,False
+P0612.jpg,Xyril,True,Roxil,Roxim,60.0,80.0,0.386,False
+P0613.jpg,Fenadin,True,Fdir,Fdir,57.14,57.14,0.326,False
+P0614.jpg,Bilan,True,Polilax,Polilax,80.0,80.0,0.353,False
+P0615.jpg,Dexter,True,Dexter,Dexter,0.0,0.0,0.744,True
+P0616.jpg,Deflacort,False,Detfail,Detfail,66.67,66.67,0.414,False
+P0617.jpg,Estes 300,False,Calacid,Calacid,100.0,100.0,0.369,False
+P0618.jpg,clavusef,True,Calororef,Calororef,62.5,62.5,0.44,False
+P0619.jpg,DON A,True,Doxir,Doxir,60.0,60.0,0.441,False
+P0620.jpg,Panaseng,False,Aaus,Aaxius,75.0,75.0,0.208,False
+P0621.jpg,xinc B,True,Xilc ,Xilc ,33.33,33.33,0.499,False
+P0622.jpg,M-Kast,True,Tax. muax,Tax. muax,150.0,150.0,0.393,False
+P0623.jpg,Bexter,False,Deolin,Desolon,83.33,100.0,0.573,False
+P0624.jpg,cildip,True,Cilde,Cilde,33.33,33.33,0.507,False
+P0625.jpg,Dexter,True,Dexter,Dexter,0.0,0.0,0.757,True
+P0626.jpg,vorinox,False,voixan,voixan,57.14,57.14,0.369,False
+P0627.jpg,Xyril,True,Noil,Noil,60.0,60.0,0.453,False
+P0628.jpg,Fenadin,True,Filil,Filil,71.43,71.43,0.339,False
+P0629.jpg,Bilan,True,Ralex,Valex,80.0,80.0,0.399,False
+P0630.jpg,Dexter,True,Dexter,Dexter,0.0,0.0,0.701,True
+P0631.jpg,Phenocid,False,Paloc 0,Paloc 0,62.5,62.5,0.205,False
+P0632.jpg,viglimet,False,Detail,Detail,87.5,87.5,0.382,False
+P0633.jpg,Glymed,False,vigtr f,vigtr f,116.67,116.67,0.302,False
+P0634.jpg,Dexter,True,Gilgaef,Gilgaef,100.0,100.0,0.36,False
+P0635.jpg,ropitor,False,Dexter,Dexter,71.43,71.43,0.764,False
+P0636.jpg,Neuroxen,True,moten,montene,62.5,87.5,0.304,False
+P0637.jpg,methomol,False,Neuroxem,Neuroxen,75.0,75.0,0.748,False
+P0638.jpg,Relaxo,True,Naubu rDs,Naubu rDs,150.0,150.0,0.377,False
+P0639.jpg,Dexter,True,Reoex,Reoex,66.67,66.67,0.418,False
+P0640.jpg,Dexter,True,Dexter,Dexter,0.0,0.0,0.733,True
+P0641.jpg,Emlidus,True,Emidix,Emidix,42.86,42.86,0.465,False
+P0642.jpg,lanolin,False,Neulin,Neurolin,57.14,57.14,0.586,False
+P0643.jpg,m-lucas 10,True,m-lucaD0,m-lucas,30.0,30.0,0.409,False
+P0644.jpg,DON A,True,Drniir,Drniir,80.0,80.0,0.432,False
+P0645.jpg,Xinc,True,Nexe,nexe,100.0,100.0,0.636,False
+P0646.jpg,norium,True,Nexilam,Nexilam,66.67,66.67,0.395,False
+P0647.jpg,Nameton,True,Norotin,Norestin,57.14,57.14,0.594,False
+P0648.jpg,voligel,False,votrer,votrer,57.14,57.14,0.407,False
+P0649.jpg,Gel,False,tnet,tnet,100.0,100.0,0.619,False
+P0650.jpg,Combicid,False,CeftoraDs,CeftoraDs,87.5,87.5,0.273,False
+P0651.jpg,cildip,True,Die,Diet,66.67,83.33,0.485,False
+P0652.jpg,Naproxen,False,Neroen,Neuroxen,37.5,25.0,0.507,False
+P0653.jpg,Salost,True,Delitet,Delitet,83.33,83.33,0.436,False
+P0654.jpg,Dexter,True,Detir,Detir,33.33,33.33,0.518,False
+P0655.jpg,m-lucas 10,True,m-luc10,m-lucas 10,30.0,0.0,0.487,True
+P0656.jpg,propenta,False,Antom B,Antom B,100.0,100.0,0.403,False
+P0657.jpg,Ecosprin,True,Esorin,Sekorin,37.5,50.0,0.531,False
+P0658.jpg,Dexter,True,Dexter,Dexter,0.0,0.0,0.776,True
+P0659.jpg,Dexter,True,Deier,Deier,33.33,33.33,0.541,False
+P0660.jpg,Gefapix,False,Gtfrex,Gtfrex,57.14,57.14,0.349,False
+P0661.jpg,Monas 10,False,Morocin,Morocin,75.0,75.0,0.401,False
+P0662.jpg,fexo,True,Fe,Fe,50.0,50.0,0.442,False
+P0663.jpg,Dexter,True,Cetr 0,Cetr 0,83.33,83.33,0.316,False
+P0664.jpg,Neuroxen,True,Nalbumef,Nabumef,75.0,75.0,0.432,False
+P0665.jpg,m-lucas 10,True,Fir,Fir,100.0,100.0,0.28,False
+P0666.jpg,Naproxen,False,Neuroxen,Neuroxen,25.0,25.0,0.723,False
+P0667.jpg,radiflex,False,Balfex,Balfex,50.0,50.0,0.334,False
+P0668.jpg,DON A,True,Calbol D,Calbo D,120.0,120.0,0.429,False
+P0669.jpg,Dexter 60,True,Dextir x,Dextir x,33.33,33.33,0.487,False
+P0670.jpg,Denixil,False,Dexvil,Deixil,42.86,14.29,0.61,False
+P0671.jpg,moxilin,False,monler,monler,57.14,57.14,0.395,False
+P0672.jpg,Montene,True,mautalax,mautalax,85.71,85.71,0.378,False
+P0673.jpg,Fenadin,True,Pecil,Pecil,71.43,71.43,0.325,False
+P0674.jpg,Napa,True,Nexe,nexe,75.0,75.0,0.613,False
+P0675.jpg,Dexter,True,Dexir,Dexin,33.33,50.0,0.38,False
+P0676.jpg,probio,False,Arlilin,Arlin,83.33,66.67,0.377,False
+P0677.jpg,DON A,True,Doxn f,Doxn f,40.0,40.0,0.341,False
+P0678.jpg,denixil,False,Devil,Devixil,42.86,14.29,0.541,False
+P0679.jpg,Neuroxen,True,Neuroxem,Neuroxen,12.5,0.0,0.661,True
+P0680.jpg,Asynta,True,Alomel,Alomel,83.33,83.33,0.392,False
+P0681.jpg,Dexter,True,Dexter,Dexter,0.0,0.0,0.792,True
+P0682.jpg,Bislol,True,Caidef,Caidef,100.0,100.0,0.381,False
+P0683.jpg,rosu,True,Def,Def,100.0,100.0,0.263,False
+P0684.jpg,Dexter,True,Nese,Nese,66.67,66.67,0.49,False
+P0685.jpg,Alfane,True,Bote,Bote,83.33,83.33,0.352,False
+P0686.jpg,DON A,True,Dexiir,Dexiir,100.0,100.0,0.41,False
+P0687.jpg,Dexter,True,Dexter,Dexter,0.0,0.0,0.721,True
+P0688.jpg,Avolac,True,Ailis,Ailis,66.67,66.67,0.349,False
+P0689.jpg,Toramax,False,Tormax,Torax,14.29,28.57,0.547,False
+P0690.jpg,Relentus,True,NaluoD0,NaluoD0,87.5,87.5,0.369,False
+P0691.jpg,arth,True,Zye,Zye,100.0,100.0,0.227,False
+P0692.jpg,Neuroxen,True,Neuroem,Neuroxen,25.0,0.0,0.704,True
+P0693.jpg,Calbon,False,Caloe,Calbo,33.33,16.67,0.573,False
+P0694.jpg,Dexter,True,Dexter,Dexter,0.0,0.0,0.774,True
+P0695.jpg,Flamfix,False,Plorex,Plorex,71.43,71.43,0.407,False
+P0696.jpg,arth,True,Aitin,atlin,75.0,100.0,0.398,False
+P0697.jpg,Neuroxen,True,Neuroxen,Neuroxen,0.0,0.0,0.667,True
+P0698.jpg,m-lucas 10,True,m-lucis,m-lucas,40.0,30.0,0.489,False
+P0699.jpg,m-lucas,True,m-l 10,m-l 10,57.14,57.14,0.355,False
+P0700.jpg,Fenadin,True,Feidir,Feidir,42.86,42.86,0.299,False
+P0701.jpg,Terbikill,False,Torlcix,Torix,66.67,66.67,0.359,False
+P0702.jpg,Xyril,True,xiil,xiil,40.0,40.0,0.302,False
+P0703.jpg,Biscor,True,Rilef,Rilef,83.33,83.33,0.279,False
+P0704.jpg,Dexter,True,Dexter,Dexter,0.0,0.0,0.723,True
+P0705.jpg,Combicid,False,Cablcil,Cablcil,50.0,50.0,0.477,False
+P0706.jpg,Gintex,True,Clifex,Clifex,66.67,66.67,0.387,False
+P0707.jpg,Estes,True,Eler,Regler,60.0,80.0,0.532,False
+P0708.jpg,Setra,False,Deter,Dexter,60.0,80.0,0.496,False
+P0709.jpg,Escilex,True,Eslilex,Eslilex,14.29,14.29,0.453,False
+P0710.jpg,vigorex,True,mitrmax,mitrmax,71.43,71.43,0.397,False
+P0711.jpg,Dexter,True,Dexter,Dexter,0.0,0.0,0.778,True
+P0712.jpg,E-vit,True,Emitit,emistat,60.0,100.0,0.499,False
+P0713.jpg,m-lucas 10,True,m-luca10,m-lucas 10,20.0,0.0,0.445,True
+P0714.jpg,Ecosprin Plus,True,Frsefs,Frsefs,84.62,84.62,0.239,False
+P0715.jpg,Rivarox,True,Nexrox,nexpro,57.14,71.43,0.453,False
+P0716.jpg,Bislol,True,Roler,Rolae,83.33,83.33,0.385,False
+P0717.jpg,rosu,True,Nio,Nio,100.0,100.0,0.313,False
+P0718.jpg,Dexter,True,Dexter,Dexter,0.0,0.0,0.633,True
+P0719.jpg,Alfane,True,milex,milex,100.0,100.0,0.383,False
+P0720.jpg,Neuroxen,True,Neuroen,Neuroxen,12.5,0.0,0.704,True
+P0721.jpg,m-lucas 10,True,m-lclD0,m-lclD0,50.0,50.0,0.368,False
+P0722.jpg,Dexter,True,Deter,Dexter,16.67,0.0,0.619,True
+P0723.jpg,Calboral dx,True,CalolD0,CalolD0,45.45,45.45,0.38,False
+P0724.jpg,deviry,False,Detrer,Dexter,66.67,66.67,0.471,False
+P0725.jpg,Bislol,True,Esem,Esem,83.33,83.33,0.368,False
+P0726.jpg,rosu,True,cme,cme,100.0,100.0,0.577,False
+P0727.jpg,vbi care,False,vilbcre,vilbcre,50.0,50.0,0.41,False
+P0728.jpg,ENQ,False,Eef,Eef,66.67,66.67,0.46,False
+P0729.jpg,Setra,False,lir,lir,80.0,80.0,0.309,False
+P0730.jpg,Gintex,True,Biltex,Lubilex,33.33,83.33,0.323,False
+P0731.jpg,vigorex,True,Oitpron,Oitpron,71.43,71.43,0.34,False
+P0732.jpg,Dexter,True,Dexter,Dexter,0.0,0.0,0.645,True
+P0733.jpg,clacef,True,Cilief,Cilief,50.0,50.0,0.414,False
+P0734.jpg,m-lucas 10,True,m-ucax,m-lucas,50.0,30.0,0.51,False
+P0735.jpg,acliz plus,True,Defilax,deflaxen,80.0,100.0,0.316,False
+P0736.jpg,Dexter,True,Defaix,Defalin,66.67,83.33,0.425,False
+P0737.jpg,Amlip,False,Deer,Dexter,100.0,120.0,0.56,False
+P0738.jpg,Cildip,True,Cildex,Escilex,33.33,83.33,0.466,False
+P0739.jpg,denixil,False,Deixil,Deixil,14.29,14.29,0.473,False
+P0740.jpg,folzin,False,Alacin,Alacin,66.67,66.67,0.513,False
+P0741.jpg,Calboral,True,Calco-D,Calcor-D,50.0,37.5,0.607,False
+P0742.jpg,esprazo,True,Cesprze,Cesprze,42.86,42.86,0.422,False
+P0743.jpg,Neuro,False,Nexom,Nexum,60.0,60.0,0.65,False
+P0744.jpg,acliz plus,True,CalboiDs,Calbo-D,80.0,90.0,0.255,False
+P0745.jpg,geolan,False,cesoox,cesoox,83.33,83.33,0.27,False
+P0746.jpg,naprox,True,Neprax,Neprax,33.33,33.33,0.506,False
+P0747.jpg,esprazo,True,Espraze,Esprazo,14.29,0.0,0.508,True
+P0748.jpg,Napa,True,Nexu,Nexum,75.0,100.0,0.508,False
+P0749.jpg,Zimax,True,Ciliugax,Ciliugax,100.0,100.0,0.356,False
+P0750.jpg,montene,True,Mertrae,Mertrae,57.14,57.14,0.437,False
+P0751.jpg,Neuro B,True,Neuro-B,neuro-b,14.29,14.29,0.885,False
+P0752.jpg,Calboral,True,Calbo-e,Calbo-D,37.5,37.5,0.59,False
+P0753.jpg,Amlip,False,Arnidtix,Arnidtix,120.0,120.0,0.356,False
+P0754.jpg,Calboral,True,CalbcoeD,Calbo-D,50.0,37.5,0.562,False
+P0755.jpg,folzin,False,Algin,Algin,50.0,50.0,0.661,False
+P0756.jpg,Esprazo,True,Eepraze,Eepraze,28.57,28.57,0.571,False
+P0757.jpg,viset,True,lilcet,lilcet,60.0,60.0,0.454,False
+P0758.jpg,Neuro-B,True,Neuo-B,neuro-b,14.29,0.0,0.766,True
+P0759.jpg,Napa,True,Eeotron,Geoton,175.0,150.0,0.336,False
+P0760.jpg,Cap. Foldin,False,Cab falin,Cab falin,36.36,36.36,0.479,False
+P0761.jpg,Calboral,True,Calbcoel,Calbo,37.5,37.5,0.482,False
+P0762.jpg,Nexum,True,Nexem,nexe,20.0,40.0,0.629,False
+P0763.jpg,Neuro,False,Nexe,nexe,60.0,60.0,0.782,False
+P0764.jpg,Napa,True,Nex-B,Nex-B,100.0,100.0,0.611,False
+P0765.jpg,lecor,True,Oeftrae,Oeftrae,100.0,100.0,0.348,False
+P0766.jpg,Revarol,False,Bestal,betaloc,71.43,57.14,0.41,False
+P0767.jpg,Gerhinal,False,Oeftrazle,Oeftrazle,87.5,87.5,0.608,False
+P0768.jpg,folzin,False,Fuidin,Fuidin,50.0,50.0,0.499,False
+P0769.jpg,Nexum,True,Nexuum,Nexum,20.0,0.0,0.545,True
+P0770.jpg,Neuro B,True,Neuro-B,neuro-b,14.29,14.29,0.839,False
+P0771.jpg,Napa,True,napa,napa,0.0,0.0,0.618,True
+P0772.jpg,Calboral,True,Eimax,Zimax,87.5,87.5,0.475,False
+P0773.jpg,Montene,True,Merpaze,Merpaze,71.43,71.43,0.494,False
+P0774.jpg,calboral,True,Aigin,Algin,87.5,75.0,0.402,False
+P0775.jpg,Folzin,False,Neuroxen,Neuroxen,116.67,116.67,0.714,False
+P0776.jpg,Plus,False,xiet,xiet,100.0,100.0,0.553,False
+P0777.jpg,Dekalin,True,Relxin,Relxin,57.14,57.14,0.427,False
+P0778.jpg,Zimax,True,ceorac,etorac,100.0,100.0,0.302,False
+P0779.jpg,Neuro,False,Nexox,Nexox,60.0,60.0,0.681,False
+P0780.jpg,Calboral,True,Calboail,Calboral,25.0,0.0,0.648,True
+P0781.jpg,Flugal,True,Flugil,Flugal,16.67,0.0,0.442,True
+P0782.jpg,lecor,True,cee,cee,80.0,80.0,0.612,False
+P0783.jpg,A-fun,False,Mrpflin,Mrpflin,100.0,100.0,0.349,False
+P0784.jpg,Neuro,False,Emifain,Emifain,140.0,140.0,0.365,False
+P0785.jpg,Amlip,False,Amitin,Amitip,60.0,40.0,0.398,False
+P0786.jpg,calboral,True,Calboael,Calboral,25.0,0.0,0.59,True
+P0787.jpg,Folzin,False,Folicin,Folicin,33.33,33.33,0.489,False
+P0788.jpg,Nexum,True,Eeorer,Eeorer,100.0,100.0,0.477,False
+P0789.jpg,visel,False,Cildcaf,Cildcaf,120.0,120.0,0.37,False
+P0790.jpg,Neuro,False,Cicir,Cicir,100.0,100.0,0.388,False
+P0791.jpg,Calboral,True,Cifpron,ciprox,75.0,75.0,0.306,False
+P0792.jpg,Folzin,False,Alin,atlin,50.0,50.0,0.577,False
+P0793.jpg,epitra,False,rexe s,rexe s,100.0,100.0,0.376,False
+P0794.jpg,Neuro,False,Nexe,nexe,60.0,60.0,0.773,False
+P0795.jpg,Calboral,True,Dinmax,Doximax,87.5,87.5,0.401,False
+P0796.jpg,Montene,True,Meptfiae,Meptfiae,71.43,71.43,0.358,False
+P0797.jpg,Neuro,False,Sexpeex,Sexpeex,120.0,120.0,0.282,False
+P0798.jpg,Ambroy,False,Mrncoaex,Mrncoaex,116.67,116.67,0.308,False
+P0799.jpg,Desolon,True,Derain,Dekalin,57.14,42.86,0.631,False
+P0800.jpg,pel. Desolan,False,nalboaen,nalboaen,75.0,75.0,0.44,False
+P0801.jpg,Barbit,True,merae,merae,83.33,83.33,0.434,False
+P0802.jpg,Flugal,True,Alugil,Alugil,33.33,33.33,0.408,False
+P0803.jpg,Naprox,True,Esoroaex,Esoroaex,83.33,83.33,0.445,False
+P0804.jpg,Neuro,False,Nexe,nexe,60.0,60.0,0.799,False
+P0805.jpg,calboral,True,Calboel,Calbo,25.0,37.5,0.521,False
+P0806.jpg,Arnitip,False,Amaitin,Matina,42.86,85.71,0.504,False
+P0807.jpg,epitra,False,Eestra,Eestra,33.33,33.33,0.387,False
+P0808.jpg,Folzin,False,Felin,Felin,33.33,33.33,0.467,False
+P0809.jpg,Calboral,True,Calboael,Calboral,25.0,0.0,0.653,True
+P0810.jpg,Nexum,True,Nexum,Nexum,0.0,0.0,0.542,True
+P0811.jpg,Neuro,False,nexo,nexpro,40.0,40.0,0.637,False
+P0812.jpg,Linax,False,Dinme,Dimex,60.0,60.0,0.441,False
+P0813.jpg,Montene,True,Mortei-D,Mortei-D,57.14,57.14,0.411,False
+P0814.jpg,Microgest,True,Malroape,Malroape,66.67,66.67,0.32,False
+P0815.jpg,Revatol,False,rexocil,rexocil,57.14,57.14,0.378,False
+P0816.jpg,Calboral,True,Calbcorel,Calboral,25.0,0.0,0.578,True
+P0817.jpg,Folzin,False,Flcin,Flcin,33.33,33.33,0.614,False
+P0818.jpg,Norium,True,Neuro-x,neuro-b,83.33,83.33,0.572,False
+P0819.jpg,viset,True,lidcet,lidcet,60.0,60.0,0.524,False
+P0820.jpg,Neuro,False,Nexe,nexe,60.0,60.0,0.537,False
+P0821.jpg,Barbit,True,Bisdtit,Bisdtit,66.67,66.67,0.411,False
+P0822.jpg,geolan,False,Cexgon,Cexgon,66.67,66.67,0.376,False
+P0823.jpg,Novelon lite,True,NalbuolD,NalbuolD,75.0,75.0,0.386,False
+P0824.jpg,Seclo,True,Cilon,Cilon,80.0,80.0,0.468,False
+P0825.jpg,Neuro,False,Nexem,nexe,60.0,60.0,0.64,False
+P0826.jpg,Calbo,True,Cialin,Callin,60.0,60.0,0.423,False
+P0827.jpg,Naprox,True,Naxax,Naxax,50.0,50.0,0.563,False
+P0828.jpg,Flugal,True,Flupel,Fluelox,33.33,66.67,0.443,False
+P0829.jpg,Lecor,True,Ceex,Ceex,80.0,80.0,0.439,False
+P0830.jpg,Amitip,True,Aistin,Omastin,50.0,66.67,0.399,False
+P0831.jpg,epitra,False,Esstrex,Esstrex,66.67,66.67,0.473,False
+P0832.jpg,Folzin,False,Flelin,Flelin,50.0,50.0,0.497,False
+P0833.jpg,Calboral,True,Calboil,Calbo,25.0,37.5,0.584,False
+P0834.jpg,Nexum,True,Nexum,Nexum,0.0,0.0,0.694,True
+P0835.jpg,Neuro,False,Nexe,nexe,60.0,60.0,0.755,False
+P0836.jpg,Acliz Plus,True,fclboail,fclboail,70.0,70.0,0.289,False
+P0837.jpg,geolan,False,Fextin,Fextin,66.67,66.67,0.509,False
+P0838.jpg,Fenix-v,True,conix-V,conix-V,28.57,28.57,0.286,False
+P0839.jpg,Calboral-DX,True,CalboiaD,Calbo-D,36.36,36.36,0.426,False
+P0840.jpg,Nexum,True,Nexem,nexe,20.0,40.0,0.617,False
+P0841.jpg,Neuro,False,Nexe,nexe,60.0,60.0,0.816,False
+P0842.jpg,Combicid,False,Omitacit,Omitacit,62.5,62.5,0.321,False
+P0843.jpg,Ointment,True,Eitmax,Eitmax,62.5,62.5,0.478,False
+P0844.jpg,Rupa,True,Fyuex,Fyuex,100.0,100.0,0.385,False
+P0845.jpg,Fungidal,False,Fumpcin,Fumpcin,75.0,75.0,0.321,False
+P0846.jpg,demelon,False,Dexvin,Dexin,57.14,57.14,0.594,False
+P0847.jpg,Nexum,True,Nexum,Nexum,0.0,0.0,0.704,True
+P0848.jpg,Flugal,True,Flugil,Flugal,16.67,0.0,0.503,True
+P0849.jpg,Dekalin,True,Deilin,Delfian,28.57,57.14,0.639,False
+P0850.jpg,Lecor,True,Cale,Cale,100.0,100.0,0.333,False
+P0851.jpg,Amitip,True,Frmit,Fremit,66.67,83.33,0.45,False
+P0852.jpg,Neuro,False,Nex-V,Nex-V,60.0,60.0,0.714,False
+P0853.jpg,calcor,False,celon,celon,50.0,50.0,0.415,False
+P0854.jpg,Calboral,True,Celboel,Celboel,37.5,37.5,0.439,False
+P0855.jpg,Folzin,False,Filcin,Filcin,33.33,33.33,0.604,False
+P0856.jpg,Esprazo,True,Depazen,Depazen,71.43,71.43,0.414,False
+P0857.jpg,Algin,True,Algin,Algin,0.0,0.0,0.607,True
+P0858.jpg,Neuro,False,Nexe,nexe,60.0,60.0,0.754,False
+P0859.jpg,Algin Plus,False,Aeli 0,Aeli 0,70.0,70.0,0.278,False
+P0860.jpg,Gestrenol,False,Deroe,Deroe,66.67,66.67,0.529,False
+P0861.jpg,Calboral,True,Calcoel,Calcoel,37.5,37.5,0.574,False
+P0862.jpg,Folzin,False,Fesoein,Fesoein,66.67,66.67,0.439,False
+P0863.jpg,Nexum,True,Neure,Neuroxen,60.0,100.0,0.526,False
+P0864.jpg,Algin,True,Algin,Algin,0.0,0.0,0.828,True
+P0865.jpg,zimax,True,Zimox,Zimax,20.0,0.0,0.356,True
+P0866.jpg,Montene,True,vontalan,vontalan,71.43,71.43,0.511,False
+P0867.jpg,Neuro,False,Nexem,nexe,60.0,60.0,0.711,False
+P0868.jpg,Gestrenol,False,Ceftren,Ceftron,44.44,55.56,0.437,False
+P0869.jpg,Flugal,True,Flugil,Flugal,16.67,0.0,0.55,True
+P0870.jpg,Dekalin,True,Dexvlin,Dexin,28.57,42.86,0.604,False
+P0871.jpg,Naprox,True,Nexrax,Nexrax,50.0,50.0,0.664,False
+P0872.jpg,Lecor,True,calac,calacef,100.0,100.0,0.298,False
+P0873.jpg,Seclo,True,clen,clen,80.0,80.0,0.339,False
+P0874.jpg,Neuro,False,Nexe,nexe,60.0,60.0,0.779,False
+P0875.jpg,Calboral,True,Calboril,Calboral,12.5,0.0,0.459,True
+P0876.jpg,Amitip,True,Emitil,Emitil,33.33,33.33,0.51,False
+P0877.jpg,fenix-v,True,Fenix-0,Fenix-V,14.29,0.0,0.464,True
+P0878.jpg,Calboral-DX,True,CalboD,Calbo-D,45.45,36.36,0.571,False
+P0879.jpg,Nexum,True,Nexum,Nexum,0.0,0.0,0.701,True
+P0880.jpg,Mups,False,Nixce,Nixce,125.0,125.0,0.376,False
+P0881.jpg,Neuro B,True,Neuro-B,neuro-b,14.29,14.29,0.825,False
+P0882.jpg,zimax,True,Domax,Doximax,40.0,60.0,0.406,False
+P0883.jpg,Montene,True,Montalis,Montair,57.14,42.86,0.446,False
+P0884.jpg,Gestrenol,False,Bertail,Bertail,66.67,66.67,0.423,False
+P0885.jpg,gascon,True,oanon,oanon,50.0,50.0,0.287,False
+P0886.jpg,demelon,False,Dexrixin,Dexin,71.43,57.14,0.511,False
+P0887.jpg,Naprox,True,Neprox,nexpro,16.67,50.0,0.572,False
+P0888.jpg,Esprazo,True,Esprzex,Esprzex,42.86,42.86,0.521,False
+P0889.jpg,Neuro,False,Nexem,nexe,60.0,60.0,0.684,False
+P0890.jpg,Calboral,True,Calboel,Calbo,25.0,37.5,0.602,False
+P0891.jpg,Amitip,True,Arnitit,Anitip,50.0,16.67,0.397,False
+P0892.jpg,epitra,False,Eiton,Eiton,50.0,50.0,0.539,False
+P0893.jpg,D Cap,False,C-nc  s,C-nc  s,120.0,120.0,0.267,False
+P0894.jpg,Calboral,True,Calborel,Calboral,12.5,0.0,0.583,True
+P0895.jpg,Folzin,False,Feoin,Fenodin,50.0,66.67,0.545,False
+P0896.jpg,Nexe mups,True,Nexe ups,Nexe mups,11.11,0.0,0.477,True
+P0897.jpg,Algin,True,Algin,Algin,0.0,0.0,0.674,True
+P0898.jpg,Neuro B,True,Neuro-B,neuro-b,14.29,14.29,0.831,False
+P0899.jpg,Barbit,True,Besetit,Besetit,66.67,66.67,0.422,False
+P0900.jpg,gascon,True,Aoprin,Aspirin,83.33,83.33,0.42,False
+P0901.jpg,Gestrenol,False,Ceftrael,Ceftrael,55.56,55.56,0.383,False
+P0902.jpg,Normen,False,Neroxe,Neuroxen,66.67,66.67,0.704,False
+P0903.jpg,AC PR,False,Ala,Ala,80.0,80.0,0.489,False
+P0904.jpg,Seclo,True,Clin,clarin,80.0,120.0,0.61,False
+P0905.jpg,Neuro B,True,Neuro-B,neuro-b,14.29,14.29,0.845,False
+P0906.jpg,Calboral,True,Calboel,Calbo,25.0,37.5,0.627,False
+P0907.jpg,Amitip,True,Emitin,Tmiptin,33.33,50.0,0.632,False
+P0908.jpg,epitra,False,Esirex,Eslilex,66.67,83.33,0.423,False
+P0909.jpg,Folzin,False,Felin,Felin,33.33,33.33,0.53,False
+P0910.jpg,Calboral,True,Calbcoae,Calbo,37.5,37.5,0.542,False
+P0911.jpg,Esprazo,True,Eepraze,Eepraze,28.57,28.57,0.611,False
+P0912.jpg,Algin,True,Algin,Algin,0.0,0.0,0.76,True
+P0913.jpg,Neuro B,True,Neuro-B,neuro-b,14.29,14.29,0.848,False
+P0914.jpg,Gestrenol,False,Ceftro-e,Ceftron,66.67,55.56,0.465,False
+P0915.jpg,Desolon,True,Doroeil,Doroeil,71.43,71.43,0.287,False
+P0916.jpg,Seclo,True,eir,eir,80.0,80.0,0.348,False
+P0917.jpg,Naprox,True,Neprox,nexpro,16.67,50.0,0.341,False
+P0918.jpg,Neuro,False,Napo,Naprox,60.0,60.0,0.46,False
+P0919.jpg,Calboral,True,Calboel,Calbo,25.0,37.5,0.528,False
+P0920.jpg,Amitip,True,Emstil,Esotil,50.0,66.67,0.485,False
+P0921.jpg,Epitra,False,Esitex,Eslilex,50.0,83.33,0.479,False
+P0922.jpg,Flugal,True,Flugal,Flugal,0.0,0.0,0.491,True
+P0923.jpg,Lecor,True,Celin,Celin,80.0,80.0,0.467,False
+P0924.jpg,Folzin,False,Fesirin,Fesirin,66.67,66.67,0.432,False
+P0925.jpg,Calboral,True,Calboael,Calboral,25.0,0.0,0.58,True
+P0926.jpg,Nexum,True,Nexum,Nexum,0.0,0.0,0.722,True
+P0927.jpg,Algin,True,Algin,Algin,0.0,0.0,0.673,True
+P0928.jpg,Neuro,False,Nexox,Nexox,60.0,60.0,0.592,False
+P0929.jpg,Gestrenol,False,Ceftrme,Ceftrme,66.67,66.67,0.41,False
+P0930.jpg,Fenix-v,True,Fexix-x,Fexix-x,28.57,28.57,0.48,False
+P0931.jpg,Calboral DX,True,Calboae,Calbo,45.45,54.55,0.629,False
+P0932.jpg,Nexum,True,Nexum,Nexum,0.0,0.0,0.703,True
+P0933.jpg,Neuro B,True,Neuro-B,neuro-b,14.29,14.29,0.784,False
+P0934.jpg,Bukof,False,Beotet,Beotet,100.0,100.0,0.41,False
+P0935.jpg,Microgest,True,Nauroge,Nauroge,55.56,55.56,0.433,False
+P0936.jpg,Folzin,False,Fecein,Fecein,50.0,50.0,0.417,False
+P0937.jpg,calboral,True,Caloel,Caloel,37.5,37.5,0.565,False
+P0938.jpg,Nexum,True,Nexum,Nexum,0.0,0.0,0.648,True
+P0939.jpg,Algin,True,Algin,Algin,0.0,0.0,0.711,True
+P0940.jpg,Neuro,False,Nexe,nexe,60.0,60.0,0.711,False
+P0941.jpg,Acliz Plus,True,Celocae,Celocae,90.0,90.0,0.336,False
+P0942.jpg,geolan,False,Calgre,Calgre,100.0,100.0,0.325,False
+P0943.jpg,demelon,False,Dexoxen,Dexoxen,57.14,57.14,0.354,False
+P0944.jpg,Flugal,True,Flugil,Flugal,16.67,0.0,0.481,True
+P0945.jpg,Nexum,True,Nexuum,Nexum,20.0,0.0,0.615,True
+P0946.jpg,Naprox,True,Neurex,Endurex,50.0,66.67,0.745,False
+P0947.jpg,Neuro B,True,Neuro-B,neuro-b,14.29,14.29,0.806,False
+P0948.jpg,calboral,True,Calboael,Calboral,25.0,0.0,0.597,True
+P0949.jpg,Epitra,False,Detrex,Detrex,83.33,83.33,0.394,False
+P0950.jpg,Amitip,True,Aitin,atlin,33.33,66.67,0.481,False
+P0951.jpg,Fenix,False,Fein,Fein,40.0,40.0,0.478,False
+P0952.jpg,Calboral-DX,True,CalboaD,Calbo-D,36.36,36.36,0.445,False
+P0953.jpg,Esprazo,True,Esprzex,Esprzex,42.86,42.86,0.451,False
+P0954.jpg,Algin,True,Algin,Algin,0.0,0.0,0.442,True
+P0955.jpg,Neuro-B,True,Neuro-B,neuro-b,0.0,0.0,0.781,True
+P0956.jpg,?icrogent,False,Caluoae,Caluoae,77.78,77.78,0.385,False
+P0957.jpg,Nystat,False,maptal,maptal,66.67,66.67,0.422,False
+P0958.jpg,ESCilex,True,Dein,Dexin,85.71,85.71,0.438,False
+P0959.jpg,Escilex,True,Elex,Elex,42.86,42.86,0.408,False
+P0960.jpg,Tryptin,True,Torlil,Torlil,71.43,71.43,0.409,False
+P0961.jpg,Nexum,True,Nexum,Nexum,0.0,0.0,0.684,True
+P0962.jpg,Xyril,True,xeil,xeil,40.0,40.0,0.451,False
+P0963.jpg,Cantilid,False,Calcid,Caficid,50.0,37.5,0.312,False
+P0964.jpg,calboral,True,Cepifns,Cepifns,87.5,87.5,0.259,False
+P0965.jpg,Farofew,False,Frotin,Ruotinl,57.14,100.0,0.464,False
+P0966.jpg,Malucan,False,m-licax,m-licax,42.86,42.86,0.454,False
+P0967.jpg,Esprazo,True,Arnmef,Arnmef,100.0,100.0,0.441,False
+P0968.jpg,reelife,True,Reifer,Rexlife,42.86,14.29,0.356,False
+P0969.jpg,lufilox,False,Calilax,Arlila,57.14,71.43,0.431,False
+P0970.jpg,Avolac,True,Alox,Paloxi,66.67,83.33,0.359,False
+P0971.jpg,Dexter,True,Dextir,Dexter,16.67,0.0,0.624,True
+P0972.jpg,Deuxil,False,Devil,Devixil,33.33,33.33,0.707,False
+P0973.jpg,Nystat,False,Nail,Nail,83.33,83.33,0.37,False
+P0974.jpg,Setra,False,Defin,Delfian,80.0,100.0,0.454,False
+P0975.jpg,Escilex,True,Eslen,Eslen,42.86,42.86,0.464,False
+P0976.jpg,Tryptin,True,Trglil,Trglil,57.14,57.14,0.436,False
+P0977.jpg,Nexum,True,Nexum,Nexum,0.0,0.0,0.589,True
+P0978.jpg,Don A,True,Deief,Deief,80.0,80.0,0.426,False
+P0979.jpg,Xinc,True,Niux,Niux,75.0,75.0,0.368,False
+P0980.jpg,Zovia,False,Feir,Feir,80.0,80.0,0.388,False
+P0981.jpg,Zymet Pro,True,Oemitil,Oemitil,77.78,77.78,0.355,False
+P0982.jpg,algin,True,Aiix,Aiix,60.0,60.0,0.363,False
+P0983.jpg,Paloxi,True,Pilex,Pilex,50.0,50.0,0.39,False
+P0984.jpg,finix,True,Flax,flamex,60.0,80.0,0.368,False
+P0985.jpg,cefotil,True,ceftalil,cefotil,42.86,0.0,0.368,True
+P0986.jpg,FLAMEX,True,Fal vax,Fal vax,66.67,66.67,0.452,False
+P0987.jpg,Bilon,False,Coiron,Ncotion,60.0,100.0,0.317,False
+P0988.jpg,sergel,True,Cepgef,Cepgef,50.0,50.0,0.416,False
+P0989.jpg,Bartrocin,False,Celoiin,Celoiin,66.67,66.67,0.414,False
+P0990.jpg,ointment,True,Cmlbcoit,Cmlbcoit,87.5,87.5,0.348,False
+P0991.jpg,viodin,False,vilbcin,vilbcin,50.0,50.0,0.469,False
+P0992.jpg,mouthwash,False,Maltuoae,Maltuoae,66.67,66.67,0.326,False
+P0993.jpg,Bislol,True,Roler,Rolae,83.33,83.33,0.275,False
+P0994.jpg,Ecosprin,True,Etail,Etail,75.0,75.0,0.393,False
+P0995.jpg,zithrox,False,Pofrex,Pofrex,71.43,71.43,0.331,False
+P0996.jpg,m-lucas,True,m-lce,m-lce,42.86,42.86,0.58,False
+P0997.jpg,Dophylin,False,Doptflix,Doptflix,37.5,37.5,0.273,False
+P0998.jpg,Neuroxen,True,Neuroem,Neuroxen,25.0,0.0,0.64,True
+P0999.jpg,sergel,True,Algil,Algin,66.67,83.33,0.422,False
+P1000.jpg,celebrex,False,Caltoaxe,Caltoaxe,75.0,75.0,0.431,False
+P1001.jpg,Fusid,False,Poxef,Poxef,100.0,100.0,0.283,False
+P1002.jpg,Vildamet,True,milbomef,milbomef,50.0,50.0,0.408,False
+P1003.jpg,Emazid,False,Emer,Emezrd,66.67,33.33,0.526,False
+P1004.jpg,Dexter,True,Dexrter,Dexter,16.67,0.0,0.564,True
+P1005.jpg,algin,True,Decit,Decit,80.0,80.0,0.439,False
+P1006.jpg,gaviflux,False,Omitae,Omitae,87.5,87.5,0.39,False
+P1007.jpg,uliv,True,uo,uo,75.0,75.0,0.261,False
+P1008.jpg,prolix,False,Allax,Allax,66.67,66.67,0.344,False
+P1009.jpg,Zymet,True,Emet,Emetid,40.0,80.0,0.482,False
+P1010.jpg,Dexter,True,Dexter,Dexter,0.0,0.0,0.626,True
+P1011.jpg,Denixil,False,Dexvil,Deixil,42.86,14.29,0.649,False
+P1012.jpg,gaviflux,False,Berofe,Berofe,87.5,87.5,0.251,False
+P1013.jpg,Bislol 5,False,Belir f,Belir f,62.5,62.5,0.281,False
+P1014.jpg,M-lucas,True,m-lucas,m-lucas,0.0,0.0,0.463,True
+P1015.jpg,ginoba,True,Glocis,Glocis,83.33,83.33,0.221,False
+P1016.jpg,moxilin,False,movlin,movlin,28.57,28.57,0.558,False
+P1017.jpg,vergon,True,Nuron,Neuroxen,50.0,83.33,0.334,False
+P1018.jpg,Denixil,False,Devil,Devixil,42.86,14.29,0.65,False
+P1019.jpg,m-lucas,True,Algalix,alafix,100.0,85.71,0.298,False
+P1020.jpg,viglimet,False,vifamif,vifamif,62.5,62.5,0.338,False
+P1021.jpg,Emlidus,True,Entiodex,Entiodex,71.43,71.43,0.31,False
+P1022.jpg,nutrifil,False,m-ufil,m-ufil,62.5,62.5,0.328,False
+P1023.jpg,Dexter,True,Dexter,Dexter,0.0,0.0,0.791,True
+P1024.jpg,Escolex,False,Eslilon,Geslon,57.14,71.43,0.491,False
+P1025.jpg,Revocit,True,Deveil,Devixil,57.14,57.14,0.428,False
+P1026.jpg,Coralcal,False,Bolcal,Bolcal,37.5,37.5,0.309,False
+P1027.jpg,maxpro,True,Nuof10,Nuof10,100.0,100.0,0.338,False
+P1028.jpg,Neuroxen,True,Neuoxen,Neuroxen,12.5,0.0,0.507,True
+P1029.jpg,drise,False,Xio,Xio,80.0,80.0,0.402,False
+P1030.jpg,m-lucas,True,m-lc10,m-lc10,42.86,42.86,0.264,False
+P1031.jpg,doxoven,True,Deven,Deven,42.86,42.86,0.27,False
+P1032.jpg,don A,True,Roxit,toxit,80.0,80.0,0.385,False
+P1033.jpg,Xinc,True,xie,xie,50.0,50.0,0.64,False
+P1034.jpg,Xyril,True,Noril,menoril,40.0,80.0,0.389,False
+P1035.jpg,Dexter,True,Dexter,Dexter,0.0,0.0,0.802,True
+P1036.jpg,Revocit,True,Deecil,Deecil,57.14,57.14,0.415,False
+P1037.jpg,ostocal,True,Calimef,Calimef,100.0,100.0,0.35,False
+P1038.jpg,maxpro,True,Nexifex,Nexifex,100.0,100.0,0.412,False
+P1039.jpg,Algin,True,Efin,Efin,60.0,60.0,0.478,False
+P1040.jpg,uliv,True,uler,uler,50.0,50.0,0.379,False
+P1041.jpg,prolix,False,Aoix,Aoix,50.0,50.0,0.35,False
+P1042.jpg,Zymet,True,Emet,Emetid,40.0,80.0,0.375,False
+P1043.jpg,Dexter,True,Dexter,Dexter,0.0,0.0,0.748,True
+P1044.jpg,Denixil,False,Dexiil,Deixil,28.57,14.29,0.675,False
+P1045.jpg,gaviflux,False,Cenodfe,Cenodfe,100.0,100.0,0.293,False
+P1046.jpg,nameton,True,Neuroe,Neuroxen,71.43,85.71,0.652,False
+P1047.jpg,don A,True,Rofex,Profinex,80.0,120.0,0.425,False
+P1048.jpg,neuroxen,True,Neuroxen,Neuroxen,0.0,0.0,0.668,True
+P1049.jpg,doxoven,True,Calo B,Calbo D,85.71,100.0,0.44,False
+P1050.jpg,Bislol,True,Belfef,Belfef,83.33,83.33,0.369,False
+P1051.jpg,Dexter,True,Dexer,Dexter,16.67,0.0,0.763,True
+P1052.jpg,Escilex,True,Eslex,Eslilex,28.57,14.29,0.547,False
+P1053.jpg,Denixil,False,Dexvlil,Deixil,42.86,14.29,0.552,False
+P1054.jpg,Folita 5,False,Filic s,Filic s,50.0,50.0,0.335,False
+P1055.jpg,Barbit,True,Delfil,Delfian,83.33,100.0,0.412,False
+P1056.jpg,Pregmos,False,Priis,Priis,57.14,57.14,0.202,False
+P1057.jpg,progest,False,Reeid,Reeid,71.43,71.43,0.344,False
+P1058.jpg,algin,True,Flon,Flon,60.0,60.0,0.396,False
+P1059.jpg,nexum,True,Neuocil,Neuocil,100.0,100.0,0.399,False
+P1060.jpg,algin,True,Algin,Algin,0.0,0.0,0.758,True
+P1061.jpg,Asynta,True,Bmif,Bmif,100.0,100.0,0.224,False
+P1062.jpg,napro,False,Nutax,Nutax,80.0,80.0,0.322,False
+P1063.jpg,neuroxen,True,Neuroxem,Neuroxen,12.5,0.0,0.689,True
+P1064.jpg,mig,True,mig,mig,0.0,0.0,0.587,True
+P1065.jpg,arth,True,Aio,Aio,75.0,75.0,0.463,False
+P1066.jpg,Denixil,False,Devil,Devixil,42.86,14.29,0.743,False
+P1067.jpg,zithrox,False,Aorax,Torax,71.43,57.14,0.455,False
+P1068.jpg,m-lucas,True,m-licax,m-licax,28.57,28.57,0.482,False
+P1069.jpg,Cortan,True,Doton,Doton,50.0,50.0,0.52,False
+P1070.jpg,Fenadin,True,Fein,Fein,42.86,42.86,0.445,False
+P1071.jpg,combicid,False,Ceodlil,Ceodlil,75.0,75.0,0.405,False
+P1072.jpg,nexum,True,Nexa,Nexa,40.0,40.0,0.479,False
+P1073.jpg,Fusid,False,Pcef,Pcef,100.0,100.0,0.289,False
+P1074.jpg,neuroxen,True,Neuroem,Neuroxen,25.0,0.0,0.616,True
+P1075.jpg,Calboral,True,Cao-e,Cao-e,62.5,62.5,0.434,False
+P1076.jpg,mig,True,m-g,m-g,33.33,33.33,0.619,False
+P1077.jpg,methomol,False,Naufu maes,Naufu maes,112.5,112.5,0.285,False
+P1078.jpg,Neugalin,False,Meprgil,Meprgil,75.0,75.0,0.414,False
+P1079.jpg,Dexter,True,Dexter,Dexter,0.0,0.0,0.695,True
+P1080.jpg,Flexi,False,Plin,Plin,80.0,80.0,0.333,False
+P1081.jpg,m-lucas,True,Riltfef,Riltfef,85.71,85.71,0.324,False
+P1082.jpg,arth,True,Pii,Pii,100.0,100.0,0.368,False
+P1083.jpg,neuroxen,True,Neuroxen,Neuroxen,0.0,0.0,0.71,True
+P1084.jpg,nabumet,False,Naltrmaf,Naltrmaf,71.43,71.43,0.484,False
+P1085.jpg,Dexter,True,Dextet,Dexter,16.67,0.0,0.71,True
+P1086.jpg,Denixil,False,Deeil,Deixl,42.86,28.57,0.571,False
+P1087.jpg,Dexter,True,Fau da,Fau da,100.0,100.0,0.289,False
+P1088.jpg,folive,False,Alax,alafix,83.33,100.0,0.482,False
+P1089.jpg,nystat,False,Naxral,Naxral,66.67,66.67,0.432,False
+P1090.jpg,Zymef,True,Frnf is,Frnf is,140.0,140.0,0.243,False
+P1091.jpg,Dexter,True,Dexter,Dexter,0.0,0.0,0.801,True
+P1092.jpg,Escilex,True,Esiex,Eslilex,28.57,14.29,0.549,False
+P1093.jpg,Asynta,True,Elmaf,Elmaf,100.0,100.0,0.279,False
+P1094.jpg,Beklo,True,Delin,Delfian,80.0,120.0,0.453,False
+P1095.jpg,neuroxen,True,Neuroxen,Neuroxen,0.0,0.0,0.727,True
+P1096.jpg,Napa,True,NalcD,NalcD,75.0,75.0,0.388,False
+P1097.jpg,Zimax,True,Ralcoid,Ralcoid,140.0,140.0,0.419,False
+P1098.jpg,Dexter,True,Dexter,Dexter,0.0,0.0,0.774,True
+P1099.jpg,Denixil,False,Deiil,Deixil,28.57,14.29,0.574,False
+P1100.jpg,mig,True,mi,mig,33.33,0.0,0.681,True
+P1101.jpg,Folzin,False,Caltoazin,Caltoazin,83.33,83.33,0.446,False
+P1102.jpg,Calboral,True,Caloe,Calbo,50.0,37.5,0.61,False
+P1103.jpg,Nexe Mups,True,Nexre mups,Nexe mups,11.11,0.0,0.479,True
+P1104.jpg,Neuro B,True,Neuro-B,neuro-b,14.29,14.29,0.84,False
+P1105.jpg,Napa,True,Nexe,nexe,75.0,75.0,0.778,False
+P1106.jpg,Zimax,True,Dimaax,Doximax,40.0,60.0,0.435,False
+P1107.jpg,Montelon,True,Meftria-D,Meftria-D,87.5,87.5,0.359,False
+P1108.jpg,Revital,False,ceastil,Esotil,57.14,57.14,0.357,False
+P1109.jpg,gestrenol,False,Oetrazle,Omeprazole,66.67,77.78,0.559,False
+P1110.jpg,maxrin,True,NerieD0,NerieD0,100.0,100.0,0.338,False
+P1111.jpg,Bislol 5,False,Ailtf 0,Ailtf 0,62.5,62.5,0.307,False
+P1112.jpg,neurolin,True,Neroei D0,Neroei D0,62.5,62.5,0.297,False
+P1113.jpg,neuroxen,True,Neuroxen,Neuroxen,0.0,0.0,0.723,True
+P1114.jpg,Denixil,False,CenoexD,CenoexD,71.43,71.43,0.293,False
+P1115.jpg,Lubilax,False,Calbli-0,Calbli-0,100.0,100.0,0.387,False

@@ -1,0 +1,168 @@
+{
+  "evaluated_count": 120,
+  "exact_ci_accuracy": 0,
+  "mean_cer_pct": 84.25,
+  "avg_ms": 42.2,
+  "samples": [
+    {
+      "image": "P0001.jpg",
+      "ground_truth": "Nexcital",
+      "tesseract_pred": "Niort!",
+      "exact_ci": false,
+      "cer": 0.75,
+      "ms": 40
+    },
+    {
+      "image": "P0002.jpg",
+      "ground_truth": "Inderen",
+      "tesseract_pred": "Indeven.",
+      "exact_ci": false,
+      "cer": 0.2857,
+      "ms": 37
+    },
+    {
+      "image": "P0003.jpg",
+      "ground_truth": "Indever",
+      "tesseract_pred": "ndeven",
+      "exact_ci": false,
+      "cer": 0.2857,
+      "ms": 33
+    },
+    {
+      "image": "P0004.jpg",
+      "ground_truth": "Losita",
+      "tesseract_pred": "Lita",
+      "exact_ci": false,
+      "cer": 0.3333,
+      "ms": 30
+    },
+    {
+      "image": "P0005.jpg",
+      "ground_truth": "Rivotril",
+      "tesseract_pred": "Ricki]",
+      "exact_ci": false,
+      "cer": 0.625,
+      "ms": 32
+    },
+    {
+      "image": "P0006.jpg",
+      "ground_truth": "Asynta",
+      "tesseract_pred": "f Jp",
+      "exact_ci": false,
+      "cer": 1,
+      "ms": 39
+    },
+    {
+      "image": "P0007.jpg",
+      "ground_truth": "Napa",
+      "tesseract_pred": "Lt",
+      "exact_ci": false,
+      "cer": 1,
+      "ms": 45
+    },
+    {
+      "image": "P0008.jpg",
+      "ground_truth": "Econate",
+      "tesseract_pred": "Fron",
+      "exact_ci": false,
+      "cer": 0.7143,
+      "ms": 41
+    },
+    {
+      "image": "P0009.jpg",
+      "ground_truth": "Exeptim",
+      "tesseract_pred": "Cl",
+      "exact_ci": false,
+      "cer": 1,
+      "ms": 42
+    },
+    {
+      "image": "P0010.jpg",
+      "ground_truth": "Napa",
+      "tesseract_pred": "Nap",
+      "exact_ci": false,
+      "cer": 0.25,
+      "ms": 30
+    },
+    {
+      "image": "P0011.jpg",
+      "ground_truth": "Kacin",
+      "tesseract_pred": "Kocin",
+      "exact_ci": false,
+      "cer": 0.2,
+      "ms": 24
+    },
+    {
+      "image": "P0012.jpg",
+      "ground_truth": "Lubilay",
+      "tesseract_pred": "ply",
+      "exact_ci": false,
+      "cer": 0.7143,
+      "ms": 33
+    },
+    {
+      "image": "P0013.jpg",
+      "ground_truth": "T-Cef",
+      "tesseract_pred": "rf",
+      "exact_ci": false,
+      "cer": 0.8,
+      "ms": 76
+    },
+    {
+      "image": "P0014.jpg",
+      "ground_truth": "Algin",
+      "tesseract_pred": "it In",
+      "exact_ci": false,
+      "cer": 0.6,
+      "ms": 88
+    },
+    {
+      "image": "P0015.jpg",
+      "ground_truth": "Dexter",
+      "tesseract_pred": "| Jy",
+      "exact_ci": false,
+      "cer": 1,
+      "ms": 77
+    },
+    {
+      "image": "P0016.jpg",
+      "ground_truth": "Escilex",
+      "tesseract_pred": "an",
+      "exact_ci": false,
+      "cer": 1,
+      "ms": 94
+    },
+    {
+      "image": "P0017.jpg",
+      "ground_truth": "Traxy 500",
+      "tesseract_pred": "npg",
+      "exact_ci": false,
+      "cer": 1,
+      "ms": 43
+    },
+    {
+      "image": "P0018.jpg",
+      "ground_truth": "Setra",
+      "tesseract_pred": "he.",
+      "exact_ci": false,
+      "cer": 0.8,
+      "ms": 31
+    },
+    {
+      "image": "P0019.jpg",
+      "ground_truth": "HPR DS",
+      "tesseract_pred": "0p",
+      "exact_ci": false,
+      "cer": 0.8333,
+      "ms": 43
+    },
+    {
+      "image": "P0020.jpg",
+      "ground_truth": "palpitation",
+      "tesseract_pred": "ty",
+      "exact_ci": false,
+      "cer": 0.9091,
+      "ms": 45
+    }
+  ]
+}
