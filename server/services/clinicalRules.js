@@ -1,4 +1,5 @@
 import db from '../db.js';
+import { decryptField } from './securityService.js';
 
 /**
  * Evaluates a patient's latest biomarkers and vitals against Tier 1 ICMR rules
@@ -31,11 +32,46 @@ export function getPatientEffectiveTargets(patientId) {
   });
 }
 
+function safeJsonParse(raw, fallback) {
+  try {
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 export function evaluatePatientClinicalState(patient) {
+  const eventsByReport = new Map();
+  try {
+    const events = db
+      .prepare('SELECT id, report_id, actor_role, actor_name, action, created_at, summary_json FROM lab_verification_events WHERE patient_id = ? ORDER BY id ASC')
+      .all(patient.id);
+    for (const ev of events) {
+      const list = eventsByReport.get(ev.report_id) || [];
+      list.push({
+        id: ev.id,
+        actor_role: ev.actor_role,
+        actor_name: ev.actor_name,
+        action: ev.action,
+        created_at: ev.created_at,
+        summary: safeJsonParse(decryptField(ev.summary_json), {}),
+      });
+      eventsByReport.set(ev.report_id, list);
+    }
+  } catch {
+    // Table may not exist during partial test mocks
+  }
+
   const reports = db
     .prepare('SELECT * FROM lab_reports WHERE patient_id = ? ORDER BY report_date ASC, id ASC')
     .all(patient.id)
-    .map((r) => ({ ...r, biomarkers: JSON.parse(r.biomarkers_json || '[]') }));
+    .map((r) => ({
+      ...r,
+      biomarkers: safeJsonParse(decryptField(r.biomarkers_json), []),
+      dual_extraction: r.dual_extraction_json ? safeJsonParse(decryptField(r.dual_extraction_json), null) : null,
+      comparison: r.comparison_summary_json ? safeJsonParse(decryptField(r.comparison_summary_json), null) : null,
+      verification_events: eventsByReport.get(r.id) || [],
+    }));
 
   const vitals = db
     .prepare('SELECT * FROM vitals_logs WHERE patient_id = ? ORDER BY log_date ASC, id ASC')
@@ -71,6 +107,16 @@ export function evaluatePatientClinicalState(patient) {
     const due = new Date(`${patient.next_followup_date}T00:00:00Z`);
     const diff = Math.floor((refToday - due) / (1000 * 60 * 60 * 24));
     if (diff > 0) overdueDays = diff;
+  }
+
+  const isCriticalVital =
+    (latestVital && (latestVital.systolic_bp >= 160 || latestVital.diastolic_bp >= 100)) ||
+    (latestVital && latestVital.fasting_sugar >= 200);
+
+  if (isCriticalVital) {
+    exceptions.push('Abnormal');
+    triageCategory = 'Abnormal';
+    triageSummary = `CRITICAL VITAL: BP ${latestVital.systolic_bp}/${latestVital.diastolic_bp} · Sugar ${latestVital.fasting_sugar}`;
   }
 
   // Evaluate rising trends
@@ -115,7 +161,9 @@ export function evaluatePatientClinicalState(patient) {
     }
   }
 
-  const pendingReportsCount = reports.filter((r) => r.verification_status === 'Pending Verification').length;
+  const pendingReportsCount = reports.filter(
+    (r) => r.verification_status !== 'Verified' || (r.doctor_approval_status && r.doctor_approval_status !== 'Doctor Approved')
+  ).length;
 
   // Triggered ICMR rule banner
   let triggeredRule = 'ICMR Targets Met — Continue current treatment & lifestyle plan.';
