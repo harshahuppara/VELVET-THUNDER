@@ -2,15 +2,22 @@ import express from 'express';
 import db from '../db.js';
 import { queryAuditLogs, recordAudit } from '../services/auditService.js';
 import { evaluatePatientClinicalState } from '../services/clinicalRules.js';
+import { requireRole, sanitizeDoctor } from '../services/securityService.js';
+import { getDistillationTelemetry, triggerDistillationRetrain } from '../services/distillationService.js';
 
 const router = express.Router();
 
-// Overview KPIs, AI quality monitoring, role stats, clinic directory
+// Strictly restricted to authenticated Hospital Admins & Project Admin; exposes ZERO patient clinical records or PII
+router.use(requireRole('admin', 'project_admin'));
+
 router.get('/overview', (_req, res) => {
-  const doctors = db.prepare('SELECT * FROM doctors ORDER BY id ASC').all();
-  const patients = db.prepare('SELECT * FROM patients ORDER BY id ASC').all();
+  const doctors = db.prepare('SELECT * FROM doctors ORDER BY id ASC').all().map(sanitizeDoctor);
+  const patients = db
+    .prepare('SELECT id, caregiver_consent, next_followup_date, adherence_pct, diagnosis_confirmed FROM patients ORDER BY id ASC')
+    .all();
   const clinics = db.prepare('SELECT * FROM clinics ORDER BY id ASC').all();
-  const reports = db.prepare('SELECT * FROM lab_reports ORDER BY id ASC').all();
+  const reports = db.prepare('SELECT avg_confidence, verification_status FROM lab_reports ORDER BY id ASC').all();
+  const inquiries = db.prepare('SELECT * FROM contact_inquiries ORDER BY id DESC LIMIT 20').all();
 
   const approvedDoctors = doctors.filter((d) => d.status === 'Approved').length;
   const pendingDoctors = doctors.filter((d) => d.status === 'Pending').length;
@@ -31,7 +38,6 @@ router.get('/overview', (_req, res) => {
 
   const caregiverActiveCount = patients.filter((p) => p.caregiver_consent === 1).length;
 
-  // Group confidence trend by month
   const confidenceTrend = [
     { month: 'Jul', score: 89.5 },
     { month: 'Aug', score: 91.2 },
@@ -45,31 +51,36 @@ router.get('/overview', (_req, res) => {
       role: 'Patient',
       description: 'Individual health record owner',
       users: patients.length,
-      permissions: 'Own records, upload reports, view instructions',
+      permissions: 'Own records, upload reports, control consents',
     },
     {
       role: 'Doctor',
       description: 'Verified clinician (NMC / SMC)',
       users: approvedDoctors,
-      permissions: 'View/manage patients, set instructions, overrides (Tier 2)',
+      permissions: 'Assigned patients only (when consented), Tier 2 overrides',
     },
     {
       role: 'Caregiver',
       description: 'Family member (consent-based)',
       users: caregiverActiveCount,
-      permissions: 'View, upload, verify, track follow-ups',
+      permissions: 'View, upload, verify only while patient consent is active',
     },
     {
       role: 'Admin',
       description: 'System governance & compliance',
-      users: 2,
-      permissions: 'Verify doctors, manage rules, audit, system monitoring',
+      users: db.prepare('SELECT COUNT(*) as c FROM admins').get().c,
+      permissions: 'Verify doctors, Tier 1 rules, masked audit only (NO patient PHI)',
     },
   ];
 
   res.json({
+    privacyPolicy: {
+      adminPatientAccess: 'Blocked',
+      auditLogPii: 'Masked',
+      atRestEncryption: 'AES-256-GCM',
+    },
     kpis: {
-      totalUsers: patients.length + doctors.length + caregiverActiveCount + 2,
+      totalUsers: patients.length + doctors.length + caregiverActiveCount + 1,
       doctorsVerified: approvedDoctors,
       doctorsPending: pendingDoctors,
       doctorsSuspended: suspendedDoctors,
@@ -85,6 +96,7 @@ router.get('/overview', (_req, res) => {
     rolesSummary,
     clinics,
     doctors,
+    inquiries,
   });
 });
 
@@ -93,19 +105,19 @@ router.patch('/doctors/:id/status', (req, res) => {
   const doc = db.prepare('SELECT * FROM doctors WHERE id = ?').get(req.params.id);
   if (!doc) return res.status(404).json({ error: 'Doctor not found' });
 
-  const { status } = req.body; // Approved | Suspended | Rejected
+  const { status } = req.body;
   const finalStatus = status === 'Rejected' ? 'Suspended' : status;
   db.prepare('UPDATE doctors SET status = ? WHERE id = ?').run(finalStatus, doc.id);
 
   recordAudit({
     eventType: 'Doctor Verification',
     clinicName: doc.clinic_name,
-    actorName: 'System Admin',
+    actorName: req.auth.name || 'System Admin',
     actorRole: 'Admin',
     details: `${finalStatus} clinician ${doc.name} (${doc.nmc_reg_no})`,
   });
 
-  res.json(db.prepare('SELECT * FROM doctors WHERE id = ?').get(doc.id));
+  res.json(sanitizeDoctor(db.prepare('SELECT * FROM doctors WHERE id = ?').get(doc.id)));
 });
 
 // Tier 1 Universal Clinical Rules & Version History
@@ -128,8 +140,13 @@ router.get('/rules', (_req, res) => {
   });
 });
 
-// Update Tier 1 Clinical Rules & create new version history entry
+// Update Tier 1 Clinical Rules (Project Admin only) & create new version history entry
 router.post('/rules/update', (req, res) => {
+  if (req.auth.role !== 'project_admin') {
+    return res.status(403).json({
+      error: 'Only the Website / Project Admin can publish national Tier 1 ICMR guideline versions.',
+    });
+  }
   const { version, rules, source_guideline } = req.body;
   if (!version || !Array.isArray(rules) || rules.length === 0) {
     return res.status(400).json({ error: 'Version label and rules array are required' });
@@ -163,19 +180,62 @@ router.post('/rules/update', (req, res) => {
   recordAudit({
     eventType: 'Tier 1 Rules Update',
     clinicName: 'All Clinics',
-    actorName: 'System Admin',
-    actorRole: 'Admin',
+    actorName: req.auth.name || 'Project Admin',
+    actorRole: 'Project Admin',
     details: `Published ICMR Tier 1 Clinical Rules ${version}`,
   });
 
   res.status(201).json({ ok: true, version });
 });
 
-// Immutable Audit Log & Compliance Viewer
+// Provision a new Partner Clinic (Project Admin only)
+router.post('/clinics', (req, res) => {
+  if (req.auth.role !== 'project_admin') {
+    return res.status(403).json({ error: 'Only the Website / Project Admin can register new partner clinics.' });
+  }
+  const { name, city, specialty_focus } = req.body;
+  if (!name || !city) {
+    return res.status(400).json({ error: 'Clinic name and city are required.' });
+  }
+  const info = db
+    .prepare('INSERT INTO clinics (name, city, specialty_focus, active_doctors) VALUES (?, ?, ?, 0)')
+    .run(name.trim(), city.trim(), specialty_focus?.trim() || 'Multi-Specialty Chronic Care');
+
+  recordAudit({
+    eventType: 'Doctor Verification',
+    clinicName: name.trim(),
+    actorName: req.auth.name || 'Project Admin',
+    actorRole: 'Project Admin',
+    details: `Registered new partner clinic: ${name.trim()} (${city.trim()})`,
+  });
+
+  res.status(201).json(db.prepare('SELECT * FROM clinics WHERE id = ?').get(info.lastInsertRowid));
+});
+
+// Immutable Audit Log & Compliance Viewer (masked patient IDs only)
 router.get('/audit-logs', (req, res) => {
   const { eventType = 'All', clinic = 'All' } = req.query;
   const logs = queryAuditLogs({ eventType, clinic });
   res.json(logs);
+});
+
+// Teacher (Gemini) -> Student (Local ML) Self-Training Telemetry & On-Demand Retrain
+router.get('/distillation', (_req, res) => {
+  res.json(getDistillationTelemetry());
+});
+
+router.post('/distillation/retrain', async (req, res) => {
+  const result = await triggerDistillationRetrain({ reason: `admin_manual_${req.auth.role}` });
+  recordAudit({
+    eventType: 'ML Distillation Retrain',
+    clinicName: 'All Clinics',
+    actorName: req.auth.name || 'Admin',
+    actorRole: req.auth.role === 'project_admin' ? 'Project Admin' : 'Hospital Admin',
+    details: result.ok
+      ? `Retrained Student ML from Gemini distilled dataset (${result.metrics?.total_distilled_documents || 0} docs)`
+      : `Manual distillation retrain warning: ${result.error || result.reason || 'unknown'}`,
+  });
+  res.json({ ...result, telemetry: getDistillationTelemetry() });
 });
 
 export default router;
