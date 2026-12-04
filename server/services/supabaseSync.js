@@ -15,6 +15,8 @@ const TABLES = [
   'contact_inquiries',
   'prescriptions',
   'lab_verification_events',
+  'consultations',
+  'doctor_patient_access',
 ];
 
 let supabaseTablesReady = false;

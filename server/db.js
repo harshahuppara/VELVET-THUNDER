@@ -222,9 +222,42 @@ db.exec(`
     created_at TEXT NOT NULL
   );
 
+  CREATE TABLE IF NOT EXISTS consultations (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    patient_id INTEGER NOT NULL REFERENCES patients(id) ON DELETE CASCADE,
+    doctor_id INTEGER NOT NULL REFERENCES doctors(id) ON DELETE CASCADE,
+    clinic_name TEXT NOT NULL,
+    appointment_date TEXT NOT NULL,
+    preferred_time TEXT NOT NULL,
+    consultation_mode TEXT NOT NULL DEFAULT 'In-Clinic',
+    reason TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'Requested',
+    doctor_notes TEXT,
+    created_by_role TEXT NOT NULL DEFAULT 'patient',
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS doctor_patient_access (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    patient_id INTEGER NOT NULL REFERENCES patients(id) ON DELETE CASCADE,
+    doctor_id INTEGER NOT NULL REFERENCES doctors(id) ON DELETE CASCADE,
+    share_scope TEXT NOT NULL DEFAULT 'full_history',
+    allow_upload INTEGER NOT NULL DEFAULT 1,
+    status TEXT NOT NULL DEFAULT 'Requested',
+    request_reason TEXT,
+    requested_by TEXT NOT NULL DEFAULT 'doctor',
+    requested_at TEXT NOT NULL,
+    responded_at TEXT
+  );
+
   CREATE INDEX IF NOT EXISTS idx_lab_reports_patient_date ON lab_reports(patient_id, report_date);
   CREATE INDEX IF NOT EXISTS idx_lab_verif_report ON lab_verification_events(report_id, created_at);
   CREATE INDEX IF NOT EXISTS idx_lab_verif_patient ON lab_verification_events(patient_id, created_at);
+  CREATE INDEX IF NOT EXISTS idx_consult_patient ON consultations(patient_id, appointment_date);
+  CREATE INDEX IF NOT EXISTS idx_consult_doctor ON consultations(doctor_id, appointment_date);
+  CREATE INDEX IF NOT EXISTS idx_doc_access_patient ON doctor_patient_access(patient_id, status);
+  CREATE INDEX IF NOT EXISTS idx_doc_access_doctor ON doctor_patient_access(doctor_id, status);
 `);
 
 function ensureColumn(table, column, definition) {
@@ -236,9 +269,13 @@ function ensureColumn(table, column, definition) {
 
 ensureColumn('doctors', 'email', 'TEXT');
 ensureColumn('doctors', 'password_hash', 'TEXT');
+ensureColumn('doctors', 'city', "TEXT NOT NULL DEFAULT 'Shivamogga'");
 ensureColumn('patients', 'email', 'TEXT');
 ensureColumn('patients', 'password_hash', 'TEXT');
 ensureColumn('patients', 'doctor_consent', 'INTEGER NOT NULL DEFAULT 1');
+ensureColumn('patients', 'city', "TEXT NOT NULL DEFAULT 'Shivamogga'");
+ensureColumn('doctor_transfers', 'relocation_city', 'TEXT');
+ensureColumn('doctor_transfers', 'is_relocation', 'INTEGER NOT NULL DEFAULT 0');
 
 // Additive Dual-AI extraction, comparison, human verification, and doctor approval columns
 ensureColumn('lab_reports', 'dual_extraction_json', 'TEXT');
@@ -612,6 +649,84 @@ function seedDatabase() {
 }
 
 seedDatabase();
+
+// Backfill multi-city demo clinicians/clinics & seed sample consultation if consultations table is empty
+const consultCount = db.prepare('SELECT COUNT(*) as c FROM consultations').get().c;
+if (consultCount === 0) {
+  const p1 = db.prepare("SELECT id FROM patients WHERE patient_code = 'P10456'").get();
+  const d1 = db.prepare("SELECT id, clinic_name FROM doctors WHERE status = 'Approved' ORDER BY id ASC LIMIT 1").get();
+  if (p1 && d1) {
+    db.prepare(
+      `INSERT INTO consultations (
+        patient_id, doctor_id, clinic_name, appointment_date, preferred_time, consultation_mode,
+        reason, status, created_by_role, created_at, updated_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    ).run(
+      p1.id,
+      d1.id,
+      d1.clinic_name,
+      '2026-12-15',
+      '10:30 AM',
+      'In-Clinic',
+      'Quarterly HbA1c & Lipid follow-up review',
+      'Confirmed',
+      'patient',
+      '2026-12-01T09:00:00Z',
+      '2026-12-01T09:30:00Z'
+    );
+  }
+}
+
+// Seed extra regional verified specialists for condition + relocation matching if none outside Shivamogga exist yet
+const bangaloreDoc = db.prepare("SELECT id FROM doctors WHERE LOWER(city) = 'bengaluru' LIMIT 1").get();
+if (!bangaloreDoc) {
+  const defaultHash = hashPassword('CareSuite@2026');
+  const existingClinic = db.prepare("SELECT id FROM clinics WHERE LOWER(city) = 'bengaluru' LIMIT 1").get();
+  const blrClinicId = existingClinic
+    ? existingClinic.id
+    : Number(
+        db
+          .prepare('INSERT INTO clinics (name, city, specialty_focus, active_doctors) VALUES (?, ?, ?, ?)')
+          .run('Bengaluru Metro Endocrine Centre', 'Bengaluru', 'Diabetes, Thyroid & Lipid Care', 2).lastInsertRowid
+      );
+  db.prepare(
+    `INSERT OR IGNORE INTO doctors (name, email, password_hash, qualification, specialty, nmc_reg_no, clinic_id, clinic_name, city, status, document_ref, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'Approved', ?, ?)`
+  ).run(
+    'Dr. Kavitha Nair',
+    'kavitha.nair@blrendo.in',
+    defaultHash,
+    'DM (Endocrinology)',
+    'Endocrinology & Diabetes',
+    'NMC881201',
+    blrClinicId,
+    'Bengaluru Metro Endocrine Centre',
+    'Bengaluru',
+    'KMC_REG_881201.pdf',
+    '2026-06-01T09:00:00Z'
+  );
+  const mysClinicId = Number(
+    db
+      .prepare('INSERT INTO clinics (name, city, specialty_focus, active_doctors) VALUES (?, ?, ?, ?)')
+      .run('Mysuru Heart & Chronic Care', 'Mysuru', 'Cardiology & Hypertension', 1).lastInsertRowid
+  );
+  db.prepare(
+    `INSERT OR IGNORE INTO doctors (name, email, password_hash, qualification, specialty, nmc_reg_no, clinic_id, clinic_name, city, status, document_ref, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'Approved', ?, ?)`
+  ).run(
+    'Dr. Siddharth Hegde',
+    'siddharth.hegde@mysurucare.in',
+    defaultHash,
+    'DM (Cardiology)',
+    'Cardiology & Hypertension',
+    'NMC774410',
+    mysClinicId,
+    'Mysuru Heart & Chronic Care',
+    'Mysuru',
+    'KMC_REG_774410.pdf',
+    '2026-06-15T09:00:00Z'
+  );
+}
 
 export default db;
 export { uploadsDir };
