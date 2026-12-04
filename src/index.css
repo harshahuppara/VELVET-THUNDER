@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+/* 5 Live Visual Themes & Font Pairings */
+:root,
+[data-theme="warm-editorial"] {
+  --ct-bg: #faf8f5;
+  --ct-band: #f2ece4;
+  --ct-surface: #ffffff;
+  --ct-ink: #1c1917;
+  --ct-muted: #57534e;
+  --ct-border: #e4ddd3;
+  --ct-primary: #134e4a;
+  --ct-primary-hover: #0f3d3a;
+  --ct-accent: #d97757;
+  --ct-hero-from: #103835;
+  --ct-hero-to: #1b524d;
+  --ct-font-heading: 'Fraunces', Georgia, serif;
+  --ct-font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --ct-font-mono: 'JetBrains Mono', monospace;
+}
+
+[data-theme="nordic-minimal"] {
+  --ct-bg: #ffffff;
+  --ct-band: #f8fafc;
+  --ct-surface: #ffffff;
+  --ct-ink: #0f172a;
+  --ct-muted: #475569;
+  --ct-border: #e2e8f0;
+  --ct-primary: #1d4ed8;
+  --ct-primary-hover: #1e40af;
+  --ct-accent: #10b981;
+  --ct-hero-from: #0f172a;
+  --ct-hero-to: #1e3a8a;
+  --ct-font-heading: 'Instrument Sans', 'Inter', sans-serif;
+  --ct-font-body: 'Inter', system-ui, sans-serif;
+  --ct-font-mono: 'IBM Plex Mono', monospace;
+}
+
+[data-theme="ayurvedic-sage"] {
+  --ct-bg: #fbfbf7;
+  --ct-band: #eef3ef;
+  --ct-surface: #ffffff;
+  --ct-ink: #23201c;
+  --ct-muted: #5c5852;
+  --ct-border: #dce5df;
+  --ct-primary: #2d5a4c;
+  --ct-primary-hover: #21453a;
+  --ct-accent: #c98a2c;
+  --ct-hero-from: #1f4036;
+  --ct-hero-to: #2d5a4c;
+  --ct-font-heading: 'Lora', Georgia, serif;
+  --ct-font-body: 'DM Sans', system-ui, sans-serif;
+  --ct-font-mono: 'Space Mono', monospace;
+}
+
+[data-theme="midnight-teal"] {
+  --ct-bg: #ffffff;
+  --ct-band: #f1f5f9;
+  --ct-surface: #ffffff;
+  --ct-ink: #0b1320;
+  --ct-muted: #475569;
+  --ct-border: #cbd5e1;
+  --ct-primary: #0d9488;
+  --ct-primary-hover: #0f766e;
+  --ct-accent: #f59e0b;
+  --ct-hero-from: #0b1320;
+  --ct-hero-to: #132a3e;
+  --ct-font-heading: 'Sora', system-ui, sans-serif;
+  --ct-font-body: 'Manrope', system-ui, sans-serif;
+  --ct-font-mono: 'JetBrains Mono', monospace;
+}
+
+[data-theme="paper-ink"] {
+  --ct-bg: #fdfdfb;
+  --ct-band: #f5f5f4;
+  --ct-surface: #ffffff;
+  --ct-ink: #1e293b;
+  --ct-muted: #64748b;
+  --ct-border: #e7e5e4;
+  --ct-primary: #1e293b;
+  --ct-primary-hover: #0f172a;
+  --ct-accent: #be123c;
+  --ct-hero-from: #18212f;
+  --ct-hero-to: #293548;
+  --ct-font-heading: 'Source Serif 4', Georgia, serif;
+  --ct-font-body: 'Public Sans', system-ui, sans-serif;
+  --ct-font-mono: 'IBM Plex Mono', monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--ct-font-body);
+    background-color: var(--ct-bg);
+    color: var(--ct-ink);
+    transition: background-color 280ms ease, color 280ms ease;
+  }
+
+  h1, h2, h3, .ct-heading {
+    font-family: var(--ct-font-heading);
+  }
+
+  .ct-mono, code {
+    font-family: var(--ct-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .clinical-card {
+    background: var(--ct-surface);
+    border: 1px solid var(--ct-border);
+    border-radius: 0.875rem;
+    padding: 1.25rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+}
+
+.ct-band {
+  background-color: var(--ct-band);
+  border-top: 1px solid var(--ct-border);
+  border-bottom: 1px solid var(--ct-border);
+}
+
+.ct-hero {
+  background: linear-gradient(135deg, var(--ct-hero-from) 0%, var(--ct-hero-to) 100%);
+}
+
+.ct-btn-primary {
+  background-color: var(--ct-primary);
+  color: #ffffff;
+  transition: background-color 180ms ease, transform 160ms ease;
+}
+.ct-btn-primary:hover {
+  background-color: var(--ct-primary-hover);
+}
+.ct-btn-primary:active {
+  transform: scale(0.99);
+}
+
+/* Smooth Portal & Section Transition Animations */
+@keyframes ctPageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes ctSectionSlide {
+  0% {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes ctLineDraw {
+  from {
+    stroke-dashoffset: 1200;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ctEcgTrace {
+  0% {
+    stroke-dasharray: 18 60;
+    stroke-dashoffset: 78;
+    opacity: 0.4;
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dasharray: 28 60;
+    stroke-dashoffset: -45;
+    opacity: 0.7;
+  }
+}
+
+.ct-page-enter {
+  animation: ctPageEnter 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ct-section-enter {
+  animation: ctSectionSlide 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ct-trend-line {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 0;
+  animation: ctLineDraw 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ct-ecg-trace {
+  stroke-dasharray: 24 60;
+  animation: ctEcgTrace 2.2s linear infinite;
+}
+
+/* Print-only formatting for Doctor's 15-Second Clinical Brief */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-only-brief {
+    border: none !important;
+    box-shadow: none !important;
+  }
+}
