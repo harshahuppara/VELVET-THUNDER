@@ -71,9 +71,14 @@ export default function StatusSummaryCard({ clinical, roleLabel = 'Your' }) {
   return (
     <div className="clinical-card py-5 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <ShieldCheck className="w-5 h-5" style={{ color: 'var(--ct-primary)' }} />
           <h3 className="text-lg font-bold">Health Status Overview</h3>
+          {clinical.primaryDiagnosis && (
+            <span className="px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-900 border border-teal-200 text-xs font-bold">
+              {clinical.primaryDiagnosis}
+            </span>
+          )}
         </div>
         <div className="flex border-b text-xs font-bold" style={{ borderColor: 'var(--ct-border)' }}>
           <button
@@ -192,28 +197,51 @@ export default function StatusSummaryCard({ clinical, roleLabel = 'Your' }) {
               </tbody>
             </table>
           </div>
+        </div>
+      )}
 
-          {latestReport && (
-            <div className="flex items-center justify-between py-2 border-b text-xs" style={{ borderColor: 'var(--ct-border)' }}>
-              <div className="flex items-center gap-2">
-                <FileText className="w-4 h-4 text-rose-600" />
-                <span className="font-semibold">Original Report:</span>
-                <span className="ct-mono">{latestReport.file_name}</span>
-                <span style={{ color: 'var(--ct-muted)' }}>
-                  ({latestReport.doctor_approval_status || latestReport.verification_status})
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setPreviewUrl(latestReport.file_url)}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border text-xs font-semibold hover:bg-black/5 cursor-pointer"
-                style={{ borderColor: 'var(--ct-border)' }}
+      {latestReport?.biomarkers?.length > 0 && (
+        <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="font-bold text-slate-900">
+              Latest Lab Report Findings ({latestReport.file_name} · {latestReport.report_date})
+            </span>
+            <span className="text-[11px] font-semibold text-teal-800">
+              {latestReport.biomarkers.length} parameter(s) recorded
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-2 text-[11px]">
+            {latestReport.biomarkers.map((b) => (
+              <span
+                key={b.key}
+                className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 font-semibold text-slate-800 ct-mono"
               >
-                <Eye className="w-3.5 h-3.5" />
-                View Proof
-              </button>
-            </div>
-          )}
+                {b.name}: <strong>{b.value}</strong> {b.unit}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {latestReport && (
+        <div className="flex items-center justify-between py-2 border-b text-xs" style={{ borderColor: 'var(--ct-border)' }}>
+          <div className="flex items-center gap-2">
+            <FileText className="w-4 h-4 text-rose-600" />
+            <span className="font-semibold">Original Report:</span>
+            <span className="ct-mono">{latestReport.file_name}</span>
+            <span style={{ color: 'var(--ct-muted)' }}>
+              ({latestReport.doctor_approval_status || latestReport.verification_status})
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setPreviewUrl(latestReport.file_url)}
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border text-xs font-semibold hover:bg-black/5 cursor-pointer"
+            style={{ borderColor: 'var(--ct-border)' }}
+          >
+            <Eye className="w-3.5 h-3.5" />
+            View Proof
+          </button>
         </div>
       )}
 
