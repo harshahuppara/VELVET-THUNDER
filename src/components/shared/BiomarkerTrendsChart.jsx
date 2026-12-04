@@ -34,11 +34,11 @@ export default function BiomarkerTrendsChart({ reports = [], vitals = [], target
       .filter(Boolean);
   }
 
-  const width = 560;
-  const height = compact ? 180 : 220;
+  const width = 580;
+  const height = compact ? 190 : 230;
   const padL = 44;
-  const padR = 24;
-  const padT = 22;
+  const padR = 26;
+  const padT = 24;
   const padB = 34;
 
   const vals = points.map((p) => p.value);
@@ -53,39 +53,53 @@ export default function BiomarkerTrendsChart({ reports = [], vitals = [], target
   const getY = (val) => padT + ((maxVal - val) / span) * (height - padT - padB);
 
   const polyPoints = points.map((p, i) => `${getX(i)},${getY(p.value)}`).join(' ');
+  const areaPoints =
+    points.length > 1
+      ? `${getX(0)},${height - padB} ${polyPoints} ${getX(points.length - 1)},${height - padB}`
+      : '';
   const targetY = getY(targetVal);
 
+  const latest = points[points.length - 1]?.value;
+  const first = points[0]?.value;
+  const delta = latest != null && first != null && points.length > 1 ? (latest - first).toFixed(1) : null;
+
   return (
-    <div className="clinical-card p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+    <div className="clinical-card py-5 space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h4 className="text-sm font-bold text-slate-800">Longitudinal Trend Graphs</h4>
-          <p className="text-xs text-slate-500">Multi-visit trajectory plotted against official ICMR targets</p>
+          <h4 className="text-base font-bold">Longitudinal Biomarker Trajectory</h4>
+          <p className="text-xs" style={{ color: 'var(--ct-muted)' }}>
+            Multi-visit history plotted against ICMR target
+            {delta !== null && (
+              <span className="ml-2 ct-mono font-bold" style={{ color: Number(delta) <= 0 ? '#059669' : '#d97706' }}>
+                ({Number(delta) > 0 ? `+${delta}` : delta} {meta.unit} net change)
+              </span>
+            )}
+          </p>
         </div>
-        <div className="flex items-center gap-2">
-          <label className="flex items-center gap-1.5 text-xs font-medium text-slate-600 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={showTarget}
-              onChange={(e) => setShowTarget(e.target.checked)}
-              className="accent-teal-600"
-            />
-            ICMR Target ({targetObj?.effective_display || `< ${targetVal}`})
-          </label>
-        </div>
+        <label className="flex items-center gap-1.5 text-xs font-medium cursor-pointer" style={{ color: 'var(--ct-muted)' }}>
+          <input
+            type="checkbox"
+            checked={showTarget}
+            onChange={(e) => setShowTarget(e.target.checked)}
+            className="accent-teal-700"
+          />
+          ICMR Target (<span className="ct-mono">{targetObj?.effective_display || `< ${targetVal}`}</span>)
+        </label>
       </div>
 
-      <div className="flex flex-wrap gap-1.5 mb-3">
+      {/* Underline metric tabs */}
+      <div className="flex flex-wrap gap-4 border-b text-xs font-bold" style={{ borderColor: 'var(--ct-border)' }}>
         {Object.entries(METRIC_META).map(([key, info]) => (
           <button
             key={key}
             type="button"
             onClick={() => setSelectedMetric(key)}
-            className={`px-2.5 py-1 rounded-full text-xs font-semibold transition ${
-              selectedMetric === key
-                ? 'bg-slate-900 text-white'
-                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-            }`}
+            className="pb-2 border-b-2 transition cursor-pointer"
+            style={{
+              borderColor: selectedMetric === key ? 'var(--ct-primary)' : 'transparent',
+              color: selectedMetric === key ? 'var(--ct-primary)' : 'var(--ct-muted)',
+            }}
           >
             {info.label}
           </button>
@@ -93,12 +107,19 @@ export default function BiomarkerTrendsChart({ reports = [], vitals = [], target
       </div>
 
       {points.length === 0 ? (
-        <div className="h-36 flex items-center justify-center text-xs text-slate-400 bg-slate-50 rounded-xl border border-dashed border-slate-200">
+        <div className="h-36 flex items-center justify-center text-xs border border-dashed rounded-lg" style={{ color: 'var(--ct-muted)', borderColor: 'var(--ct-border)' }}>
           No recorded data points yet for {meta.label}.
         </div>
       ) : (
-        <div className="w-full overflow-x-auto">
+        <div className="w-full overflow-x-auto ct-section-enter" key={selectedMetric}>
           <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-auto min-w-[380px]">
+            <defs>
+              <linearGradient id={`area-${selectedMetric}`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor={meta.color} stopOpacity="0.22" />
+                <stop offset="100%" stopColor={meta.color} stopOpacity="0.01" />
+              </linearGradient>
+            </defs>
+
             {[0, 0.25, 0.5, 0.75, 1].map((t, idx) => {
               const y = padT + t * (height - padT - padB);
               const val = (maxVal - t * span).toFixed(selectedMetric === 'hba1c' ? 1 : 0);
@@ -129,8 +150,18 @@ export default function BiomarkerTrendsChart({ reports = [], vitals = [], target
               </g>
             )}
 
+            {points.length > 1 && <polygon points={areaPoints} fill={`url(#area-${selectedMetric})`} />}
+
             {points.length > 1 && (
-              <polyline fill="none" stroke={meta.color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" points={polyPoints} />
+              <polyline
+                fill="none"
+                stroke={meta.color}
+                strokeWidth="2.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="ct-trend-line"
+                points={polyPoints}
+              />
             )}
 
             {points.map((p, idx) => {
@@ -142,12 +173,12 @@ export default function BiomarkerTrendsChart({ reports = [], vitals = [], target
                   <circle
                     cx={cx}
                     cy={cy}
-                    r="4.5"
+                    r="4.8"
                     fill={aboveTarget ? '#f59e0b' : meta.color}
                     stroke="#ffffff"
                     strokeWidth="2"
                   />
-                  <text x={cx} y={cy - 9} textAnchor="middle" fontSize="10" fontWeight="bold" fill="#1e293b">
+                  <text x={cx} y={cy - 10} textAnchor="middle" fontSize="10" fontWeight="bold" fill="#1e293b">
                     {p.value}
                   </text>
                   <text x={cx} y={height - 10} textAnchor="middle" fontSize="10" fill="#64748b">
