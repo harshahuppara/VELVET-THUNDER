@@ -3,87 +3,87 @@
   "evaluated_reports": 260,
   "panel_predictor_metrics": {
     "model": "TfidfVectorizer (1-2 grams) + Calibrated LinearSVC",
-    "total_training_samples": 384,
+    "total_training_samples": 399,
     "total_panels": 15,
-    "total_biomarker_definitions": 146,
-    "cv_5fold_f1_macro": 0.9949,
-    "heldout_accuracy": 0.9792,
-    "heldout_f1_macro": 0.9807
+    "total_biomarker_definitions": 157,
+    "cv_5fold_f1_macro": 0.9844,
+    "heldout_accuracy": 0.98,
+    "heldout_f1_macro": 0.9821
   },
   "line_classifier_metrics": {
-    "train_documents": 195,
-    "test_documents": 65,
-    "train_lines": 4445,
-    "test_lines": 1430,
+    "train_documents": 222,
+    "test_documents": 75,
+    "train_lines": 5194,
+    "test_lines": 1783,
     "leakage_free_morphology_ablation": {
       "description": "8 morphology/layout/script features ONLY (no lexical keyword indicators)",
       "gradient_boosting": {
-        "accuracy": 0.9315,
-        "precision": 0.9024,
-        "recall": 0.8177,
-        "f1_score": 0.858,
-        "roc_auc": 0.9785
+        "accuracy": 0.9159,
+        "precision": 0.899,
+        "recall": 0.821,
+        "f1_score": 0.8582,
+        "roc_auc": 0.9717
       },
       "xgboost": {
-        "accuracy": 0.9301,
-        "precision": 0.8922,
-        "recall": 0.8232,
-        "f1_score": 0.8563,
-        "roc_auc": 0.9788
+        "accuracy": 0.9248,
+        "precision": 0.9068,
+        "recall": 0.8445,
+        "f1_score": 0.8745,
+        "roc_auc": 0.9749
       },
       "random_forest": {
-        "accuracy": 0.9469,
-        "f1_score": 0.8911,
-        "roc_auc": 0.984
+        "accuracy": 0.9439,
+        "f1_score": 0.9069,
+        "roc_auc": 0.9844
       }
     },
     "gradient_boosting": {
-      "accuracy": 0.9951,
-      "precision": 0.9863,
-      "recall": 0.9945,
-      "f1_score": 0.9904,
-      "roc_auc": 0.9999
+      "accuracy": 0.9944,
+      "precision": 0.9892,
+      "recall": 0.9928,
+      "f1_score": 0.991,
+      "roc_auc": 0.9998
     },
     "random_forest": {
-      "accuracy": 0.993,
-      "f1_score": 0.9863
+      "accuracy": 0.995,
+      "f1_score": 0.9919
     }
   },
   "extraction_efficiency": {
-    "baseline_raw_fields_fetched": 1193,
-    "ml_opencv_fields_fetched": 1209,
-    "yield_improvement_pct": 1.34,
+    "baseline_raw_fields_fetched": 1551,
+    "ml_opencv_fields_fetched": 1570,
+    "yield_improvement_pct": 1.23,
     "reports_with_fetched_fields_raw": 259,
-    "reports_with_fetched_fields_ml": 258,
+    "reports_with_fetched_fields_ml": 259,
     "empty_fields_displayed": 0,
-    "avg_ml_classification_ms_per_report": 30.86,
+    "avg_ml_classification_ms_per_report": 40.5,
     "predicted_panel_distribution": {
       "Complete Blood Count (CBC)": 63,
-      "Lipid Profile": 17,
-      "Diabetes & Glycemic Panel": 15,
-      "Kidney Function & Electrolytes": 24,
+      "Lipid Profile": 18,
+      "Kidney Function & Electrolytes": 25,
       "Stool Analysis & GI Panel": 13,
       "Urinalysis & Microscopy": 11,
       "Serology, Microbiology & Molecular": 7,
-      "Hormones, Fertility & Tumor Markers": 25,
-      "Vitamins, Iron & Hematology Typing": 15,
-      "Inflammatory & Cardiac Markers": 33,
-      "Liver Function Test (LFT)": 11,
+      "Hormones, Fertility & Tumor Markers": 23,
+      "Vitamins, Iron & Hematology Typing": 12,
+      "Inflammatory & Cardiac Markers": 28,
+      "Liver Function Test (LFT)": 24,
+      "Diabetes & Glycemic Panel": 13,
       "Autoimmune & Rheumatology Panel": 4,
-      "Coagulation & Thrombophilia Profile": 18,
+      "Coagulation & Thrombophilia Profile": 15,
       "Toxicology & Drugs of Abuse": 1,
       "Thyroid Profile (TFT)": 3
     },
     "outcome_distribution": {
-      "Extracted": 258,
-      "0 Fetched (Image Resolution / Layout Distortion)": 2
+      "Extracted": 259,
+      "0 Fetched (Image Resolution / Layout Distortion)": 1
     }
   },
   "sample_extractions": [
     {
       "filename": "test (1).jpg",
       "predicted_panel": "Complete Blood Count (CBC)",
-      "fetched_count": 9,
+      "fetched_count": 14,
       "fetched_fields": [
         {
           "key": "hemoglobin",
@@ -187,7 +187,7 @@
     {
       "filename": "test (3).jpg",
       "predicted_panel": "Complete Blood Count (CBC)",
-      "fetched_count": 9,
+      "fetched_count": 14,
       "fetched_fields": [
         {
           "key": "hemoglobin",
@@ -238,8 +238,8 @@
     },
     {
       "filename": "test (4).jpg",
-      "predicted_panel": "Diabetes & Glycemic Panel",
-      "fetched_count": 6,
+      "predicted_panel": "Kidney Function & Electrolytes",
+      "fetched_count": 7,
       "fetched_fields": [
         {
           "key": "fasting_glucose",
@@ -269,6 +269,15 @@
           "confidence": 0.98
         },
         {
+          "key": "pt_control",
+          "name": "Control PT",
+          "value": 8.0,
+          "value_type": "numeric",
+          "unit": "Seconds",
+          "ref": "11 - 14 sec",
+          "confidence": 0.98
+        },
+        {
           "key": "urea",
           "name": "Blood Urea",
           "value": 31.0,
@@ -276,22 +285,13 @@
           "unit": "mg/dL",
           "ref": "15 - 40 mg/dL",
           "confidence": 0.98
-        },
-        {
-          "key": "creatinine",
-          "name": "Serum Creatinine",
-          "value": 0.9,
-          "value_type": "numeric",
-          "unit": "mg/dL",
-          "ref": "0.6 - 1.2 mg/dL",
-          "confidence": 0.98
         }
       ]
     },
     {
       "filename": "test (5).jpg",
       "predicted_panel": "Complete Blood Count (CBC)",
-      "fetched_count": 9,
+      "fetched_count": 14,
       "fetched_fields": [
         {
           "key": "hemoglobin",
@@ -386,7 +386,7 @@
           "value_type": "qualitative",
           "unit": "Qualitative",
           "ref": "Negative",
-          "confidence": 0.83
+          "confidence": 0.84
         }
       ]
     },
@@ -402,16 +402,16 @@
           "value_type": "qualitative",
           "unit": "Qualitative",
           "ref": "Yellow",
-          "confidence": 0.82
+          "confidence": 0.81
         },
         {
           "key": "urine_aspect",
-          "name": "Urine Aspect",
+          "name": "Urine Aspect / Appearance",
           "value": "Turbid",
           "value_type": "qualitative",
           "unit": "Qualitative",
           "ref": "Clear",
-          "confidence": 0.82
+          "confidence": 0.89
         },
         {
           "key": "urine_ph",
@@ -488,7 +488,7 @@
     {
       "filename": "test (10).jpg",
       "predicted_panel": "Complete Blood Count (CBC)",
-      "fetched_count": 9,
+      "fetched_count": 14,
       "fetched_fields": [
         {
           "key": "hemoglobin",

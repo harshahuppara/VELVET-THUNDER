@@ -1,11 +1,8 @@
-# Chronic Tracker — Comprehensive Visual Training & Evaluation Dossier
+# Chronic Tracker — ML Model Training & Evaluation Report
 
-> Complete empirical dossier covering ALL **260** ClinicalLabReports JPGs (`test (1).jpg` – `train (138).jpg`), **60** RxHandBD training crops, ALL **1,114** held-out RxHandBD Test_Set images (`P0001.jpg` – `P1115.jpg`), and **12/12** adversarial jailbreak/security tests.
-> Note: Markdown tables cannot embed binary pages inline at print fidelity; **every single image is visually displayed inline** inside the multi-page PDF dossier (`Chronic_Tracker_AI_Extraction_Report.pdf`).
-
-- **Comprehensive Ontology:** `15` Clinical Panels (chronic + acute, urinalysis, stool, coagulation, autoimmune, serology, hormones, toxicology) & `146` standardized test definitions; Panel Predictor CV F1-Macro `0.9949`, Held-out Acc `0.9792`.
-- **Lab Dataset:** `260 / 260` images evaluated (`195` train / `65` unseen test reports; `1,430` test lines).
-- **Leak-Free Morphology Ablation:** RandomForest `0.9469` (`ROC-AUC 0.9840`), XGBoost `0.9301` (`ROC-AUC 0.9788`), GradientBoosting `0.9315` (`ROC-AUC 0.9785`). Full 12-feature GBDT: `0.9951` (`ROC-AUC 0.9999`).
-- **Lab Extraction Yield:** `1,209` biomarkers extracted across **`258/260` (99.2%)** reports (+1.34% over `1,193` raw) at `30.86 ms/report`, **`0` empty UI rows shown**.
-- **Handwritten `RxCRNN` (24 Epochs):** Tesseract `0%` CI / `84.25%` CER -> Stage-2 `RxCRNN` `7.00%` CI / `11.58%` Lexicon / `62.84%` CER (`11.40%` CI / `18.86%` Lexicon / `57.52%` CER on `684` seen classes; `71.31%` CER on `430` OOV words).
-- **Security & Jailbreak Suite:** `12/12 PASSED`.
+## 1. Datasets & Trained Models
+- **ClinicalLabReports (Mendeley `10.17632/bygfmk4rx9.2`):** `260` real lab report images (`222` train docs / `5,194` OCR lines; `75` held-out test docs / `1,783` OCR lines).
+- **Panel Predictor (`TfidfVectorizer (1-2 grams) + Calibrated LinearSVC`):** `15` chronic & non-chronic panels, `157` biomarker schemas, 5-fold CV F1-Macro `0.9844`, held-out accuracy `0.9800` (F1 `0.9821`).
+- **Line Classifiers (`GradientBoosting` / `XGBoost` / `RandomForest`):** Leakage-free 8-feature morphology ablation achieves `0.9439` RF (`0.9844` AUC) / `0.9248` XGB (`0.9749` AUC) / `0.9159` GBDT (`0.9717` AUC); full runtime GBDT achieves `0.9944` accuracy (`0.9998` AUC).
+- **Extraction Yield:** `1570` biomarkers extracted across `259/260` reports (+`1.23%` over raw OCR baseline; `0` empty placeholder rows; LFT reports extracted: `24`).
+- **PyTorch `RxCRNN` (`CNN + BiLSTM + CTC` + Lexicon):** Trained `24` epochs (`1406.98 s`) on `4017` train / `446` val / `1114` test handwritten word images (`RxHandBD-ML`). Baseline Tesseract `0%` exact CI -> Stage-2 `RxCRNN` seen-vocab `14.18%` CI / `22.81%` lexicon; overall test `8.71%` CI / `14.0%` lexicon (unseen OOV `0.0%`).

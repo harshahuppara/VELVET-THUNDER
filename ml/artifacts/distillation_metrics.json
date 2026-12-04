@@ -1,0 +1,88 @@
+{
+  "last_trained_at": "2026-12-04T04:10:18Z",
+  "train_seconds": 18.48,
+  "retrain_exit_code": 0,
+  "total_raw_events": 21,
+  "total_distilled_documents": 21,
+  "distilled_lab_documents": 16,
+  "human_verified_gold_documents": 0,
+  "avg_student_teacher_agreement_pct": 62.5,
+  "newly_discovered_aliases": [
+    {
+      "key": "total_protein",
+      "alias": "total protein, biuret"
+    },
+    {
+      "key": "albumin",
+      "alias": "albumin, bromcresol green"
+    },
+    {
+      "key": "globulin",
+      "alias": "globulin, calculated"
+    },
+    {
+      "key": "ag_ratio",
+      "alias": "a.g. ratio, calculated"
+    },
+    {
+      "key": "bilirubin_total",
+      "alias": "bilirubin (total), dpd"
+    },
+    {
+      "key": "bilirubin_direct",
+      "alias": "bilirubin (direct), diazotization"
+    },
+    {
+      "key": "bilirubin_indirect",
+      "alias": "bilirubin (indirect), calculated"
+    },
+    {
+      "key": "ast_alt_ratio",
+      "alias": "ast/alt ratio, calculated"
+    },
+    {
+      "key": "alp",
+      "alias": "alkaline phosphatase, pnpp, amp buffer"
+    },
+    {
+      "key": "ggt",
+      "alias": "ggtp (gamma gt), serum, enzymatic rate"
+    },
+    {
+      "key": "sodium",
+      "alias": "sodium serum ise conventional"
+    },
+    {
+      "key": "sodium",
+      "alias": "sodium serum ise s.i."
+    },
+    {
+      "key": "potassium",
+      "alias": "potassium serum ise conventional"
+    },
+    {
+      "key": "potassium",
+      "alias": "potassium serum ise s.i."
+    },
+    {
+      "key": "chloride",
+      "alias": "chloride serum ise conventional"
+    },
+    {
+      "key": "chloride",
+      "alias": "chloride serum ise s.i."
+    },
+    {
+      "key": "rbc",
+      "alias": "red blood cells"
+    }
+  ],
+  "newly_discovered_meds": [
+    "Antihypertensives",
+    "Tazonyx"
+  ],
+  "total_biomarker_definitions": 157,
+  "panel_heldout_accuracy": 0.98,
+  "line_gbdt_accuracy": 0.9944,
+  "line_gbdt_roc_auc": 0.9998
+}

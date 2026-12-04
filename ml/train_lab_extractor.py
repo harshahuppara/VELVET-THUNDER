@@ -35,18 +35,19 @@ for _f in ALL_FIELDS:
 ALL_ALIASES_RE = re.compile(r'(?<![a-z0-9])(?:' + '|'.join(sorted(set(_ALL_ALIAS_PATTERNS), key=len, reverse=True)) + r')(?![a-z0-9])')
 
 UNIT_RE = re.compile(
-    r'(?:g/dl|mg/dl|%|fl|pg|iu/ml|uiu/ml|miu/ml|ng/ml|pg/ml|ug/dl|ug/g|meq/l|u/l|millions|x10|cmm|mmol/l|mm/h|mm\b|sec(?:onds)?|hpf|gpl/ml|mpl/ml|feu/ml|s/co|index)',
+    r'(?:g/dl|gm/dl|mg/dl|%|fl|pg|iu/ml|uiu/ml|miu/ml|ng/ml|pg/ml|ug/dl|ug/g|meq/l|u/l|iu/l|ui/?l|millions|million/cmm|lakh/cumm|lakhs/cmm|lakh/cmm|cells/cumm|/cumm|x10|cmm|mmol/l|umol/l|mm/h|mm\b|sec(?:onds)?|hpf|gpl/ml|mpl/ml|feu/ml|s/co|index|ratio)',
     re.I,
 )
 RANGE_RE = re.compile(r'\d+(?:\.\d+)?\s*[-–]\s*\d+(?:\.\d+)?')
 QUAL_VAL_RE = re.compile(
-    r'\b(negative|positive|absent|nil|n\.?\s*trace|normal\s*trace|trace|deep\s+yellow|yellow|amber|brownish|brown|slightly\s+turbid|s\.?\s*turbid|turbid|clear|acidic|alkaline|semi-?formed|watery|formed|no\s+mutation|not\s+detected|non-?reactive|reactive|few|some|many|over\s+\d+)\b',
+    r'\b(negative|positive|absent|present|nil|traces?|n\.?\s*trace|normal\s*trace|deep\s+yellow|pale\s+yellow|yellow|amber|brownish|brown|slightly\s+turbid|s\.?\s*turbid|turbid|clear|acidic|alkaline|semi-?formed|watery|formed|no\s+mutation|not\s+detected|non-?reactive|reactive|few|some|many|over\s+\d+)\b',
     re.I,
 )
 NOISE_KW_RE = re.compile(
-    r'(?:patient\s*name|visit\s*number|age\s*/?\s*sex|registered\s+\d|collected\s+\d|authenticated|printed\s+\d|referred\s*by|client\s*name|client\s*id|page\s+\d|note\s*:|interpretation\s*:|reference\s*range|ref\.\s*range|test\s*name\s+result|biological\s+reference|laborator|branch\s*:|reviewed\s*by|trimester|follicular|ovulat|luteal|postmenopause|follow\s*up\s+is\s+recommended|clinical\s+correlation|culture\s+and\s+sensitivity)',
+    r'(?:patient\s*name|visit\s*number|age\s*/?\s*sex|registered\s+\d|collected\s+\d|authenticated|printed\s+\d|referred\s*by|ref\.?\s*by|client\s*name|client\s*id|page\s+\d|note\s*:|interpretation\s*:|reference\s*range|ref\.\s*range|test\s*name\s+result|biological\s+reference|laborator|branch\s*:|reviewed\s*by|trimester|follicular|ovulat|luteal|postmenopause|follow\s*up\s+is\s+recommended|clinical\s+correlation|culture\s+and\s+sensitivity|tests\s*advised|test\s*request\s*slip|discharge\s+on\s+request|address\s*:|reg\.?\s*no|ip\d|bp\s*:|diagnosis\s*:|marital\s*status|consultant)',
     re.I,
 )
+SNO_PREFIX_RE = re.compile(r'^\s*\d{1,2}(?!\.\d)\s*(?:[|.\)\]:])?\s+(?=[A-Za-z])')
 
 
 def build_panel_training_data():
@@ -131,6 +132,17 @@ def build_panel_training_data():
         for fld in PANELS[panel]['fields']:
             texts.append(f"{panel} {fld['name']} {' '.join(fld['aliases'])} {fld['unit']}")
             labels.append(panel)
+    distilled_path = ARTIFACTS / 'distilled_labs_cache.json'
+    if distilled_path.exists():
+        try:
+            for drec in json.loads(distilled_path.read_text(encoding='utf-8')).get('records', []):
+                dp = drec.get('panel')
+                dtxt = (drec.get('enhanced', {}).get('text') or '')[:1200]
+                if dp in PANELS and len(dtxt) >= 12:
+                    texts.append(dtxt)
+                    labels.append(dp)
+        except Exception:
+            pass
     return texts, labels
 
 
@@ -206,24 +218,45 @@ def weak_ground_truth_line_label(line: str) -> int:
 
 def _detect_doc_context(lines: list) -> str:
     joined = ' '.join(lines).lower()
-    if any(k in joined for k in ('urine analysis', 'complete urine', 'specific gravity', 'sp.gravity', 'urobilinogen', 'ketone bodies', 'leukocyte esterase')):
+    if any(k in joined for k in ('urine analysis', 'complete urine', 'urine routine', 'specific gravity', 'sp.gravity', 'urobilinogen', 'ketone bodies', 'leukocyte esterase')):
         return 'urine'
     if any(k in joined for k in ('stool analysis', 'stool examination', 'complete stool', 'consistency', 'entamoeba', 'giardia', 'worms', 'calprotectin')):
         return 'stool'
     return 'serum'
 
 
+def _update_section_context(line_low: str, current_ctx: str) -> str:
+    if any(k in line_low for k in ('urine routine', 'urine analysis', 'complete urine')):
+        return 'urine'
+    if any(k in line_low for k in ('stool analysis', 'stool examination', 'complete stool')):
+        return 'stool'
+    if any(k in line_low for k in ('lft', 'liver function', 'liver profile', 'cbc', 'complete blood', 'haematology', 'hematology', 'renal profile', 'renal function', 'kidney function', 'serum electrolytes', 'electrolytes', 'lipid profile', 'thyroid profile', 'serum creatinine')):
+        return 'serum'
+    return current_ctx
+
+
 def extract_fields_from_lines(lines: list, line_probs: list, panel_filter: str = None):
     target_fields = PANELS[panel_filter]['fields'] if (panel_filter and panel_filter in PANELS) else ALL_FIELDS
+    joined_all = ' '.join(lines).lower()
+    if 'tests advised' in joined_all and 'test request slip' in joined_all and not re.search(r'\bresult\b', joined_all):
+        return []
     doc_ctx = _detect_doc_context(lines)
     found = {}
 
-    for line, prob in zip(lines, line_probs):
-        if prob < 0.35:
-            continue
+    for idx_line, (raw_line, prob) in enumerate(zip(lines, line_probs)):
+        doc_ctx = _update_section_context(raw_line.lower(), doc_ctx)
+        line = SNO_PREFIX_RE.sub('', raw_line).strip()
         low = line.lower()
+        # Allow next-line Conventional/Result lookahead on multi-line hospital labs even if header line prob is moderate
+        has_alias = bool(ALL_ALIASES_RE.search(low))
+        if prob < 0.30 and not has_alias:
+            continue
         if NOISE_KW_RE.search(line):
             continue
+        if doc_ctx == 'serum' and re.match(r'^(?:esr|haematology|complete blood|liver profile|biochemistry|renal profile)\b', low):
+            pass
+
+        next_line = SNO_PREFIX_RE.sub('', lines[idx_line + 1]).strip() if idx_line + 1 < len(lines) else ''
 
         for field in target_fields:
             key = field['key']
@@ -237,7 +270,13 @@ def extract_fields_from_lines(lines: list, line_probs: list, panel_filter: str =
             if excl_ctx and excl_ctx == doc_ctx:
                 continue
 
-            if key == 'hemoglobin' and re.search(r'(?:glycated|glycosylated|a1c|hba1c|a1-c|alc)', low):
+            if key == 'hemoglobin' and re.search(r'(?:glycated|glycosylated|a1c|hba1c|a1-c|alc|mean corpuscular)', low):
+                continue
+            # Ultra-short endocrine keys (lh, fsh) must carry decimal or endocrine unit/context to avoid admission noise
+            if key in ('lh', 'fsh') and not re.search(r'(?:miu|iu/l|ng/ml|ml|hormone|fertility|luteinizing|follicle|\d+\.\d+)', low):
+                continue
+            # Prefer differential % keys when '%' is in line/next_line, else skip absolute count false positives
+            if key.endswith('_abs') and '%' in line and 'absolute' not in low:
                 continue
 
             matched_alias = next(
@@ -253,7 +292,6 @@ def extract_fields_from_lines(lines: list, line_probs: list, panel_filter: str =
 
             if val_type == 'qualitative':
                 qual_val = None
-                # For microscopic cell counts (pus cells / RBCs / pH), prefer HPF range or 'Over N' if present
                 if key in ('urine_pus_cells', 'urine_rbcs', 'stool_pus_cells', 'stool_rbcs'):
                     m_over = re.search(r'\b(Over\s+\d{1,3})\b', after_raw, re.I)
                     m_rng = re.search(r'\b(\d{1,2}\s*[-–]\s*\d{1,3})\b', after_raw)
@@ -281,7 +319,6 @@ def extract_fields_from_lines(lines: list, line_probs: list, panel_filter: str =
                     m_q = QUAL_VAL_RE.search(after_raw)
                     if m_q:
                         qual_val = m_q.group(1).strip().title()
-                        # For Widal / Brucella include titer like 1/40 or 1/160 if right after Negative/Positive
                         if key.startswith(('widal_', 'brucella_')):
                             m_tit = re.search(r'\b(1\s*/\s*\d+)\b', after_raw)
                             if m_tit:
@@ -294,13 +331,11 @@ def extract_fields_from_lines(lines: list, line_probs: list, panel_filter: str =
                         'value_type': 'qualitative',
                         'unit': field['unit'],
                         'ref': field['ref'],
-                        'confidence': round(float(min(0.98, max(0.70, prob))), 2),
+                        'confidence': round(float(min(0.98, max(0.75, prob))), 2),
                     }
                 continue
 
-            # Numeric field extraction
             cleaned = after_raw
-            # Strip parenthetical/explicit reference intervals only when other numbers remain, or strip standard "min - max" at end
             if key == 'urine_sp_gravity':
                 cleaned_sg = cleaned.replace(',', '.')
                 m_sg = re.search(r'\b(1\.\d{3}|10[0-4]\d)\b', cleaned_sg)
@@ -312,27 +347,64 @@ def extract_fields_from_lines(lines: list, line_probs: list, panel_filter: str =
                         found[key] = {
                             'key': key, 'name': field['name'], 'value': v, 'value_type': 'numeric',
                             'unit': field['unit'], 'ref': field['ref'],
-                            'confidence': round(float(min(0.98, max(0.68, prob))), 2),
+                            'confidence': round(float(min(0.98, max(0.72, prob))), 2),
                         }
                 continue
 
-            # Remove trailing reference ranges after the first result+unit when possible
-            cleaned_no_range = RANGE_RE.sub(' ', line)
-            after_txt = cleaned_no_range[idx + len(matched_alias):]
-            before_txt = cleaned_no_range[:idx]
+            date_time_stripped = re.sub(r'\b\d{1,2}[/:]\d{2}(?:[/:]\d{2,4})?\s*(?:am|pm)?\b', ' ', line, flags=re.I)
+            range_hi = None
+            m_rng = RANGE_RE.search(date_time_stripped[idx:])
+            if m_rng:
+                parts_rng = re.findall(r'\d+(?:\.\d+)?', m_rng.group(0))
+                if len(parts_rng) == 2:
+                    range_hi = float(parts_rng[1])
 
-            # Normalize comma-thousands like 3,899 or 318,000
+            cleaned_no_range = RANGE_RE.sub(' ', date_time_stripped)
+            alias_idx = cleaned_no_range.lower().find(matched_alias)
+            after_txt = cleaned_no_range[alias_idx + len(matched_alias):] if alias_idx >= 0 else cleaned_no_range
             after_norm = re.sub(r'(\d),(\d{3})\b', r'\1\2', after_txt)
-            before_norm = re.sub(r'(\d),(\d{3})\b', r'\1\2', before_txt)
-
             nums_after = re.findall(r'(\d{1,6}(?:\.\d{1,3})?)', after_norm)
-            nums_before = re.findall(r'^(\d{1,6}(?:\.\d{1,3})?)\s+', before_norm)
+            if not nums_after and alias_idx > 0:
+                before_norm = re.sub(r'(\d),(\d{3})\b', r'\1\2', cleaned_no_range[:alias_idx])
+                nums_after = re.findall(r'(\d{1,6}(?:\.\d{1,3})?)', before_norm)
+
+            unit_ctx_line = line
+            if (
+                not nums_after
+                and next_line
+                and not ALL_ALIASES_RE.search(next_line.lower())
+                and re.match(r'^(?:conventional|1\s*hour|result|\d)', next_line.lower())
+            ):
+                next_clean = re.sub(r'(\d),(\d{3})\b', r'\1\2', RANGE_RE.sub(' ', next_line))
+                nums_after = re.findall(r'(\d{1,6}(?:\.\d{1,3})?)', next_clean)
+                unit_ctx_line = next_line
+
             val = None
-            for cand in (nums_after + nums_before):
+            raw_unit_low = unit_ctx_line.lower()
+            for cand in nums_after:
                 v = float(cand)
+                if key == 'wbc' and ('cumm' in raw_unit_low or 'cmm' in raw_unit_low or v > 300) and v >= 300:
+                    v = round(v / 1000.0, 2)
+                elif key == 'platelets' and ('lakh' in raw_unit_low or (1.0 <= v <= 6.0 and '10' not in raw_unit_low)):
+                    v = round(v * 100.0, 1)
+                elif key == 'hematocrit' and 100 <= v <= 650 and '.' not in cand:
+                    v = round(v / 10.0, 1)
+                elif '.' not in cand:
+                    # Recover lost OCR decimal dots on sub-20 clinical assays when integer exceeds field max or 3x ref upper range
+                    is_sub_assay = (
+                        field['max'] <= 45.0
+                        or (range_hi is not None and range_hi <= 15.0)
+                        or (key == 't3' and ('ng/ml' in raw_unit_low or 'ug/l' in raw_unit_low))
+                    )
+                    if v > field['max'] or (is_sub_assay and (range_hi is None or v > max(range_hi * 2.5, 9.0))):
+                        if v >= 100 and field['min'] <= (v / 100.0) <= field['max'] and (key != 't3' or v <= 400):
+                            v = round(v / 100.0, 2)
+                        elif v >= 10 and field['min'] <= (v / 10.0) <= field['max']:
+                            v = round(v / 10.0, 2)
                 if field['min'] <= v <= field['max']:
                     val = v
                     break
+
             if val is not None:
                 found[key] = {
                     'key': key,
@@ -341,9 +413,8 @@ def extract_fields_from_lines(lines: list, line_probs: list, panel_filter: str =
                     'value_type': 'numeric',
                     'unit': field['unit'],
                     'ref': field['ref'],
-                    'confidence': round(float(min(0.98, max(0.65, prob))), 2),
+                    'confidence': round(float(min(0.98, max(0.72, prob))), 2),
                 }
-    # Strictly return ONLY fetched fields (no empty / Not fetched rows in final display)
     return list(found.values())
 
 
@@ -355,15 +426,25 @@ def main():
     cache = json.loads(OCR_CACHE_PATH.read_text(encoding='utf-8'))
     reports = cache['reports']
     raw_img_dir = ROOT / 'datasets' / 'ClinicalLabReports' / 'raw'
+    user_cache_path = ARTIFACTS / 'user_records_ocr_cache.json'
+    user_records = []
+    if user_cache_path.exists():
+        user_records = json.loads(user_cache_path.read_text(encoding='utf-8')).get('records', [])
+    distilled_cache_path = ARTIFACTS / 'distilled_labs_cache.json'
+    distilled_records = []
+    if distilled_cache_path.exists():
+        distilled_records = json.loads(distilled_cache_path.read_text(encoding='utf-8')).get('records', [])
 
     # 1. Train Panel Predictor
     panel_model, panel_metrics = train_panel_predictor()
     print('Panel Predictor Metrics:', json.dumps(panel_metrics, indent=2))
 
-    # 2. Build real line dataset from ALL 260 ClinicalLabReports (document-disjoint 75/25 split: 195 train / 65 test)
+    # 2. Build real line dataset from ClinicalLabReports + UserRealRecords + GeminiDistilled (75/25 doc-disjoint)
     split_idx = int(0.75 * len(reports))
-    train_reports = reports[:split_idx]
-    test_reports = reports[split_idx:]
+    u_split = int(0.75 * len(user_records))
+    d_split = int(0.75 * len(distilled_records))
+    train_reports = reports[:split_idx] + user_records[:u_split] + distilled_records[:d_split]
+    test_reports = reports[split_idx:] + user_records[u_split:] + distilled_records[d_split:]
 
     def build_rows(rep_list):
         X, y, meta = [], [], []
