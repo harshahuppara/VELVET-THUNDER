@@ -13,6 +13,8 @@ import {
 import BiomarkerTrendsChart from '../shared/BiomarkerTrendsChart.jsx';
 import { apiRequest } from '../../api.js';
 import ProtectedFileViewer from '../shared/ProtectedFileViewer.jsx';
+import DateRecordInspector from '../shared/DateRecordInspector.jsx';
+import ConsultationUploadCard from './ConsultationUploadCard.jsx';
 import DualAiComparisonPanel, {
   buildInitialDecisions,
   hasPendingDisagreementDecisions,
@@ -36,8 +38,9 @@ export default function PreConsultBrief({ brief, activeDoctor, onUpdated }) {
       </div>
     );
   }
-  const { patient, clinical } = brief;
+  const { patient, clinical, shareScope = 'full_history', allowUpload = true, recordDates = [] } = brief;
   const prescriptions = brief.prescriptions || [];
+  const summaryOnly = shareScope === 'summary_only';
   const pendingRx = prescriptions.filter((rx) => rx.verification_status !== 'Verified');
   const latestReport = clinical.reports?.[clinical.reports.length - 1];
   const pendingReports = (clinical.reports || []).filter(
@@ -109,10 +112,19 @@ export default function PreConsultBrief({ brief, activeDoctor, onUpdated }) {
                 15 sec view
               </span>
             </div>
-            <p className="text-xs mt-0.5" style={{ color: 'var(--ct-muted)' }}>
-              <strong style={{ color: 'var(--ct-ink)' }}>{patient.name}</strong> · {patient.age} yrs · {patient.gender} ·{' '}
-              <span className="font-semibold" style={{ color: 'var(--ct-primary)' }}>{patient.diagnosis_label}</span>
-            </p>
+            <div className="flex flex-wrap items-center gap-2 mt-1 text-xs" style={{ color: 'var(--ct-muted)' }}>
+              <span>
+                <strong style={{ color: 'var(--ct-ink)' }}>{patient.name}</strong> ({patient.patient_code}) · {patient.age} yrs · {patient.gender}
+              </span>
+              <span className="px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-900 border border-teal-300 font-bold">
+                Primary Disease: {patient.diagnosis_label}
+              </span>
+              {summaryOnly && (
+                <span className="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-900 border border-indigo-200 font-bold">
+                  Detailed Summary Only
+                </span>
+              )}
+            </div>
           </div>
           <div className="flex flex-wrap items-center gap-2 no-print">
             <button
@@ -179,11 +191,28 @@ export default function PreConsultBrief({ brief, activeDoctor, onUpdated }) {
       </div>
 
       {/* Longitudinal Chart */}
-      <BiomarkerTrendsChart
-        reports={clinical.reports}
-        vitals={clinical.vitals}
-        targets={clinical.targets}
-        compact
+      {!summaryOnly ? (
+        <BiomarkerTrendsChart
+          reports={clinical.reports}
+          vitals={clinical.vitals}
+          targets={clinical.targets}
+          compact
+        />
+      ) : (
+        <div className="clinical-card p-4 border-indigo-200 bg-indigo-50/50 text-xs text-indigo-950 font-semibold">
+          Summary-Only Access Active: Patient shared their clinical status summary and current targets while keeping individual historical lab files private.
+        </div>
+      )}
+
+      {/* Doctor Direct Record Upload During Consultation (#7) */}
+      <ConsultationUploadCard patientId={patient.id} allowUpload={allowUpload} onUploaded={onUpdated} />
+
+      {/* Date-Specific Record Inspector (#8) */}
+      <DateRecordInspector
+        patientId={patient.id}
+        mode="doctor"
+        recordDates={recordDates}
+        summaryOnly={summaryOnly}
       />
 
       {/* Feature 5: Diagnosis Confirmation & Verification Assist */}
