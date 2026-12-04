@@ -204,6 +204,7 @@ export function evaluatePatientClinicalState(patient) {
   }
 
   return {
+    primaryDiagnosis: patient.diagnosis_label,
     triageCategory,
     exceptions,
     triageSummary,

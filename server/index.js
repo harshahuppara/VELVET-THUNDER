@@ -127,7 +127,16 @@ app.get('/uploads/:filename', requireRole('patient', 'doctor', 'caregiver'), (re
       if (!patient) return false;
       if (req.auth.role === 'patient') return req.auth.id === patient.id;
       if (req.auth.role === 'caregiver') return req.auth.patientId === patient.id && Boolean(patient.caregiver_consent);
-      if (req.auth.role === 'doctor') return patient.assigned_doctor_id === req.auth.id && Boolean(patient.doctor_consent);
+      if (req.auth.role === 'doctor') {
+        if (patient.assigned_doctor_id === req.auth.id && Boolean(patient.doctor_consent)) return true;
+        const grant = db
+          .prepare(
+            `SELECT id FROM doctor_patient_access
+             WHERE patient_id = ? AND doctor_id = ? AND status = 'Approved' AND share_scope = 'full_history'`
+          )
+          .get(patient.id, req.auth.id);
+        return Boolean(grant);
+      }
       return false;
     });
     if (!allowed) {
