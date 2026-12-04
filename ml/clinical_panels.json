@@ -1,224 +1,2339 @@
 {
   "panels": {
     "Diabetes & Glycemic Panel": {
-      "keywords": ["diabetes", "hba1c", "hb a1-c", "hb a1c", "glycosylated", "glycated", "fasting blood glucose", "fasting blood sugar", "pp glucose", "2hppg", "random blood sugar", "rbs", "insulin", "glucose"],
+      "keywords": [
+        "diabetes",
+        "hba1c",
+        "hb a1-c",
+        "hb a1c",
+        "glycosylated",
+        "glycated",
+        "fasting blood glucose",
+        "fasting blood sugar",
+        "pp glucose",
+        "2hppg",
+        "random blood sugar",
+        "rbs",
+        "insulin",
+        "glucose"
+      ],
       "fields": [
-        { "key": "hba1c", "name": "HbA1c", "unit": "%", "ref": "< 7.0%", "min": 3.0, "max": 20.0, "aliases": ["glycated haemoglobin (hba1c)", "glycated hemoglobin", "glycosylated hemoglobin", "glycosylated haemoglobin", "hb a1-c", "hba1c", "hb a1c", "hb alc"] },
-        { "key": "fasting_glucose", "name": "Fasting Glucose", "unit": "mg/dL", "ref": "70 - 110 mg/dL", "min": 30, "max": 650, "aliases": ["glucose, fasting", "fasting blood glucose", "fasting plasma glucose", "fasting blood sugar", "fasting glucose", "fbg", "fbs", "fpg"] },
-        { "key": "pp_glucose", "name": "PP Glucose (2hr)", "unit": "mg/dL", "ref": "70 - 140 mg/dL", "min": 40, "max": 750, "aliases": ["plasma glucose 2hrs pp", "glucose after 2 hours", "glucose after 1 hour", "post prandial", "post-prandial", "pp glucose", "pp blood sugar", "2h.ppg", "20ppg", "2hppg", "ppbs", "pppg"] },
-        { "key": "random_glucose", "name": "Random Blood Glucose", "unit": "mg/dL", "ref": "70 - 160 mg/dL", "min": 40, "max": 800, "aliases": ["random blood sugar", "random plasma glucose", "random glucose", "rbs"] },
-        { "key": "fasting_insulin", "name": "Fasting Insulin", "unit": "uIU/mL", "ref": "0 - 25 uIU/mL", "min": 0.5, "max": 300, "aliases": ["insulin ( fasting )", "fasting insulin", "serum insulin"] },
-        { "key": "eag", "name": "Estimated Avg Glucose (eAG)", "unit": "mg/dL", "ref": "< 154 mg/dL", "min": 50, "max": 500, "aliases": ["estimated average glucose", "estimated avg glucose", "eag"] }
+        {
+          "key": "hba1c",
+          "name": "HbA1c",
+          "unit": "%",
+          "ref": "< 7.0%",
+          "min": 3.0,
+          "max": 20.0,
+          "aliases": [
+            "glycated haemoglobin (hba1c)",
+            "glycated hemoglobin",
+            "glycosylated hemoglobin",
+            "glycosylated haemoglobin",
+            "hb a1-c",
+            "hba1c",
+            "hb a1c",
+            "hb alc"
+          ]
+        },
+        {
+          "key": "fasting_glucose",
+          "name": "Fasting Glucose",
+          "unit": "mg/dL",
+          "ref": "70 - 110 mg/dL",
+          "min": 30,
+          "max": 650,
+          "aliases": [
+            "fasting blood sugar (fbs)",
+            "glucose, fasting",
+            "fasting blood glucose",
+            "fasting plasma glucose",
+            "fasting blood sugar",
+            "fasting glucose",
+            "glucose (f)",
+            "fbg",
+            "fbs",
+            "fpg"
+          ]
+        },
+        {
+          "key": "pp_glucose",
+          "name": "PP Glucose (2hr)",
+          "unit": "mg/dL",
+          "ref": "70 - 140 mg/dL",
+          "min": 40,
+          "max": 750,
+          "aliases": [
+            "plasma glucose 2hrs pp",
+            "glucose after 2 hours",
+            "glucose after 1 hour",
+            "glucose (pp)",
+            "post prandial",
+            "post-prandial",
+            "pp glucose",
+            "pp blood sugar",
+            "2h.ppg",
+            "20ppg",
+            "2hppg",
+            "ppbs",
+            "pppg"
+          ]
+        },
+        {
+          "key": "random_glucose",
+          "name": "Random Blood Glucose",
+          "unit": "mg/dL",
+          "ref": "70 - 160 mg/dL",
+          "min": 40,
+          "max": 800,
+          "aliases": [
+            "random blood sugar(rbs)",
+            "random blood sugar (rbs)",
+            "random blood sugar",
+            "random plasma glucose",
+            "random glucose",
+            "rbs"
+          ]
+        },
+        {
+          "key": "fasting_insulin",
+          "name": "Fasting Insulin",
+          "unit": "uIU/mL",
+          "ref": "0 - 25 uIU/mL",
+          "min": 0.5,
+          "max": 300,
+          "aliases": [
+            "insulin ( fasting )",
+            "fasting insulin",
+            "serum insulin"
+          ]
+        },
+        {
+          "key": "eag",
+          "name": "Estimated Avg Glucose (eAG)",
+          "unit": "mg/dL",
+          "ref": "< 154 mg/dL",
+          "min": 50,
+          "max": 500,
+          "aliases": [
+            "mean blood glucose level",
+            "estimated average glucose",
+            "estimated avg glucose",
+            "eag"
+          ]
+        }
       ]
     },
     "Lipid Profile": {
-      "keywords": ["lipid", "cholesterol", "triglycerides", "hdl", "ldl", "vldl", "non-hdl", "dyslipidemia"],
+      "keywords": [
+        "lipid",
+        "cholesterol",
+        "triglycerides",
+        "hdl",
+        "ldl",
+        "vldl",
+        "non-hdl",
+        "dyslipidemia"
+      ],
       "fields": [
-        { "key": "total_cholesterol", "name": "Total Cholesterol", "unit": "mg/dL", "ref": "< 200 mg/dL", "min": 50, "max": 800, "aliases": ["serum total cholesterol", "cholesterol - total", "total cholesterol", "serum cholesterol", "cholesterol serum"] },
-        { "key": "triglycerides", "name": "Triglycerides", "unit": "mg/dL", "ref": "< 150 mg/dL", "min": 20, "max": 5000, "aliases": ["serum triglycerides", "triglycerides", "tg"] },
-        { "key": "hdl", "name": "HDL Cholesterol", "unit": "mg/dL", "ref": "> 40 mg/dL", "min": 10, "max": 150, "aliases": ["hdl - cholesterol", "hdl-cholesterol", "hdl cholesterol", "hdl-c", "hdl"] },
-        { "key": "ldl", "name": "LDL Cholesterol", "unit": "mg/dL", "ref": "< 100 mg/dL", "min": 10, "max": 600, "aliases": ["ldl - cholesterol", "ldl-cholesterol", "ldl cholesterol", "ldl-c", "ldl"] },
-        { "key": "vldl", "name": "VLDL Cholesterol", "unit": "mg/dL", "ref": "2 - 30 mg/dL", "min": 2, "max": 400, "aliases": ["serum vldl cholesterol", "v.ldl - cholestrol", "vldl cholesterol", "vldl"] },
-        { "key": "non_hdl", "name": "Non-HDL Cholesterol", "unit": "mg/dL", "ref": "< 130 mg/dL", "min": 30, "max": 600, "aliases": ["non-hdl-c", "non-hdl cholesterol", "non hdl"] }
+        {
+          "key": "total_cholesterol",
+          "name": "Total Cholesterol",
+          "unit": "mg/dL",
+          "ref": "< 200 mg/dL",
+          "min": 50,
+          "max": 800,
+          "aliases": [
+            "serum total cholesterol",
+            "cholesterol - total",
+            "total cholesterol",
+            "serum cholesterol",
+            "cholesterol serum"
+          ]
+        },
+        {
+          "key": "triglycerides",
+          "name": "Triglycerides",
+          "unit": "mg/dL",
+          "ref": "< 150 mg/dL",
+          "min": 20,
+          "max": 5000,
+          "aliases": [
+            "serum triglycerides",
+            "triglycerides",
+            "tg"
+          ]
+        },
+        {
+          "key": "hdl",
+          "name": "HDL Cholesterol",
+          "unit": "mg/dL",
+          "ref": "> 40 mg/dL",
+          "min": 10,
+          "max": 150,
+          "aliases": [
+            "hdl - cholesterol",
+            "hdl-cholesterol",
+            "hdl cholesterol",
+            "hdl-c",
+            "hdl"
+          ]
+        },
+        {
+          "key": "ldl",
+          "name": "LDL Cholesterol",
+          "unit": "mg/dL",
+          "ref": "< 100 mg/dL",
+          "min": 10,
+          "max": 600,
+          "aliases": [
+            "ldl - cholesterol",
+            "ldl-cholesterol",
+            "ldl cholesterol",
+            "ldl-c",
+            "ldl"
+          ]
+        },
+        {
+          "key": "vldl",
+          "name": "VLDL Cholesterol",
+          "unit": "mg/dL",
+          "ref": "2 - 30 mg/dL",
+          "min": 2,
+          "max": 400,
+          "aliases": [
+            "serum vldl cholesterol",
+            "v.ldl - cholestrol",
+            "vldl cholesterol",
+            "vldl"
+          ]
+        },
+        {
+          "key": "non_hdl",
+          "name": "Non-HDL Cholesterol",
+          "unit": "mg/dL",
+          "ref": "< 130 mg/dL",
+          "min": 30,
+          "max": 600,
+          "aliases": [
+            "non-hdl-c",
+            "non-hdl cholesterol",
+            "non hdl"
+          ]
+        }
       ]
     },
     "Complete Blood Count (CBC)": {
-      "keywords": ["cbc", "complete blood", "blood picture", "haemoglobin", "hemoglobin", "platelet", "tlc", "leucocytic", "mcv", "mchc", "neutrophils", "lymphocytes"],
+      "keywords": [
+        "cbc",
+        "complete blood",
+        "blood picture",
+        "haemoglobin",
+        "hemoglobin",
+        "platelet",
+        "tlc",
+        "leucocytic",
+        "mcv",
+        "mchc",
+        "neutrophils",
+        "lymphocytes"
+      ],
       "fields": [
-        { "key": "hemoglobin", "name": "Haemoglobin", "unit": "g/dL", "ref": "12.0 - 17.0 g/dL", "min": 3.0, "max": 22.0, "aliases": ["haemoglobin (edta", "hemoglobin (hgb)", "haemoglobin", "hemoglobin", "hgb", "hb%"] },
-        { "key": "hematocrit", "name": "Haematocrit (PCV)", "unit": "%", "ref": "36 - 48 %", "min": 15, "max": 65, "aliases": ["haematocrit", "hematocrit", "pcv"] },
-        { "key": "rbc", "name": "RBC Count", "unit": "M/uL", "ref": "3.8 - 5.5 M/uL", "min": 1.5, "max": 8.5, "aliases": ["red blood cells (rbcs)", "red cells count", "red cell count", "rbcs count", "rbc count"] },
-        { "key": "mcv", "name": "MCV", "unit": "fL", "ref": "78 - 98 fL", "min": 50, "max": 130, "aliases": ["mcv", "mmcv"] },
-        { "key": "mch", "name": "MCH", "unit": "pg", "ref": "26 - 32 pg", "min": 15, "max": 45, "aliases": ["mch"] },
-        { "key": "mchc", "name": "MCHC", "unit": "g/dL", "ref": "31 - 36 g/dL", "min": 22, "max": 42, "aliases": ["mchc"] },
-        { "key": "rdw", "name": "RDW", "unit": "%", "ref": "11.5 - 14.5 %", "min": 8, "max": 45, "aliases": ["rdw-cv", "rdw-sd", "rdw"] },
-        { "key": "platelets", "name": "Platelet Count", "unit": "x10^3/uL", "ref": "150 - 450", "min": 10, "max": 1000, "aliases": ["platelet count (edta blood)", "platelets (plts)", "platelets count", "platelet count", "platelets", "plt"] },
-        { "key": "wbc", "name": "WBC / TLC", "unit": "x10^3/uL", "ref": "4.0 - 11.0", "min": 0.5, "max": 150, "aliases": ["total leucocytic count", "white blood cells ( wbcs)", "white blood cells", "white cell count", "total leucocyte", "t.l.c", "tlc", "wbc count"] },
-        { "key": "neutrophils_abs", "name": "Neutrophils Absolute", "unit": "x10^3/uL", "ref": "2.0 - 7.0", "min": 0.1, "max": 50, "aliases": ["neutrophils absolute count", "neutrophils absolute"] },
-        { "key": "lymphocytes_abs", "name": "Lymphocytes Absolute", "unit": "x10^3/uL", "ref": "1.0 - 3.5", "min": 0.1, "max": 30, "aliases": ["lymphocytes absolute count", "lymphocytes absolute"] },
-        { "key": "monocytes_abs", "name": "Monocytes Absolute", "unit": "x10^3/uL", "ref": "0.2 - 1.0", "min": 0.01, "max": 10, "aliases": ["monocytes absolute count", "monocytes absolute"] },
-        { "key": "eosinophils_abs", "name": "Eosinophils Absolute", "unit": "x10^3/uL", "ref": "0.0 - 0.5", "min": 0.01, "max": 10, "aliases": ["eosinophils absolute count", "eosinophils absolute"] },
-        { "key": "basophils_abs", "name": "Basophils Absolute", "unit": "x10^3/uL", "ref": "0.0 - 0.1", "min": 0.0, "max": 3, "aliases": ["basophils absolute count", "basophils absolute"] }
+        {
+          "key": "hemoglobin",
+          "name": "Haemoglobin",
+          "unit": "g/dL",
+          "ref": "12.0 - 17.0 g/dL",
+          "min": 3.0,
+          "max": 22.0,
+          "aliases": [
+            "haemoglobin(hb)",
+            "haemoglobin (hb)",
+            "hemoglobin (hb)",
+            "haemoglobin (edta",
+            "hemoglobin (hgb)",
+            "haemoglobin",
+            "hemoglobin",
+            "hgb",
+            "hb%"
+          ]
+        },
+        {
+          "key": "hematocrit",
+          "name": "Haematocrit (PCV)",
+          "unit": "%",
+          "ref": "36 - 48 %",
+          "min": 15,
+          "max": 65,
+          "aliases": [
+            "packed cell volume (pcv)",
+            "packed cell volume",
+            "haematocrit",
+            "hematocrit",
+            "pcv/hct",
+            "pcv / hct",
+            "pcv",
+            "hct"
+          ]
+        },
+        {
+          "key": "rbc",
+          "name": "RBC Count",
+          "unit": "M/uL",
+          "ref": "3.8 - 5.5 M/uL",
+          "min": 1.5,
+          "max": 8.5,
+          "aliases": [
+            "red blood cells (rbc)",
+            "red blood cells (rbcs)",
+            "red cells count",
+            "red cell count",
+            "rbcs count",
+            "rbc count",
+            "red blood cells"
+          ]
+        },
+        {
+          "key": "mcv",
+          "name": "MCV",
+          "unit": "fL",
+          "ref": "78 - 98 fL",
+          "min": 50,
+          "max": 130,
+          "aliases": [
+            "mcv( mean corpuscular volume)",
+            "mcv",
+            "mmcv"
+          ]
+        },
+        {
+          "key": "mch",
+          "name": "MCH",
+          "unit": "pg",
+          "ref": "26 - 32 pg",
+          "min": 15,
+          "max": 45,
+          "aliases": [
+            "mch (mean corpuscular hb )",
+            "mch"
+          ]
+        },
+        {
+          "key": "mchc",
+          "name": "MCHC",
+          "unit": "g/dL",
+          "ref": "31 - 36 g/dL",
+          "min": 22,
+          "max": 42,
+          "aliases": [
+            "mchc( mean corpuscular hb",
+            "mchc"
+          ]
+        },
+        {
+          "key": "rdw",
+          "name": "RDW",
+          "unit": "%",
+          "ref": "11.5 - 14.5 %",
+          "min": 8,
+          "max": 55,
+          "aliases": [
+            "rdw-cv",
+            "rdw-sd",
+            "rdw sd",
+            "rdw cv",
+            "rdw"
+          ]
+        },
+        {
+          "key": "platelets",
+          "name": "Platelet Count",
+          "unit": "x10^3/uL",
+          "ref": "150 - 450",
+          "min": 10,
+          "max": 1200,
+          "aliases": [
+            "platelet count (edta blood)",
+            "platelets (plts)",
+            "platelets count",
+            "platelet count",
+            "platelets",
+            "plt"
+          ]
+        },
+        {
+          "key": "wbc",
+          "name": "WBC / TLC",
+          "unit": "x10^3/uL",
+          "ref": "4.0 - 11.0",
+          "min": 0.5,
+          "max": 150,
+          "aliases": [
+            "total leucocytic count",
+            "total leucocyte count",
+            "white blood cells ( wbcs)",
+            "white blood cells",
+            "white cell count",
+            "total leucocyte",
+            "total count",
+            "wbc count",
+            "t.l.c",
+            "tlc"
+          ]
+        },
+        {
+          "key": "neutrophils_abs",
+          "name": "Neutrophils Absolute",
+          "unit": "x10^3/uL",
+          "ref": "2.0 - 7.0",
+          "min": 0.1,
+          "max": 50,
+          "aliases": [
+            "neutrophils absolute count",
+            "neutrophils absolute"
+          ]
+        },
+        {
+          "key": "lymphocytes_abs",
+          "name": "Lymphocytes Absolute",
+          "unit": "x10^3/uL",
+          "ref": "1.0 - 3.5",
+          "min": 0.1,
+          "max": 30,
+          "aliases": [
+            "lymphocytes absolute count",
+            "lymphocytes absolute"
+          ]
+        },
+        {
+          "key": "monocytes_abs",
+          "name": "Monocytes Absolute",
+          "unit": "x10^3/uL",
+          "ref": "0.2 - 1.0",
+          "min": 0.01,
+          "max": 10,
+          "aliases": [
+            "monocytes absolute count",
+            "monocytes absolute"
+          ]
+        },
+        {
+          "key": "eosinophils_abs",
+          "name": "Eosinophils Absolute",
+          "unit": "x10^3/uL",
+          "ref": "0.0 - 0.5",
+          "min": 0.01,
+          "max": 10,
+          "aliases": [
+            "eosinophils absolute count",
+            "eosinophils absolute"
+          ]
+        },
+        {
+          "key": "basophils_abs",
+          "name": "Basophils Absolute",
+          "unit": "x10^3/uL",
+          "ref": "0.0 - 0.1",
+          "min": 0.0,
+          "max": 3,
+          "aliases": [
+            "basophils absolute count",
+            "basophils absolute"
+          ]
+        },
+        {
+          "key": "neutrophils_pct",
+          "name": "Neutrophils (%)",
+          "unit": "%",
+          "ref": "40 - 75 %",
+          "min": 0,
+          "max": 100,
+          "aliases": [
+            "neutrophils",
+            "neutrophil",
+            "segmented"
+          ]
+        },
+        {
+          "key": "lymphocytes_pct",
+          "name": "Lymphocytes (%)",
+          "unit": "%",
+          "ref": "20 - 45 %",
+          "min": 0,
+          "max": 100,
+          "aliases": [
+            "lymphocytes",
+            "lymphocyte"
+          ]
+        },
+        {
+          "key": "monocytes_pct",
+          "name": "Monocytes (%)",
+          "unit": "%",
+          "ref": "1 - 10 %",
+          "min": 0,
+          "max": 100,
+          "aliases": [
+            "monocytes",
+            "monocyte"
+          ]
+        },
+        {
+          "key": "eosinophils_pct",
+          "name": "Eosinophils (%)",
+          "unit": "%",
+          "ref": "1 - 8 %",
+          "min": 0,
+          "max": 100,
+          "aliases": [
+            "eosinophils",
+            "eosinophil"
+          ]
+        },
+        {
+          "key": "basophils_pct",
+          "name": "Basophils (%)",
+          "unit": "%",
+          "ref": "0 - 1 %",
+          "min": 0,
+          "max": 100,
+          "aliases": [
+            "basophils",
+            "basophil"
+          ]
+        }
       ]
     },
     "Kidney Function & Electrolytes": {
-      "keywords": ["kidney", "renal", "kft", "rft", "creatinine", "urea", "bun", "uric acid", "sodium", "potassium", "electrolytes", "calcium", "phosphorus", "magnesium"],
+      "keywords": [
+        "kidney",
+        "renal",
+        "kft",
+        "rft",
+        "creatinine",
+        "urea",
+        "bun",
+        "uric acid",
+        "sodium",
+        "potassium",
+        "electrolytes",
+        "calcium",
+        "phosphorus",
+        "magnesium"
+      ],
       "fields": [
-        { "key": "creatinine", "name": "Serum Creatinine", "unit": "mg/dL", "ref": "0.6 - 1.2 mg/dL", "min": 0.2, "max": 15.0, "aliases": ["serum creatinine", "creatinine ( serum )", "s.creatinine", "creatinine"] },
-        { "key": "urea", "name": "Blood Urea", "unit": "mg/dL", "ref": "15 - 40 mg/dL", "min": 5, "max": 250, "aliases": ["blood urea", "serum urea", "urea"] },
-        { "key": "bun", "name": "BUN", "unit": "mg/dL", "ref": "6 - 20 mg/dL", "min": 2, "max": 150, "aliases": ["blood urea nitrogen (bun)", "blood urea nitrogen", "bun"] },
-        { "key": "uric_acid", "name": "Serum Uric Acid", "unit": "mg/dL", "ref": "2.4 - 7.0 mg/dL", "min": 1.0, "max": 18.0, "aliases": ["serum uric acid", "uric acid"] },
-        { "key": "sodium", "name": "Sodium (Na)", "unit": "mmol/L", "ref": "135 - 146 mmol/L", "min": 110, "max": 170, "aliases": ["sodium (na),serum", "serum sodium", "sodium (na)", "sodium", "na+"] },
-        { "key": "potassium", "name": "Potassium (K)", "unit": "mmol/L", "ref": "3.5 - 5.1 mmol/L", "min": 1.5, "max": 8.5, "aliases": ["serum potassium (k)", "potassium (k)", "serum potassium", "potassium", "k+"] },
-        { "key": "calcium", "name": "Serum Calcium (Total)", "unit": "mg/dL", "ref": "8.5 - 10.6 mg/dL", "min": 4.0, "max": 16.0, "aliases": ["serum calcium (total)", "serum calcium", "total calcium", "calcium"] },
-        { "key": "ionized_calcium", "name": "Ionized Calcium (Ca++)", "unit": "mmol/L", "ref": "1.1 - 1.38 mmol/L", "min": 0.5, "max": 6.0, "aliases": ["ionized calcium (ca++)", "lonized calcium (ca++)", "ionized calcium", "lonized calcium"] },
-        { "key": "phosphorus", "name": "Serum Phosphorus", "unit": "mg/dL", "ref": "2.4 - 4.5 mg/dL", "min": 0.8, "max": 12.0, "aliases": ["ph (phosphorous)", "serum phosphorus", "phosphorus", "phosphorous"] },
-        { "key": "magnesium", "name": "Serum Magnesium", "unit": "mg/dL", "ref": "1.7 - 2.5 mg/dL", "min": 0.5, "max": 6.0, "aliases": ["serum magnesium", "magnesium"] },
-        { "key": "urinary_albumin", "name": "Urinary Albumin", "unit": "mg/dL", "ref": "< 30 mg/g Cr", "min": 0.1, "max": 1000, "aliases": ["urinary albumin", "microalbumin"] },
-        { "key": "urinary_creatinine", "name": "Urinary Creatinine", "unit": "mg/dL", "ref": "30 - 300 mg/dL", "min": 5, "max": 600, "aliases": ["urinary creatinine"] }
+        {
+          "key": "creatinine",
+          "name": "Serum Creatinine",
+          "unit": "mg/dL",
+          "ref": "0.6 - 1.2 mg/dL",
+          "min": 0.2,
+          "max": 15.0,
+          "aliases": [
+            "serum creatinine",
+            "creatinine ( serum )",
+            "s.creatinine",
+            "creatinine"
+          ]
+        },
+        {
+          "key": "urea",
+          "name": "Blood Urea",
+          "unit": "mg/dL",
+          "ref": "15 - 40 mg/dL",
+          "min": 5,
+          "max": 250,
+          "aliases": [
+            "blood urea",
+            "serum urea",
+            "urea"
+          ]
+        },
+        {
+          "key": "bun",
+          "name": "BUN",
+          "unit": "mg/dL",
+          "ref": "6 - 20 mg/dL",
+          "min": 2,
+          "max": 150,
+          "aliases": [
+            "blood urea nitrogen (bun)",
+            "blood urea nitrogen",
+            "bun"
+          ]
+        },
+        {
+          "key": "uric_acid",
+          "name": "Serum Uric Acid",
+          "unit": "mg/dL",
+          "ref": "2.4 - 7.0 mg/dL",
+          "min": 1.0,
+          "max": 18.0,
+          "aliases": [
+            "serum uric acid",
+            "uric acid"
+          ]
+        },
+        {
+          "key": "sodium",
+          "name": "Sodium (Na)",
+          "unit": "mmol/L",
+          "ref": "135 - 146 mmol/L",
+          "min": 110,
+          "max": 170,
+          "aliases": [
+            "sodium (na),serum",
+            "serum sodium (na+)",
+            "sodium(na+)",
+            "sodium (na+)",
+            "serum sodium",
+            "sodium (na)",
+            "sodium",
+            "na+",
+            "sodium serum ise conventional",
+            "sodium serum ise s.i."
+          ]
+        },
+        {
+          "key": "potassium",
+          "name": "Potassium (K)",
+          "unit": "mmol/L",
+          "ref": "3.5 - 5.1 mmol/L",
+          "min": 1.5,
+          "max": 8.5,
+          "aliases": [
+            "serum potassium (k+)",
+            "potassium(k+)",
+            "potassium (k+)",
+            "serum potassium (k)",
+            "potassium (k)",
+            "serum potassium",
+            "potassium",
+            "k+",
+            "potassium serum ise conventional",
+            "potassium serum ise s.i."
+          ]
+        },
+        {
+          "key": "chloride",
+          "name": "Chloride (Cl)",
+          "unit": "mmol/L",
+          "ref": "95 - 110 mmol/L",
+          "min": 65,
+          "max": 150,
+          "aliases": [
+            "serum chloride",
+            "chloride (cl-)",
+            "chloride",
+            "cl-",
+            "chloride serum ise conventional",
+            "chloride serum ise s.i."
+          ]
+        },
+        {
+          "key": "calcium",
+          "name": "Serum Calcium (Total)",
+          "unit": "mg/dL",
+          "ref": "8.5 - 10.6 mg/dL",
+          "min": 4.0,
+          "max": 16.0,
+          "aliases": [
+            "serum calcium (total)",
+            "serum calcium",
+            "total calcium",
+            "calcium"
+          ]
+        },
+        {
+          "key": "ionized_calcium",
+          "name": "Ionized Calcium (Ca++)",
+          "unit": "mmol/L",
+          "ref": "1.1 - 1.38 mmol/L",
+          "min": 0.5,
+          "max": 6.0,
+          "aliases": [
+            "ionized calcium (ca++)",
+            "lonized calcium (ca++)",
+            "ionized calcium",
+            "lonized calcium"
+          ]
+        },
+        {
+          "key": "phosphorus",
+          "name": "Serum Phosphorus",
+          "unit": "mg/dL",
+          "ref": "2.4 - 4.5 mg/dL",
+          "min": 0.8,
+          "max": 12.0,
+          "aliases": [
+            "ph (phosphorous)",
+            "serum phosphorus",
+            "phosphorus",
+            "phosphorous"
+          ]
+        },
+        {
+          "key": "magnesium",
+          "name": "Serum Magnesium",
+          "unit": "mg/dL",
+          "ref": "1.7 - 2.5 mg/dL",
+          "min": 0.5,
+          "max": 6.0,
+          "aliases": [
+            "serum magnesium",
+            "magnesium"
+          ]
+        },
+        {
+          "key": "urinary_albumin",
+          "name": "Urinary Albumin",
+          "unit": "mg/dL",
+          "ref": "< 30 mg/g Cr",
+          "min": 0.1,
+          "max": 1000,
+          "aliases": [
+            "urinary albumin",
+            "microalbumin"
+          ]
+        },
+        {
+          "key": "urinary_creatinine",
+          "name": "Urinary Creatinine",
+          "unit": "mg/dL",
+          "ref": "30 - 300 mg/dL",
+          "min": 5,
+          "max": 600,
+          "aliases": [
+            "urinary creatinine"
+          ]
+        }
       ]
     },
     "Liver Function Test (LFT)": {
-      "keywords": ["liver", "hepatic", "lft", "bilirubin", "sgot", "sgpt", "ast", "alt", "albumin", "alkaline phosphatase", "gamma gt", "ammonia"],
+      "keywords": [
+        "liver",
+        "hepatic",
+        "lft",
+        "bilirubin",
+        "sgot",
+        "sgpt",
+        "ast",
+        "alt",
+        "albumin",
+        "globulin",
+        "alkaline phosphatase",
+        "gamma gt",
+        "ammonia"
+      ],
       "fields": [
-        { "key": "bilirubin_total", "name": "Total Bilirubin", "unit": "mg/dL", "ref": "0.2 - 1.2 mg/dL", "min": 0.05, "max": 30.0, "aliases": ["bilirubin (total)", "total bilirubin", "bilirubin total"] },
-        { "key": "bilirubin_direct", "name": "Direct Bilirubin", "unit": "mg/dL", "ref": "0.0 - 0.3 mg/dL", "min": 0.0, "max": 20.0, "aliases": ["bilirubin (direct)", "direct bilirubin", "bilirubin direct"] },
-        { "key": "bilirubin_indirect", "name": "Indirect Bilirubin", "unit": "mg/dL", "ref": "0.0 - 0.9 mg/dL", "min": 0.0, "max": 20.0, "aliases": ["bilirubin (indirect)", "indirect bilirubin", "bilirubin indirect"] },
-        { "key": "sgot", "name": "SGOT (AST)", "unit": "U/L", "ref": "< 40 U/L", "min": 3, "max": 2000, "aliases": ["sgot (ast)", "sgot ( ast)", "ast (sgot)", "sgot"] },
-        { "key": "sgpt", "name": "SGPT (ALT)", "unit": "U/L", "ref": "< 40 U/L", "min": 3, "max": 2000, "aliases": ["sgpt (alt)", "alt(sgpt)", "alt (sgpt)", "sgpt (alanine aminotransferase)", "sgpt"] },
-        { "key": "alp", "name": "Alkaline Phosphatase (ALP)", "unit": "U/L", "ref": "30 - 130 U/L", "min": 15, "max": 1500, "aliases": ["alkaline phosphatase", "alk. phosphatase", "alp"] },
-        { "key": "ggt", "name": "Gamma GT (GGT)", "unit": "U/L", "ref": "0 - 50 U/L", "min": 2, "max": 1000, "aliases": ["gamma gt", "gamma-gt", "ggt"] },
-        { "key": "albumin", "name": "Serum Albumin", "unit": "g/dL", "ref": "3.5 - 5.2 g/dL", "min": 1.0, "max": 7.0, "exclude_context": "urine", "aliases": ["serum albumin", "albumin, serum", "albumin"] },
-        { "key": "total_protein", "name": "Total Protein", "unit": "g/dL", "ref": "6.4 - 8.3 g/dL", "min": 2.0, "max": 12.0, "aliases": ["total protein, serum", "total protein,serum", "total protein"] },
-        { "key": "ammonia", "name": "Blood Ammonia (NH3)", "unit": "ug/dL", "ref": "25 - 94 ug/dL", "min": 5, "max": 1000, "aliases": ["blood ammonia level", "ammonia(nh3)", "ammonia"] }
+        {
+          "key": "bilirubin_total",
+          "name": "Total Bilirubin",
+          "unit": "mg/dL",
+          "ref": "0.2 - 1.2 mg/dL",
+          "min": 0.05,
+          "max": 35.0,
+          "aliases": [
+            "serum bilirubin (total)",
+            "total bilirubin, serum",
+            "bilirubin(total)",
+            "bilirubin (total)",
+            "bilirubin, total",
+            "bilirubin-total",
+            "serum bilirubin",
+            "total bilirubin",
+            "bilirubin total",
+            "t. bilirubin",
+            "s. bilirubin",
+            "bilirubin (total), dpd"
+          ]
+        },
+        {
+          "key": "bilirubin_direct",
+          "name": "Direct Bilirubin",
+          "unit": "mg/dL",
+          "ref": "0.0 - 0.3 mg/dL",
+          "min": 0.0,
+          "max": 25.0,
+          "aliases": [
+            "bilirubin(direct)",
+            "bilirubin (direct)",
+            "bilirubin, direct",
+            "bilirubin-direct",
+            "conjugated bilirubin",
+            "direct bilirubin",
+            "bilirubin direct",
+            "d. bilirubin",
+            "bilirubin (direct), diazotization"
+          ]
+        },
+        {
+          "key": "bilirubin_indirect",
+          "name": "Indirect Bilirubin",
+          "unit": "mg/dL",
+          "ref": "0.0 - 0.9 mg/dL",
+          "min": 0.0,
+          "max": 25.0,
+          "aliases": [
+            "bilirubin(indirect)",
+            "bilirubin (indirect)",
+            "bilirubin, indirect",
+            "bilirubin-indirect",
+            "unconjugated bilirubin",
+            "indirect bilirubin",
+            "bilirubin indirect",
+            "i. bilirubin",
+            "bilirubin (indirect), calculated"
+          ]
+        },
+        {
+          "key": "sgot",
+          "name": "SGOT (AST)",
+          "unit": "U/L",
+          "ref": "< 40 U/L",
+          "min": 1,
+          "max": 3000,
+          "aliases": [
+            "sgot- aspartate transaminase (ast)",
+            "aspartate transaminase",
+            "aspartate aminotransferase",
+            "sgot (ast)",
+            "sgot ( ast)",
+            "ast (sgot)",
+            "ast(sgot)",
+            "sgot(ast)",
+            "s.g.o.t",
+            "sgot",
+            "ast"
+          ]
+        },
+        {
+          "key": "sgpt",
+          "name": "SGPT (ALT)",
+          "unit": "U/L",
+          "ref": "< 40 U/L",
+          "min": 1,
+          "max": 3000,
+          "aliases": [
+            "sgpt- alanine transaminase (alt)",
+            "alanine transaminase",
+            "alanine aminotransferase",
+            "sgpt (alanine aminotransferase)",
+            "sgpt (alt)",
+            "alt(sgpt)",
+            "alt (sgpt)",
+            "sgpt(alt)",
+            "s.g.p.t",
+            "sgpt",
+            "alt"
+          ]
+        },
+        {
+          "key": "ast_alt_ratio",
+          "name": "AST/ALT Ratio",
+          "unit": "ratio",
+          "ref": "< 2.0",
+          "min": 0.1,
+          "max": 20.0,
+          "aliases": [
+            "ast/alt ratio",
+            "sgot/sgpt ratio",
+            "ast/alt ratio, calculated"
+          ]
+        },
+        {
+          "key": "alp",
+          "name": "Alkaline Phosphatase (ALP)",
+          "unit": "U/L",
+          "ref": "30 - 130 U/L",
+          "min": 10,
+          "max": 2000,
+          "aliases": [
+            "s. alkaline phosphatase",
+            "alkaline phosphatase (alp)",
+            "alkaline phosphatase",
+            "alkaline phosphotase",
+            "alk. phosphatase",
+            "alk phos",
+            "alp",
+            "alkaline phosphatase, pnpp, amp buffer"
+          ]
+        },
+        {
+          "key": "ggt",
+          "name": "Gamma GT (GGT)",
+          "unit": "U/L",
+          "ref": "0 - 50 U/L",
+          "min": 1,
+          "max": 1500,
+          "aliases": [
+            "ggtp (gamma gt)",
+            "gamma glutamyl transferase",
+            "gamma glutamyl transpeptidase",
+            "gamma gt",
+            "gamma-gt",
+            "ggtp",
+            "ggt",
+            "ggtp (gamma gt), serum, enzymatic rate"
+          ]
+        },
+        {
+          "key": "albumin",
+          "name": "Serum Albumin",
+          "unit": "g/dL",
+          "ref": "3.5 - 5.2 g/dL",
+          "min": 0.8,
+          "max": 7.5,
+          "exclude_context": "urine",
+          "aliases": [
+            "serum albumin (bcg)",
+            "serum albumin",
+            "albumin, serum",
+            "albumin,serum",
+            "s. albumin",
+            "albumin",
+            "albumin, bromcresol green"
+          ]
+        },
+        {
+          "key": "globulin",
+          "name": "Serum Globulin",
+          "unit": "g/dL",
+          "ref": "2.0 - 3.5 g/dL",
+          "min": 0.5,
+          "max": 8.0,
+          "aliases": [
+            "globulin (calculated)",
+            "serum globulin",
+            "globulin",
+            "globulin, calculated"
+          ]
+        },
+        {
+          "key": "ag_ratio",
+          "name": "A:G Ratio",
+          "unit": "ratio",
+          "ref": "1.0 - 2.2",
+          "min": 0.2,
+          "max": 5.0,
+          "aliases": [
+            "a/g ratio (calculated)",
+            "albumin/globulin ratio",
+            "albumin / globulin",
+            "a/g ratio",
+            "a:g ratio",
+            "a.g. ratio",
+            "a.g. ratio, calculated"
+          ]
+        },
+        {
+          "key": "total_protein",
+          "name": "Total Protein",
+          "unit": "g/dL",
+          "ref": "6.4 - 8.3 g/dL",
+          "min": 1.5,
+          "max": 13.0,
+          "aliases": [
+            "total protein, serum",
+            "total protein,serum",
+            "total protein (serum)",
+            "protein, total",
+            "total proteins",
+            "serum protein",
+            "total protein",
+            "total protein, biuret"
+          ]
+        },
+        {
+          "key": "ammonia",
+          "name": "Blood Ammonia (NH3)",
+          "unit": "ug/dL",
+          "ref": "25 - 94 ug/dL",
+          "min": 2,
+          "max": 1200,
+          "aliases": [
+            "blood ammonia level",
+            "ammonia(nh3)",
+            "ammonia"
+          ]
+        }
       ]
     },
     "Thyroid Profile (TFT)": {
-      "keywords": ["thyroid", "tft", "tsh", "total t3", "total t4", "free t3", "free t4"],
+      "keywords": [
+        "thyroid",
+        "tft",
+        "tsh",
+        "total t3",
+        "total t4",
+        "free t3",
+        "free t4"
+      ],
       "fields": [
-        { "key": "tsh", "name": "TSH", "unit": "uIU/mL", "ref": "0.4 - 4.7 uIU/mL", "min": 0.01, "max": 100, "aliases": ["tsh", "thyroid stimulating"] },
-        { "key": "t3", "name": "Total T3", "unit": "ng/mL", "ref": "0.8 - 2.0 ng/mL", "min": 0.2, "max": 600, "aliases": ["total t3", "triiodothyronine"] },
-        { "key": "t4", "name": "Total T4", "unit": "ug/dL", "ref": "4.7 - 13.5 ug/dL", "min": 1.0, "max": 40, "aliases": ["total t4", "thyroxine"] },
-        { "key": "free_t3", "name": "Free T3", "unit": "pg/mL", "ref": "2.0 - 4.4 pg/mL", "min": 0.5, "max": 40, "aliases": ["free t3", "ft3"] },
-        { "key": "free_t4", "name": "Free T4", "unit": "ng/dL", "ref": "0.8 - 1.9 ng/dL", "min": 0.2, "max": 25, "aliases": ["free t4", "ft4"] }
+        {
+          "key": "tsh",
+          "name": "TSH",
+          "unit": "uIU/mL",
+          "ref": "0.4 - 4.7 uIU/mL",
+          "min": 0.01,
+          "max": 100,
+          "aliases": [
+            "tsh",
+            "thyroid stimulating"
+          ]
+        },
+        {
+          "key": "t3",
+          "name": "Total T3",
+          "unit": "ng/mL",
+          "ref": "0.8 - 2.0 ng/mL",
+          "min": 0.2,
+          "max": 600,
+          "aliases": [
+            "total t3",
+            "triiodothyronine",
+            "t3"
+          ]
+        },
+        {
+          "key": "t4",
+          "name": "Total T4",
+          "unit": "ug/dL",
+          "ref": "4.7 - 13.5 ug/dL",
+          "min": 1.0,
+          "max": 40,
+          "aliases": [
+            "total t4",
+            "thyroxine",
+            "t4"
+          ]
+        },
+        {
+          "key": "free_t3",
+          "name": "Free T3",
+          "unit": "pg/mL",
+          "ref": "2.0 - 4.4 pg/mL",
+          "min": 0.5,
+          "max": 40,
+          "aliases": [
+            "free t3",
+            "ft3"
+          ]
+        },
+        {
+          "key": "free_t4",
+          "name": "Free T4",
+          "unit": "ng/dL",
+          "ref": "0.8 - 1.9 ng/dL",
+          "min": 0.2,
+          "max": 25,
+          "aliases": [
+            "free t4",
+            "ft4"
+          ]
+        }
       ]
     },
     "Vitamins, Iron & Hematology Typing": {
-      "keywords": ["vitamin", "25 oh", "25(oh)", "b12", "ferritin", "iron", "tibc", "coomb", "abo", "rh grouping"],
+      "keywords": [
+        "vitamin",
+        "25 oh",
+        "25(oh)",
+        "b12",
+        "ferritin",
+        "iron",
+        "tibc",
+        "coomb",
+        "abo",
+        "rh grouping"
+      ],
       "fields": [
-        { "key": "vit_d", "name": "25(OH) Vitamin D", "unit": "ng/mL", "ref": "30 - 100 ng/mL", "min": 2.0, "max": 200.0, "aliases": ["25 hydroxyvitamin d3", "25(oh) vitamin d", "25(0oh) vitamin d", "25 oh vitamin d", "vitamin d"] },
-        { "key": "vit_b12", "name": "Vitamin B12", "unit": "pg/mL", "ref": "187 - 883 pg/mL", "min": 50, "max": 2500, "aliases": ["vitamin b12 (cyanocobalamine)", "vitamin b12", "vit b12"] },
-        { "key": "ferritin", "name": "Serum Ferritin", "unit": "ng/mL", "ref": "10 - 250 ng/mL", "min": 1.0, "max": 3000, "aliases": ["ferritin in serum", "serum ferritin", "ferritin"] },
-        { "key": "serum_iron", "name": "Serum Iron", "unit": "ug/dL", "ref": "50 - 170 ug/dL", "min": 5, "max": 500, "aliases": ["iron,serum", "serum iron", "iron"] },
-        { "key": "tibc", "name": "TIBC", "unit": "ug/dL", "ref": "250 - 400 ug/dL", "min": 80, "max": 800, "aliases": ["total iron binding capacity (tibc)", "total iron binding capacity", "tibc"] },
-        { "key": "abo_group", "name": "ABO Blood Group", "unit": "Group", "ref": "A / B / AB / O", "value_type": "qualitative", "aliases": ["abo group (edta blood)", "abo group"] },
-        { "key": "rh_typing", "name": "Rh Grouping", "unit": "Qualitative", "ref": "Positive / Negative", "value_type": "qualitative", "aliases": ["rh grouping (edta blood)", "rh grouping", "rh typing"] },
-        { "key": "coombs_direct", "name": "Direct Coombs Test", "unit": "Qualitative", "ref": "Negative", "value_type": "qualitative", "aliases": ["coomb's test \"direct\"", "direct coombs"] },
-        { "key": "coombs_indirect", "name": "Indirect Coombs Test", "unit": "Qualitative", "ref": "Negative", "value_type": "qualitative", "aliases": ["coomb's test \"indirect\"", "indirect coombs test", "indirect coombs"] }
+        {
+          "key": "vit_d",
+          "name": "25(OH) Vitamin D",
+          "unit": "ng/mL",
+          "ref": "30 - 100 ng/mL",
+          "min": 2.0,
+          "max": 200.0,
+          "aliases": [
+            "25 hydroxyvitamin d3",
+            "25(oh) vitamin d",
+            "25(0oh) vitamin d",
+            "25 oh vitamin d",
+            "vitamin d"
+          ]
+        },
+        {
+          "key": "vit_b12",
+          "name": "Vitamin B12",
+          "unit": "pg/mL",
+          "ref": "187 - 883 pg/mL",
+          "min": 50,
+          "max": 2500,
+          "aliases": [
+            "vitamin b12 (cyanocobalamine)",
+            "vitamin b12",
+            "vit b12"
+          ]
+        },
+        {
+          "key": "ferritin",
+          "name": "Serum Ferritin",
+          "unit": "ng/mL",
+          "ref": "10 - 250 ng/mL",
+          "min": 1.0,
+          "max": 3000,
+          "aliases": [
+            "ferritin in serum",
+            "serum ferritin",
+            "ferritin"
+          ]
+        },
+        {
+          "key": "serum_iron",
+          "name": "Serum Iron",
+          "unit": "ug/dL",
+          "ref": "50 - 170 ug/dL",
+          "min": 5,
+          "max": 500,
+          "aliases": [
+            "iron,serum",
+            "serum iron",
+            "iron"
+          ]
+        },
+        {
+          "key": "tibc",
+          "name": "TIBC",
+          "unit": "ug/dL",
+          "ref": "250 - 400 ug/dL",
+          "min": 80,
+          "max": 800,
+          "aliases": [
+            "total iron binding capacity (tibc)",
+            "total iron binding capacity",
+            "tibc"
+          ]
+        },
+        {
+          "key": "abo_group",
+          "name": "ABO Blood Group",
+          "unit": "Group",
+          "ref": "A / B / AB / O",
+          "value_type": "qualitative",
+          "aliases": [
+            "abo group (edta blood)",
+            "abo group"
+          ]
+        },
+        {
+          "key": "rh_typing",
+          "name": "Rh Grouping",
+          "unit": "Qualitative",
+          "ref": "Positive / Negative",
+          "value_type": "qualitative",
+          "aliases": [
+            "rh grouping (edta blood)",
+            "rh grouping",
+            "rh typing"
+          ]
+        },
+        {
+          "key": "coombs_direct",
+          "name": "Direct Coombs Test",
+          "unit": "Qualitative",
+          "ref": "Negative",
+          "value_type": "qualitative",
+          "aliases": [
+            "coomb's test \"direct\"",
+            "direct coombs"
+          ]
+        },
+        {
+          "key": "coombs_indirect",
+          "name": "Indirect Coombs Test",
+          "unit": "Qualitative",
+          "ref": "Negative",
+          "value_type": "qualitative",
+          "aliases": [
+            "coomb's test \"indirect\"",
+            "indirect coombs test",
+            "indirect coombs"
+          ]
+        }
       ]
     },
     "Coagulation & Thrombophilia Profile": {
-      "keywords": ["coagulation", "prothrombin", "inr", "ptt", "aptt", "d-dimer", "lupus anticoagulant", "thromboplastin"],
+      "keywords": [
+        "coagulation",
+        "prothrombin",
+        "inr",
+        "ptt",
+        "aptt",
+        "d-dimer",
+        "lupus anticoagulant",
+        "thromboplastin"
+      ],
       "fields": [
-        { "key": "pt_time", "name": "Prothrombin Time (PT)", "unit": "Seconds", "ref": "11 - 15 sec", "min": 7.0, "max": 120.0, "aliases": ["patient prothrombin time", "prothrombin time", "patient time", "patiet time"] },
-        { "key": "pt_control", "name": "Control PT", "unit": "Seconds", "ref": "11 - 14 sec", "min": 7.0, "max": 40.0, "aliases": ["control prothrombin time", "prothrombin time of control", "control time", "control"] },
-        { "key": "pt_conc", "name": "Prothrombin Concentration", "unit": "%", "ref": "70 - 120 %", "min": 5, "max": 180, "aliases": ["prothrombin concentration", "patient concentration", "prothrombin activity", "concentration", "consentration"] },
-        { "key": "inr", "name": "INR", "unit": "Ratio", "ref": "0.9 - 1.3", "min": 0.5, "max": 10.0, "aliases": ["l.n.r", "inr"] },
-        { "key": "aptt", "name": "APTT / PTT", "unit": "Seconds", "ref": "24 - 42 sec", "min": 12, "max": 180, "aliases": ["partial thromboplastin time (ptt)", "partial thromboplastin time", "ptt-la test", "aptt", "ptt"] },
-        { "key": "d_dimer", "name": "D-Dimer", "unit": "ug FEU/mL", "ref": "< 0.50", "min": 0.01, "max": 500, "aliases": ["d-dimer (quantitative)", "d-dimer test (citrated plasma)", "d-dimer test", "d-dimer"] }
+        {
+          "key": "pt_time",
+          "name": "Prothrombin Time (PT)",
+          "unit": "Seconds",
+          "ref": "11 - 15 sec",
+          "min": 7.0,
+          "max": 120.0,
+          "aliases": [
+            "patient prothrombin time",
+            "prothrombin time",
+            "patient time",
+            "patiet time"
+          ]
+        },
+        {
+          "key": "pt_control",
+          "name": "Control PT",
+          "unit": "Seconds",
+          "ref": "11 - 14 sec",
+          "min": 7.0,
+          "max": 40.0,
+          "aliases": [
+            "control prothrombin time",
+            "prothrombin time of control",
+            "control time",
+            "control"
+          ]
+        },
+        {
+          "key": "pt_conc",
+          "name": "Prothrombin Concentration",
+          "unit": "%",
+          "ref": "70 - 120 %",
+          "min": 5,
+          "max": 180,
+          "aliases": [
+            "prothrombin concentration",
+            "patient concentration",
+            "prothrombin activity",
+            "concentration",
+            "consentration"
+          ]
+        },
+        {
+          "key": "inr",
+          "name": "INR",
+          "unit": "Ratio",
+          "ref": "0.9 - 1.3",
+          "min": 0.5,
+          "max": 10.0,
+          "aliases": [
+            "l.n.r",
+            "inr"
+          ]
+        },
+        {
+          "key": "aptt",
+          "name": "APTT / PTT",
+          "unit": "Seconds",
+          "ref": "24 - 42 sec",
+          "min": 12,
+          "max": 180,
+          "aliases": [
+            "partial thromboplastin time (ptt)",
+            "partial thromboplastin time",
+            "ptt-la test",
+            "aptt",
+            "ptt"
+          ]
+        },
+        {
+          "key": "d_dimer",
+          "name": "D-Dimer",
+          "unit": "ug FEU/mL",
+          "ref": "< 0.50",
+          "min": 0.01,
+          "max": 500,
+          "aliases": [
+            "d-dimer (quantitative)",
+            "d-dimer test (citrated plasma)",
+            "d-dimer test",
+            "d-dimer"
+          ]
+        }
       ]
     },
     "Inflammatory & Cardiac Markers": {
-      "keywords": ["inflammatory", "c-reactive protein", "crp", "esr", "erythrocyte sedimentation", "first hour", "ldh", "lactate dehydrogenase", "ck", "ck-mb", "ckmb", "amyloid", "complement"],
+      "keywords": [
+        "inflammatory",
+        "c-reactive protein",
+        "crp",
+        "esr",
+        "erythrocyte sedimentation",
+        "first hour",
+        "ldh",
+        "lactate dehydrogenase",
+        "ck",
+        "ck-mb",
+        "ckmb",
+        "amyloid",
+        "complement"
+      ],
       "fields": [
-        { "key": "crp", "name": "C-Reactive Protein (CRP)", "unit": "mg/L", "ref": "< 5.0 mg/L", "min": 0.0, "max": 600, "aliases": ["c-reactive protein (crp) titre", "c-reactive protein (quantitative)", "crp (c-reactive protein)", "c-reactive protein", "serum crp", "crp"] },
-        { "key": "esr_1h", "name": "ESR (1st Hour)", "unit": "mm/hr", "ref": "< 18 mm/hr", "min": 1, "max": 180, "aliases": ["esr (first hour)", "first hour", "1st hour"] },
-        { "key": "esr_2h", "name": "ESR (2nd Hour)", "unit": "mm/hr", "ref": "< 35 mm/hr", "min": 1, "max": 200, "aliases": ["second hour", "2nd hour"] },
-        { "key": "ck_total", "name": "Creatine Kinase (CK Total)", "unit": "U/L", "ref": "0 - 171 U/L", "min": 5, "max": 5000, "aliases": ["ck (total)", "cpk total", "creatine kinase"] },
-        { "key": "ck_mb", "name": "CK-MB", "unit": "U/L", "ref": "0 - 25 U/L", "min": 1, "max": 1000, "aliases": ["ck-mb", "ckmb"] },
-        { "key": "ldh", "name": "LDH", "unit": "U/L", "ref": "120 - 248 U/L", "min": 40, "max": 3000, "aliases": ["lactate dehydrogenase (ldh),serum", "lactate dehydrogenase (ldh)", "serum ldh", "ldh"] },
-        { "key": "amyloid_a", "name": "Serum Amyloid A", "unit": "mg/L", "ref": "< 10 mg/L", "min": 0.1, "max": 1000, "aliases": ["amyloid a protein", "serum amyloid a"] },
-        { "key": "complement_c3", "name": "Complement C3", "unit": "mg/dL", "ref": "82 - 193 mg/dL", "min": 10, "max": 500, "aliases": ["complement c3"] },
-        { "key": "complement_c4", "name": "Complement C4", "unit": "mg/dL", "ref": "10 - 40 mg/dL", "min": 2, "max": 150, "aliases": ["complement c4"] }
+        {
+          "key": "crp",
+          "name": "C-Reactive Protein (CRP)",
+          "unit": "mg/L",
+          "ref": "< 5.0 mg/L",
+          "min": 0.0,
+          "max": 600,
+          "aliases": [
+            "c-reactive protein (crp) titre",
+            "c-reactive protein (quantitative)",
+            "crp (c-reactive protein)",
+            "c-reactive protein",
+            "serum crp",
+            "crp"
+          ]
+        },
+        {
+          "key": "esr_1h",
+          "name": "ESR (1st Hour)",
+          "unit": "mm/hr",
+          "ref": "< 18 mm/hr",
+          "min": 1,
+          "max": 180,
+          "aliases": [
+            "esr (first hour)",
+            "first hour",
+            "1st hour"
+          ]
+        },
+        {
+          "key": "esr_2h",
+          "name": "ESR (2nd Hour)",
+          "unit": "mm/hr",
+          "ref": "< 35 mm/hr",
+          "min": 1,
+          "max": 200,
+          "aliases": [
+            "second hour",
+            "2nd hour"
+          ]
+        },
+        {
+          "key": "ck_total",
+          "name": "Creatine Kinase (CK Total)",
+          "unit": "U/L",
+          "ref": "0 - 171 U/L",
+          "min": 5,
+          "max": 5000,
+          "aliases": [
+            "ck (total)",
+            "cpk total",
+            "creatine kinase"
+          ]
+        },
+        {
+          "key": "ck_mb",
+          "name": "CK-MB",
+          "unit": "U/L",
+          "ref": "0 - 25 U/L",
+          "min": 1,
+          "max": 1000,
+          "aliases": [
+            "ck-mb",
+            "ckmb"
+          ]
+        },
+        {
+          "key": "ldh",
+          "name": "LDH",
+          "unit": "U/L",
+          "ref": "120 - 248 U/L",
+          "min": 40,
+          "max": 3000,
+          "aliases": [
+            "lactate dehydrogenase (ldh),serum",
+            "lactate dehydrogenase (ldh)",
+            "serum ldh",
+            "ldh"
+          ]
+        },
+        {
+          "key": "amyloid_a",
+          "name": "Serum Amyloid A",
+          "unit": "mg/L",
+          "ref": "< 10 mg/L",
+          "min": 0.1,
+          "max": 1000,
+          "aliases": [
+            "amyloid a protein",
+            "serum amyloid a"
+          ]
+        },
+        {
+          "key": "complement_c3",
+          "name": "Complement C3",
+          "unit": "mg/dL",
+          "ref": "82 - 193 mg/dL",
+          "min": 10,
+          "max": 500,
+          "aliases": [
+            "complement c3"
+          ]
+        },
+        {
+          "key": "complement_c4",
+          "name": "Complement C4",
+          "unit": "mg/dL",
+          "ref": "10 - 40 mg/dL",
+          "min": 2,
+          "max": 150,
+          "aliases": [
+            "complement c4"
+          ]
+        },
+        {
+          "key": "procalcitonin",
+          "name": "Serum Pro-Calcitonin (PCT)",
+          "unit": "ng/mL",
+          "ref": "< 0.5 ng/mL",
+          "min": 0.0,
+          "max": 500,
+          "aliases": [
+            "serum pro calcitonin",
+            "serum pro-calcitonin",
+            "procalcitonin",
+            "pro calcitonin"
+          ]
+        }
       ]
     },
     "Autoimmune & Rheumatology Panel": {
-      "keywords": ["autoimmunity", "ana", "anti-nuclear", "rheumatoid factor", "asot", "aso", "transglutaminase", "anticardiolipin", "beta-2-glycoprotein", "asma", "lkm"],
+      "keywords": [
+        "autoimmunity",
+        "ana",
+        "anti-nuclear",
+        "rheumatoid factor",
+        "asot",
+        "aso",
+        "transglutaminase",
+        "anticardiolipin",
+        "beta-2-glycoprotein",
+        "asma",
+        "lkm"
+      ],
       "fields": [
-        { "key": "ana", "name": "Anti-Nuclear Antibody (ANA)", "unit": "Index", "ref": "< 0.8 Negative", "min": 0.05, "max": 30, "aliases": ["anti-nuclear antibody (ana)", "anti nuclear antibody", "ana"] },
-        { "key": "rf", "name": "Rheumatoid Factor (RF)", "unit": "IU/mL", "ref": "0 - 15 IU/mL", "min": 0.5, "max": 1000, "aliases": ["rheumatoid factor (quantitative)", "rheumatoid factor"] },
-        { "key": "asot", "name": "ASOT Titre", "unit": "IU/mL", "ref": "0 - 200 IU/mL", "min": 5, "max": 2000, "aliases": ["antistreptolysin o titre (asot)", "asot"] },
-        { "key": "anti_ttg_iga", "name": "Anti-tTG IgA", "unit": "U/mL", "ref": "< 10 U/mL", "min": 0.1, "max": 500, "aliases": ["anti tissue transglutaminase iga"] },
-        { "key": "anti_ttg_igg", "name": "Anti-tTG IgG", "unit": "U/mL", "ref": "< 10 U/mL", "min": 0.1, "max": 500, "aliases": ["anti tissue transglutaminase igg"] },
-        { "key": "anticardiolipin_igg", "name": "Anticardiolipin IgG", "unit": "GPL/mL", "ref": "< 10 GPL/mL", "min": 0.1, "max": 200, "aliases": ["anticardiolipin igg"] },
-        { "key": "anticardiolipin_igm", "name": "Anticardiolipin IgM", "unit": "MPL/mL", "ref": "< 7 MPL/mL", "min": 0.1, "max": 200, "aliases": ["anticardiolipin igm"] },
-        { "key": "beta2_gp_igg", "name": "Beta-2-Glycoprotein IgG", "unit": "U/mL", "ref": "< 5 U/mL", "min": 0.1, "max": 200, "aliases": ["beta-2-glycoprotein abs(lgg)", "beta-2-glycoprotein abs(igg)"] },
-        { "key": "beta2_gp_igm", "name": "Beta-2-Glycoprotein IgM", "unit": "U/mL", "ref": "< 5 U/mL", "min": 0.1, "max": 200, "aliases": ["beta-2-glycoprotein abs(ilgm)", "beta-2-glycoprotein abs(igm)"] },
-        { "key": "asma", "name": "Anti-Smooth Muscle Ab (ASMA)", "unit": "Qualitative", "ref": "Negative", "value_type": "qualitative", "aliases": ["anti smooth muscle antibody", "asma"] },
-        { "key": "lkm_ab", "name": "LKM Antibody", "unit": "Qualitative", "ref": "Negative", "value_type": "qualitative", "aliases": ["liver kidney microsome", "lkm"] }
+        {
+          "key": "ana",
+          "name": "Anti-Nuclear Antibody (ANA)",
+          "unit": "Index",
+          "ref": "< 0.8 Negative",
+          "min": 0.05,
+          "max": 30,
+          "aliases": [
+            "anti-nuclear antibody (ana)",
+            "anti nuclear antibody",
+            "ana"
+          ]
+        },
+        {
+          "key": "rf",
+          "name": "Rheumatoid Factor (RF)",
+          "unit": "IU/mL",
+          "ref": "0 - 15 IU/mL",
+          "min": 0.5,
+          "max": 1000,
+          "aliases": [
+            "rheumatoid factor (quantitative)",
+            "rheumatoid factor"
+          ]
+        },
+        {
+          "key": "asot",
+          "name": "ASOT Titre",
+          "unit": "IU/mL",
+          "ref": "0 - 200 IU/mL",
+          "min": 5,
+          "max": 2000,
+          "aliases": [
+            "antistreptolysin o titre (asot)",
+            "asot"
+          ]
+        },
+        {
+          "key": "anti_ttg_iga",
+          "name": "Anti-tTG IgA",
+          "unit": "U/mL",
+          "ref": "< 10 U/mL",
+          "min": 0.1,
+          "max": 500,
+          "aliases": [
+            "anti tissue transglutaminase iga"
+          ]
+        },
+        {
+          "key": "anti_ttg_igg",
+          "name": "Anti-tTG IgG",
+          "unit": "U/mL",
+          "ref": "< 10 U/mL",
+          "min": 0.1,
+          "max": 500,
+          "aliases": [
+            "anti tissue transglutaminase igg"
+          ]
+        },
+        {
+          "key": "anticardiolipin_igg",
+          "name": "Anticardiolipin IgG",
+          "unit": "GPL/mL",
+          "ref": "< 10 GPL/mL",
+          "min": 0.1,
+          "max": 200,
+          "aliases": [
+            "anticardiolipin igg"
+          ]
+        },
+        {
+          "key": "anticardiolipin_igm",
+          "name": "Anticardiolipin IgM",
+          "unit": "MPL/mL",
+          "ref": "< 7 MPL/mL",
+          "min": 0.1,
+          "max": 200,
+          "aliases": [
+            "anticardiolipin igm"
+          ]
+        },
+        {
+          "key": "beta2_gp_igg",
+          "name": "Beta-2-Glycoprotein IgG",
+          "unit": "U/mL",
+          "ref": "< 5 U/mL",
+          "min": 0.1,
+          "max": 200,
+          "aliases": [
+            "beta-2-glycoprotein abs(lgg)",
+            "beta-2-glycoprotein abs(igg)"
+          ]
+        },
+        {
+          "key": "beta2_gp_igm",
+          "name": "Beta-2-Glycoprotein IgM",
+          "unit": "U/mL",
+          "ref": "< 5 U/mL",
+          "min": 0.1,
+          "max": 200,
+          "aliases": [
+            "beta-2-glycoprotein abs(ilgm)",
+            "beta-2-glycoprotein abs(igm)"
+          ]
+        },
+        {
+          "key": "asma",
+          "name": "Anti-Smooth Muscle Ab (ASMA)",
+          "unit": "Qualitative",
+          "ref": "Negative",
+          "value_type": "qualitative",
+          "aliases": [
+            "anti smooth muscle antibody",
+            "asma"
+          ]
+        },
+        {
+          "key": "lkm_ab",
+          "name": "LKM Antibody",
+          "unit": "Qualitative",
+          "ref": "Negative",
+          "value_type": "qualitative",
+          "aliases": [
+            "liver kidney microsome",
+            "lkm"
+          ]
+        }
       ]
     },
     "Hormones, Fertility & Tumor Markers": {
-      "keywords": ["hormone", "hormones report", "fertility", "progesterone", "estradiol", "e2", "fsh", "lh", "prolactin", "testosterone", "hcg", "cortisol", "pth", "psa", "ca 125", "tumour", "tumor", "afp"],
+      "keywords": [
+        "hormone",
+        "hormones report",
+        "fertility",
+        "progesterone",
+        "estradiol",
+        "e2",
+        "fsh",
+        "lh",
+        "prolactin",
+        "testosterone",
+        "hcg",
+        "cortisol",
+        "pth",
+        "psa",
+        "ca 125",
+        "tumour",
+        "tumor",
+        "afp"
+      ],
       "fields": [
-        { "key": "prolactin", "name": "Prolactin (PRL)", "unit": "ng/mL", "ref": "2.8 - 29.2 ng/mL", "min": 0.5, "max": 500, "aliases": ["prolactin (prl)", "prolactin"] },
-        { "key": "progesterone", "name": "Progesterone", "unit": "ng/mL", "ref": "Phase dependent", "min": 0.05, "max": 100, "aliases": ["progesterone", "ip rogesterone"] },
-        { "key": "estradiol", "name": "Estradiol (E2)", "unit": "pg/mL", "ref": "Phase dependent", "min": 5, "max": 5000, "aliases": ["e2 (estradiol)", "estradiol", "e2"] },
-        { "key": "fsh", "name": "FSH", "unit": "mIU/mL", "ref": "Phase dependent", "min": 0.2, "max": 150, "aliases": ["fsh"] },
-        { "key": "lh", "name": "LH", "unit": "mIU/mL", "ref": "Phase dependent", "min": 0.2, "max": 150, "aliases": ["leutinizing hormone lh", "luteinizing hormone", "lh"] },
-        { "key": "testosterone_free", "name": "Free Testosterone", "unit": "pg/mL", "ref": "Male 50-210 pg/mL", "min": 0.5, "max": 400, "aliases": ["free testosterone by eclia", "free testosterone"] },
-        { "key": "beta_hcg", "name": "Beta-hCG (Quantitative)", "unit": "mIU/mL", "ref": "< 5.3 mIU/mL", "min": 0.1, "max": 200000, "aliases": ["hcg (quantitative)", "beta-hcg", "beta hcg"] },
-        { "key": "cortisol", "name": "Serum Cortisol", "unit": "ug/dL", "ref": "3.7 - 19.4 ug/dL", "min": 0.5, "max": 80, "aliases": ["serum cortisol", "cortisol"] },
-        { "key": "pth", "name": "Parathyroid Hormone (PTH)", "unit": "pg/mL", "ref": "18.4 - 80.1 pg/mL", "min": 3, "max": 1000, "aliases": ["parathyroid hormone (pth)", "pth"] },
-        { "key": "total_psa", "name": "Total PSA", "unit": "ng/mL", "ref": "Up To 4.0 ng/mL", "min": 0.01, "max": 500, "aliases": ["prostatic specific antigen (total psa)", "total psa"] },
-        { "key": "ca_125", "name": "CA-125", "unit": "U/mL", "ref": "0 - 35 U/mL", "min": 0.5, "max": 5000, "aliases": ["ca 125", "ca-125"] },
-        { "key": "afp", "name": "Alpha Feto Protein (AFP)", "unit": "ng/mL", "ref": "< 8.8 ng/mL", "min": 0.2, "max": 5000, "aliases": ["alpha feto protein (afp)", "alpha fetoprotein", "afp"] }
+        {
+          "key": "prolactin",
+          "name": "Prolactin (PRL)",
+          "unit": "ng/mL",
+          "ref": "2.8 - 29.2 ng/mL",
+          "min": 0.5,
+          "max": 500,
+          "aliases": [
+            "prolactin (prl)",
+            "prolactin"
+          ]
+        },
+        {
+          "key": "progesterone",
+          "name": "Progesterone",
+          "unit": "ng/mL",
+          "ref": "Phase dependent",
+          "min": 0.05,
+          "max": 100,
+          "aliases": [
+            "progesterone",
+            "ip rogesterone"
+          ]
+        },
+        {
+          "key": "estradiol",
+          "name": "Estradiol (E2)",
+          "unit": "pg/mL",
+          "ref": "Phase dependent",
+          "min": 5,
+          "max": 5000,
+          "aliases": [
+            "e2 (estradiol)",
+            "estradiol",
+            "e2"
+          ]
+        },
+        {
+          "key": "fsh",
+          "name": "FSH",
+          "unit": "mIU/mL",
+          "ref": "Phase dependent",
+          "min": 0.2,
+          "max": 150,
+          "aliases": [
+            "fsh"
+          ]
+        },
+        {
+          "key": "lh",
+          "name": "LH",
+          "unit": "mIU/mL",
+          "ref": "Phase dependent",
+          "min": 0.2,
+          "max": 150,
+          "aliases": [
+            "leutinizing hormone lh",
+            "luteinizing hormone",
+            "lh"
+          ]
+        },
+        {
+          "key": "testosterone_free",
+          "name": "Free Testosterone",
+          "unit": "pg/mL",
+          "ref": "Male 50-210 pg/mL",
+          "min": 0.5,
+          "max": 400,
+          "aliases": [
+            "free testosterone by eclia",
+            "free testosterone"
+          ]
+        },
+        {
+          "key": "beta_hcg",
+          "name": "Beta-hCG (Quantitative)",
+          "unit": "mIU/mL",
+          "ref": "< 5.3 mIU/mL",
+          "min": 0.1,
+          "max": 200000,
+          "aliases": [
+            "hcg (quantitative)",
+            "beta-hcg",
+            "beta hcg"
+          ]
+        },
+        {
+          "key": "cortisol",
+          "name": "Serum Cortisol",
+          "unit": "ug/dL",
+          "ref": "3.7 - 19.4 ug/dL",
+          "min": 0.5,
+          "max": 80,
+          "aliases": [
+            "serum cortisol",
+            "cortisol"
+          ]
+        },
+        {
+          "key": "pth",
+          "name": "Parathyroid Hormone (PTH)",
+          "unit": "pg/mL",
+          "ref": "18.4 - 80.1 pg/mL",
+          "min": 3,
+          "max": 1000,
+          "aliases": [
+            "parathyroid hormone (pth)",
+            "pth"
+          ]
+        },
+        {
+          "key": "total_psa",
+          "name": "Total PSA",
+          "unit": "ng/mL",
+          "ref": "Up To 4.0 ng/mL",
+          "min": 0.01,
+          "max": 500,
+          "aliases": [
+            "prostatic specific antigen (total psa)",
+            "total psa"
+          ]
+        },
+        {
+          "key": "ca_125",
+          "name": "CA-125",
+          "unit": "U/mL",
+          "ref": "0 - 35 U/mL",
+          "min": 0.5,
+          "max": 5000,
+          "aliases": [
+            "ca 125",
+            "ca-125"
+          ]
+        },
+        {
+          "key": "afp",
+          "name": "Alpha Feto Protein (AFP)",
+          "unit": "ng/mL",
+          "ref": "< 8.8 ng/mL",
+          "min": 0.2,
+          "max": 5000,
+          "aliases": [
+            "alpha feto protein (afp)",
+            "alpha fetoprotein",
+            "afp"
+          ]
+        }
       ]
     },
     "Urinalysis & Microscopy": {
-      "keywords": ["urine analysis", "complete urine", "specific gravity", "sp.gravity", "urobilinogen", "nitrite", "ketone bodies", "leukocyte esterase", "casts", "crystals"],
+      "keywords": [
+        "urine analysis",
+        "complete urine",
+        "specific gravity",
+        "sp.gravity",
+        "urobilinogen",
+        "nitrite",
+        "ketone bodies",
+        "leukocyte esterase",
+        "casts",
+        "crystals"
+      ],
       "fields": [
-        { "key": "urine_color", "name": "Urine Colour", "unit": "Qualitative", "ref": "Yellow", "value_type": "qualitative", "context": "urine", "aliases": ["colour", "color"] },
-        { "key": "urine_aspect", "name": "Urine Aspect", "unit": "Qualitative", "ref": "Clear", "value_type": "qualitative", "context": "urine", "aliases": ["aspect"] },
-        { "key": "urine_ph", "name": "Urine pH / Reaction", "unit": "pH", "ref": "5.0 - 8.0", "value_type": "qualitative", "context": "urine", "aliases": ["reaction (ph)", "reaction", "ph"] },
-        { "key": "urine_sp_gravity", "name": "Specific Gravity (Urine)", "unit": "SG", "ref": "1.005 - 1.025", "min": 1.0, "max": 1.05, "context": "urine", "aliases": ["specific gravity in urine", "specific gravity", "sp.gravity"] },
-        { "key": "urine_albumin", "name": "Urine Albumin / Protein", "unit": "Qualitative", "ref": "Absent / Negative", "value_type": "qualitative", "context": "urine", "aliases": ["albumin", "protein"] },
-        { "key": "urine_glucose", "name": "Urine Sugar / Glucose", "unit": "Qualitative", "ref": "Absent / Negative", "value_type": "qualitative", "context": "urine", "aliases": ["glucose", "sugar"] },
-        { "key": "urine_ketones", "name": "Urine Ketones / Acetone", "unit": "Qualitative", "ref": "Absent / Negative", "value_type": "qualitative", "context": "urine", "aliases": ["ketone bodies", "ketones", "acetone"] },
-        { "key": "urine_nitrite", "name": "Urine Nitrite", "unit": "Qualitative", "ref": "Negative / Absent", "value_type": "qualitative", "context": "urine", "aliases": ["nitrite"] },
-        { "key": "urine_bilirubin", "name": "Urine Bilirubin / Bile", "unit": "Qualitative", "ref": "Absent / Negative", "value_type": "qualitative", "context": "urine", "aliases": ["bilirubin", "bile pigments", "bile salts"] },
-        { "key": "urine_urobilinogen", "name": "Urobilinogen", "unit": "Qualitative", "ref": "Normal Trace", "value_type": "qualitative", "context": "urine", "aliases": ["urobilinogen"] },
-        { "key": "urine_leukocytes", "name": "Leukocyte Esterase", "unit": "Qualitative", "ref": "Negative / Absent", "value_type": "qualitative", "context": "urine", "aliases": ["leukocyte esterase", "leucocytes"] },
-        { "key": "urine_pus_cells", "name": "Urine Pus Cells", "unit": "/HPF", "ref": "0 - 5 /HPF", "value_type": "qualitative", "context": "urine", "aliases": ["pus cells/ hpf", "pus cells"] },
-        { "key": "urine_rbcs", "name": "Urine RBCs", "unit": "/HPF", "ref": "0 - 2 /HPF", "value_type": "qualitative", "context": "urine", "aliases": ["r.b.cs/hpf", "rbcs", "red cells"] },
-        { "key": "urine_epithelial", "name": "Urine Epithelial Cells", "unit": "Qualitative", "ref": "Absent / Few", "value_type": "qualitative", "context": "urine", "aliases": ["epithelial cells"] },
-        { "key": "urine_crystals", "name": "Urine Crystals", "unit": "Qualitative", "ref": "Absent", "value_type": "qualitative", "context": "urine", "aliases": ["crystals"] },
-        { "key": "urine_casts", "name": "Urine Casts", "unit": "Qualitative", "ref": "Absent", "value_type": "qualitative", "context": "urine", "aliases": ["casts"] }
+        {
+          "key": "urine_color",
+          "name": "Urine Colour",
+          "unit": "Qualitative",
+          "ref": "Yellow",
+          "value_type": "qualitative",
+          "context": "urine",
+          "aliases": [
+            "colour",
+            "color",
+            "lour"
+          ]
+        },
+        {
+          "key": "urine_aspect",
+          "name": "Urine Aspect / Appearance",
+          "unit": "Qualitative",
+          "ref": "Clear",
+          "value_type": "qualitative",
+          "context": "urine",
+          "aliases": [
+            "appearence",
+            "appearance",
+            "pearance",
+            "aspect"
+          ]
+        },
+        {
+          "key": "urine_ph",
+          "name": "Urine pH / Reaction",
+          "unit": "pH",
+          "ref": "5.0 - 8.0",
+          "value_type": "qualitative",
+          "context": "urine",
+          "aliases": [
+            "reaction (ph)",
+            "reaction",
+            "ph"
+          ]
+        },
+        {
+          "key": "urine_sp_gravity",
+          "name": "Specific Gravity (Urine)",
+          "unit": "SG",
+          "ref": "1.005 - 1.025",
+          "min": 1.0,
+          "max": 1.05,
+          "context": "urine",
+          "aliases": [
+            "specific gravity in urine",
+            "specific gravity",
+            "sp.gravity"
+          ]
+        },
+        {
+          "key": "urine_albumin",
+          "name": "Urine Albumin / Protein",
+          "unit": "Qualitative",
+          "ref": "Absent / Negative",
+          "value_type": "qualitative",
+          "context": "urine",
+          "aliases": [
+            "albumin",
+            "protein",
+            "tein"
+          ]
+        },
+        {
+          "key": "urine_glucose",
+          "name": "Urine Sugar / Glucose",
+          "unit": "Qualitative",
+          "ref": "Absent / Negative",
+          "value_type": "qualitative",
+          "context": "urine",
+          "aliases": [
+            "glucose",
+            "sugar",
+            "gar"
+          ]
+        },
+        {
+          "key": "urine_ketones",
+          "name": "Urine Ketones / Acetone",
+          "unit": "Qualitative",
+          "ref": "Absent / Negative",
+          "value_type": "qualitative",
+          "context": "urine",
+          "aliases": [
+            "ketone bodies",
+            "ketones",
+            "tones",
+            "acetone"
+          ]
+        },
+        {
+          "key": "urine_nitrite",
+          "name": "Urine Nitrite",
+          "unit": "Qualitative",
+          "ref": "Negative / Absent",
+          "value_type": "qualitative",
+          "context": "urine",
+          "aliases": [
+            "nitrite"
+          ]
+        },
+        {
+          "key": "urine_bilirubin",
+          "name": "Urine Bilirubin / Bile",
+          "unit": "Qualitative",
+          "ref": "Absent / Negative",
+          "value_type": "qualitative",
+          "context": "urine",
+          "aliases": [
+            "bilirubin",
+            "bile pigments",
+            "bile salts"
+          ]
+        },
+        {
+          "key": "urine_urobilinogen",
+          "name": "Urobilinogen",
+          "unit": "Qualitative",
+          "ref": "Normal Trace",
+          "value_type": "qualitative",
+          "context": "urine",
+          "aliases": [
+            "urobilinogen"
+          ]
+        },
+        {
+          "key": "urine_leukocytes",
+          "name": "Leukocyte Esterase",
+          "unit": "Qualitative",
+          "ref": "Negative / Absent",
+          "value_type": "qualitative",
+          "context": "urine",
+          "aliases": [
+            "leukocyte esterase",
+            "leucocytes"
+          ]
+        },
+        {
+          "key": "urine_pus_cells",
+          "name": "Urine Pus Cells",
+          "unit": "/HPF",
+          "ref": "0 - 5 /HPF",
+          "value_type": "qualitative",
+          "context": "urine",
+          "aliases": [
+            "pus cells/ hpf",
+            "pus cells",
+            "pus cell"
+          ]
+        },
+        {
+          "key": "urine_rbcs",
+          "name": "Urine RBCs",
+          "unit": "/HPF",
+          "ref": "0 - 2 /HPF",
+          "value_type": "qualitative",
+          "context": "urine",
+          "aliases": [
+            "r.b.cs/hpf",
+            "rbcs",
+            "red cells"
+          ]
+        },
+        {
+          "key": "urine_epithelial",
+          "name": "Urine Epithelial Cells",
+          "unit": "Qualitative",
+          "ref": "Absent / Few",
+          "value_type": "qualitative",
+          "context": "urine",
+          "aliases": [
+            "epithelial cells"
+          ]
+        },
+        {
+          "key": "urine_crystals",
+          "name": "Urine Crystals",
+          "unit": "Qualitative",
+          "ref": "Absent",
+          "value_type": "qualitative",
+          "context": "urine",
+          "aliases": [
+            "crystals"
+          ]
+        },
+        {
+          "key": "urine_casts",
+          "name": "Urine Casts",
+          "unit": "Qualitative",
+          "ref": "Absent",
+          "value_type": "qualitative",
+          "context": "urine",
+          "aliases": [
+            "casts"
+          ]
+        },
+        {
+          "key": "urine_bacteria",
+          "name": "Urine Bacteria",
+          "unit": "Qualitative",
+          "ref": "Nil / Absent",
+          "value_type": "qualitative",
+          "context": "urine",
+          "aliases": [
+            "bacteria",
+            "cteria"
+          ]
+        }
       ]
     },
     "Stool Analysis & GI Panel": {
-      "keywords": ["stool analysis", "stool examination", "complete stool", "calprotectin", "h. pylori", "helicobacter pylori", "consistency", "worms", "entamoeba", "giardia"],
+      "keywords": [
+        "stool analysis",
+        "stool examination",
+        "complete stool",
+        "calprotectin",
+        "h. pylori",
+        "helicobacter pylori",
+        "consistency",
+        "worms",
+        "entamoeba",
+        "giardia"
+      ],
       "fields": [
-        { "key": "stool_color", "name": "Stool Colour", "unit": "Qualitative", "ref": "Brown", "value_type": "qualitative", "context": "stool", "aliases": ["colour", "color"] },
-        { "key": "stool_consistency", "name": "Stool Consistency", "unit": "Qualitative", "ref": "Formed / Semi-formed", "value_type": "qualitative", "context": "stool", "aliases": ["consistency"] },
-        { "key": "stool_blood", "name": "Stool Blood", "unit": "Qualitative", "ref": "Absent", "value_type": "qualitative", "context": "stool", "aliases": ["blood"] },
-        { "key": "stool_mucus", "name": "Stool Mucus", "unit": "Qualitative", "ref": "Absent", "value_type": "qualitative", "context": "stool", "aliases": ["mucus"] },
-        { "key": "stool_worms", "name": "Stool Worms / Helminths", "unit": "Qualitative", "ref": "Absent", "value_type": "qualitative", "context": "stool", "aliases": ["worms"] },
-        { "key": "stool_ova", "name": "Stool Ova / Parasites", "unit": "Qualitative", "ref": "Absent / Not Detected", "value_type": "qualitative", "context": "stool", "aliases": ["entamoeba histolytica", "giardia lamblia", "cysts", "eggs", "ova", "parasities"] },
-        { "key": "stool_pus_cells", "name": "Stool Pus Cells", "unit": "/HPF", "ref": "0 - 5 /HPF", "value_type": "qualitative", "context": "stool", "aliases": ["pus cells"] },
-        { "key": "stool_rbcs", "name": "Stool RBCs", "unit": "/HPF", "ref": "0 - 2 /HPF", "value_type": "qualitative", "context": "stool", "aliases": ["r.b.cs", "rbcs"] },
-        { "key": "h_pylori", "name": "H. pylori Antigen (Stool)", "unit": "Qualitative", "ref": "Negative", "value_type": "qualitative", "aliases": ["helicobacter pylori antigen", "h. pylori ag in stool", "h. pylori"] },
-        { "key": "calprotectin", "name": "Fecal Calprotectin", "unit": "ug/g", "ref": "< 50 ug/g", "min": 1, "max": 5000, "aliases": ["calprotectin in stool", "calprotectin"] }
+        {
+          "key": "stool_color",
+          "name": "Stool Colour",
+          "unit": "Qualitative",
+          "ref": "Brown",
+          "value_type": "qualitative",
+          "context": "stool",
+          "aliases": [
+            "colour",
+            "color"
+          ]
+        },
+        {
+          "key": "stool_consistency",
+          "name": "Stool Consistency",
+          "unit": "Qualitative",
+          "ref": "Formed / Semi-formed",
+          "value_type": "qualitative",
+          "context": "stool",
+          "aliases": [
+            "consistency"
+          ]
+        },
+        {
+          "key": "stool_blood",
+          "name": "Stool Blood",
+          "unit": "Qualitative",
+          "ref": "Absent",
+          "value_type": "qualitative",
+          "context": "stool",
+          "aliases": [
+            "blood"
+          ]
+        },
+        {
+          "key": "stool_mucus",
+          "name": "Stool Mucus",
+          "unit": "Qualitative",
+          "ref": "Absent",
+          "value_type": "qualitative",
+          "context": "stool",
+          "aliases": [
+            "mucus"
+          ]
+        },
+        {
+          "key": "stool_worms",
+          "name": "Stool Worms / Helminths",
+          "unit": "Qualitative",
+          "ref": "Absent",
+          "value_type": "qualitative",
+          "context": "stool",
+          "aliases": [
+            "worms"
+          ]
+        },
+        {
+          "key": "stool_ova",
+          "name": "Stool Ova / Parasites",
+          "unit": "Qualitative",
+          "ref": "Absent / Not Detected",
+          "value_type": "qualitative",
+          "context": "stool",
+          "aliases": [
+            "entamoeba histolytica",
+            "giardia lamblia",
+            "cysts",
+            "eggs",
+            "ova",
+            "parasities"
+          ]
+        },
+        {
+          "key": "stool_pus_cells",
+          "name": "Stool Pus Cells",
+          "unit": "/HPF",
+          "ref": "0 - 5 /HPF",
+          "value_type": "qualitative",
+          "context": "stool",
+          "aliases": [
+            "pus cells"
+          ]
+        },
+        {
+          "key": "stool_rbcs",
+          "name": "Stool RBCs",
+          "unit": "/HPF",
+          "ref": "0 - 2 /HPF",
+          "value_type": "qualitative",
+          "context": "stool",
+          "aliases": [
+            "r.b.cs",
+            "rbcs"
+          ]
+        },
+        {
+          "key": "h_pylori",
+          "name": "H. pylori Antigen (Stool)",
+          "unit": "Qualitative",
+          "ref": "Negative",
+          "value_type": "qualitative",
+          "aliases": [
+            "helicobacter pylori antigen",
+            "h. pylori ag in stool",
+            "h. pylori"
+          ]
+        },
+        {
+          "key": "calprotectin",
+          "name": "Fecal Calprotectin",
+          "unit": "ug/g",
+          "ref": "< 50 ug/g",
+          "min": 1,
+          "max": 5000,
+          "aliases": [
+            "calprotectin in stool",
+            "calprotectin"
+          ]
+        }
       ]
     },
     "Serology, Microbiology & Molecular": {
-      "keywords": ["serology", "widal", "brucella", "hbsag", "hbs antigen", "hcv", "hiv", "rubella", "cmv", "covid-19", "torch", "familial mediterranean", "rota virus"],
+      "keywords": [
+        "serology",
+        "widal",
+        "brucella",
+        "hbsag",
+        "hbs antigen",
+        "hcv",
+        "hiv",
+        "rubella",
+        "cmv",
+        "covid-19",
+        "torch",
+        "familial mediterranean",
+        "rota virus"
+      ],
       "fields": [
-        { "key": "widal_typhi_h", "name": "Widal Typhi (H)", "unit": "Qualitative", "ref": "< 1/80 Negative", "value_type": "qualitative", "aliases": ["typhi (h)"] },
-        { "key": "widal_typhi_o", "name": "Widal Typhi (O)", "unit": "Qualitative", "ref": "< 1/80 Negative", "value_type": "qualitative", "aliases": ["typhi (o)", "typhi (0)"] },
-        { "key": "widal_paratyphi_a", "name": "Widal Paratyphi (A)", "unit": "Qualitative", "ref": "< 1/80 Negative", "value_type": "qualitative", "aliases": ["paratyphi (a)"] },
-        { "key": "widal_paratyphi_b", "name": "Widal Paratyphi (B)", "unit": "Qualitative", "ref": "< 1/80 Negative", "value_type": "qualitative", "aliases": ["paratyphi (b)"] },
-        { "key": "brucella_abortus", "name": "Brucella Abortus", "unit": "Qualitative", "ref": "< 1/80 Negative", "value_type": "qualitative", "aliases": ["b.abortus", "brucella abortus"] },
-        { "key": "brucella_melitensis", "name": "Brucella Melitensis", "unit": "Qualitative", "ref": "< 1/80 Negative", "value_type": "qualitative", "aliases": ["b.melitenesis", "b.melitensis", "brucella melitensis"] },
-        { "key": "hbsag", "name": "HBsAg (Hepatitis B)", "unit": "Qualitative", "ref": "Negative", "value_type": "qualitative", "aliases": ["hbs antigen", "hbs ag", "hbsag"] },
-        { "key": "hcv_ab", "name": "HCV Antibody / RNA (Hepatitis C)", "unit": "Qualitative", "ref": "Negative / <15 IU/mL", "value_type": "qualitative", "aliases": ["hcv rna quantitative", "hcv antibody", "hcv igg"] },
-        { "key": "hiv_ab", "name": "HIV I&II Antibodies", "unit": "Qualitative", "ref": "Negative", "value_type": "qualitative", "aliases": ["hiv i&ii abs", "hiv i&ii"] },
-        { "key": "rubella_igg", "name": "Rubella IgG", "unit": "U/mL", "ref": "Negative < 10 U/mL", "min": 0.1, "max": 500, "aliases": ["rubella igg"] },
-        { "key": "cmv_igg", "name": "CMV IgG", "unit": "S/CO", "ref": "0 - 11 S/CO", "value_type": "qualitative", "aliases": ["cmv igg"] },
-        { "key": "covid_pcr", "name": "COVID-19 PCR", "unit": "Qualitative", "ref": "Negative", "value_type": "qualitative", "aliases": ["immunity pcr (covid-19)", "covid-19"] },
-        { "key": "fmf_gene", "name": "FMF (MEFV Gene)", "unit": "Qualitative", "ref": "No mutation", "value_type": "qualitative", "aliases": ["familial mediterranean fever gene"] }
+        {
+          "key": "widal_typhi_h",
+          "name": "Widal Typhi (H)",
+          "unit": "Qualitative",
+          "ref": "< 1/80 Negative",
+          "value_type": "qualitative",
+          "aliases": [
+            "typhi (h)"
+          ]
+        },
+        {
+          "key": "widal_typhi_o",
+          "name": "Widal Typhi (O)",
+          "unit": "Qualitative",
+          "ref": "< 1/80 Negative",
+          "value_type": "qualitative",
+          "aliases": [
+            "typhi (o)",
+            "typhi (0)"
+          ]
+        },
+        {
+          "key": "widal_paratyphi_a",
+          "name": "Widal Paratyphi (A)",
+          "unit": "Qualitative",
+          "ref": "< 1/80 Negative",
+          "value_type": "qualitative",
+          "aliases": [
+            "paratyphi (a)"
+          ]
+        },
+        {
+          "key": "widal_paratyphi_b",
+          "name": "Widal Paratyphi (B)",
+          "unit": "Qualitative",
+          "ref": "< 1/80 Negative",
+          "value_type": "qualitative",
+          "aliases": [
+            "paratyphi (b)"
+          ]
+        },
+        {
+          "key": "brucella_abortus",
+          "name": "Brucella Abortus",
+          "unit": "Qualitative",
+          "ref": "< 1/80 Negative",
+          "value_type": "qualitative",
+          "aliases": [
+            "b.abortus",
+            "brucella abortus"
+          ]
+        },
+        {
+          "key": "brucella_melitensis",
+          "name": "Brucella Melitensis",
+          "unit": "Qualitative",
+          "ref": "< 1/80 Negative",
+          "value_type": "qualitative",
+          "aliases": [
+            "b.melitenesis",
+            "b.melitensis",
+            "brucella melitensis"
+          ]
+        },
+        {
+          "key": "hbsag",
+          "name": "HBsAg (Hepatitis B)",
+          "unit": "Qualitative",
+          "ref": "Negative",
+          "value_type": "qualitative",
+          "aliases": [
+            "hbs antigen",
+            "hbs ag",
+            "hbsag"
+          ]
+        },
+        {
+          "key": "hcv_ab",
+          "name": "HCV Antibody / RNA (Hepatitis C)",
+          "unit": "Qualitative",
+          "ref": "Negative / <15 IU/mL",
+          "value_type": "qualitative",
+          "aliases": [
+            "hcv rna quantitative",
+            "hcv antibody",
+            "hcv igg"
+          ]
+        },
+        {
+          "key": "hiv_ab",
+          "name": "HIV I&II Antibodies",
+          "unit": "Qualitative",
+          "ref": "Negative",
+          "value_type": "qualitative",
+          "aliases": [
+            "hiv i&ii abs",
+            "hiv i&ii"
+          ]
+        },
+        {
+          "key": "rubella_igg",
+          "name": "Rubella IgG",
+          "unit": "U/mL",
+          "ref": "Negative < 10 U/mL",
+          "min": 0.1,
+          "max": 500,
+          "aliases": [
+            "rubella igg"
+          ]
+        },
+        {
+          "key": "cmv_igg",
+          "name": "CMV IgG",
+          "unit": "S/CO",
+          "ref": "0 - 11 S/CO",
+          "value_type": "qualitative",
+          "aliases": [
+            "cmv igg"
+          ]
+        },
+        {
+          "key": "covid_pcr",
+          "name": "COVID-19 PCR",
+          "unit": "Qualitative",
+          "ref": "Negative",
+          "value_type": "qualitative",
+          "aliases": [
+            "immunity pcr (covid-19)",
+            "covid-19"
+          ]
+        },
+        {
+          "key": "fmf_gene",
+          "name": "FMF (MEFV Gene)",
+          "unit": "Qualitative",
+          "ref": "No mutation",
+          "value_type": "qualitative",
+          "aliases": [
+            "familial mediterranean fever gene"
+          ]
+        }
       ]
     },
     "Toxicology & Drugs of Abuse": {
-      "keywords": ["drugs of abuse", "tramadol", "cannabinoids", "mariguana", "marijuana", "opiates", "cocaine", "barbiturates", "benzodiazepine", "amphetamine"],
+      "keywords": [
+        "drugs of abuse",
+        "tramadol",
+        "cannabinoids",
+        "mariguana",
+        "marijuana",
+        "opiates",
+        "cocaine",
+        "barbiturates",
+        "benzodiazepine",
+        "amphetamine"
+      ],
       "fields": [
-        { "key": "drug_tramadol", "name": "Tramadol Screen", "unit": "Qualitative", "ref": "Negative", "value_type": "qualitative", "aliases": ["tramadol"] },
-        { "key": "drug_cannabis", "name": "Cannabinoids / Marijuana", "unit": "Qualitative", "ref": "Negative", "value_type": "qualitative", "aliases": ["mariguana", "marijuana", "cannabinoids"] },
-        { "key": "drug_opiates", "name": "Opiates Screen", "unit": "Qualitative", "ref": "Negative", "value_type": "qualitative", "aliases": ["opitates", "opiates"] },
-        { "key": "drug_cocaine", "name": "Cocaine Screen", "unit": "Qualitative", "ref": "Negative", "value_type": "qualitative", "aliases": ["cocaine"] },
-        { "key": "drug_barbiturates", "name": "Barbiturates Screen", "unit": "Qualitative", "ref": "Negative", "value_type": "qualitative", "aliases": ["barbiturates"] },
-        { "key": "drug_benzodiazepines", "name": "Benzodiazepines Screen", "unit": "Qualitative", "ref": "Negative", "value_type": "qualitative", "aliases": ["benzodiazipine", "benzodiazepines"] },
-        { "key": "drug_amphetamine", "name": "Amphetamine Screen", "unit": "Qualitative", "ref": "Negative", "value_type": "qualitative", "aliases": ["amphetamine"] }
+        {
+          "key": "drug_tramadol",
+          "name": "Tramadol Screen",
+          "unit": "Qualitative",
+          "ref": "Negative",
+          "value_type": "qualitative",
+          "aliases": [
+            "tramadol"
+          ]
+        },
+        {
+          "key": "drug_cannabis",
+          "name": "Cannabinoids / Marijuana",
+          "unit": "Qualitative",
+          "ref": "Negative",
+          "value_type": "qualitative",
+          "aliases": [
+            "mariguana",
+            "marijuana",
+            "cannabinoids"
+          ]
+        },
+        {
+          "key": "drug_opiates",
+          "name": "Opiates Screen",
+          "unit": "Qualitative",
+          "ref": "Negative",
+          "value_type": "qualitative",
+          "aliases": [
+            "opitates",
+            "opiates"
+          ]
+        },
+        {
+          "key": "drug_cocaine",
+          "name": "Cocaine Screen",
+          "unit": "Qualitative",
+          "ref": "Negative",
+          "value_type": "qualitative",
+          "aliases": [
+            "cocaine"
+          ]
+        },
+        {
+          "key": "drug_barbiturates",
+          "name": "Barbiturates Screen",
+          "unit": "Qualitative",
+          "ref": "Negative",
+          "value_type": "qualitative",
+          "aliases": [
+            "barbiturates"
+          ]
+        },
+        {
+          "key": "drug_benzodiazepines",
+          "name": "Benzodiazepines Screen",
+          "unit": "Qualitative",
+          "ref": "Negative",
+          "value_type": "qualitative",
+          "aliases": [
+            "benzodiazipine",
+            "benzodiazepines"
+          ]
+        },
+        {
+          "key": "drug_amphetamine",
+          "name": "Amphetamine Screen",
+          "unit": "Qualitative",
+          "ref": "Negative",
+          "value_type": "qualitative",
+          "aliases": [
+            "amphetamine"
+          ]
+        }
       ]
     }
   }

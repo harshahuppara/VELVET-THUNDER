@@ -103,7 +103,16 @@ def main():
     vocab_json = json.loads((ARTIFACTS / 'rx_vocab.json').read_text(encoding='utf-8'))
     idx_to_char = vocab_json['idx_to_char']
     char_to_idx = {c: i for i, c in enumerate(idx_to_char)}
-    vocab_words = vocab_json['vocab_words']
+    indian_formulary = [
+        'Macpod', 'Kyglip', 'Zolcalm', 'Ecosprin', 'Moxilong', 'Cilacar', 'Pantodac',
+        'Vomikind', 'Tazomac', 'Rifagut', 'Lactihep', 'Thyronorm', 'Telma', 'Glycomet',
+        'Janumet', 'Rozavel', 'Clopivas', 'Atorva', 'Concor', 'Lasix', 'Shelcal',
+        'Pan', 'Metformin', 'Glimepiride', 'Dolo', 'Amlodipine', 'Rosuvastatin',
+    ]
+    existing_lower = {w.lower() for w in vocab_json['vocab_words']}
+    vocab_words = list(vocab_json['vocab_words']) + [d for d in indian_formulary if d.lower() not in existing_lower]
+    vocab_json['vocab_words'] = vocab_words
+    (ARTIFACTS / 'rx_vocab.json').write_text(json.dumps(vocab_json, indent=2), encoding='utf-8')
     vocab_lower_map = {w.lower(): w for w in vocab_words}
     vocab_keys = list(vocab_lower_map.keys())
     train_vocab_set = {str(t).strip().lower() for t in train_df['Text'].astype(str) if str(t).strip()}

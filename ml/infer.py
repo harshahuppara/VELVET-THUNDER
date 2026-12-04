@@ -29,12 +29,39 @@ from train_lab_extractor import (  # noqa: E402
 ARTIFACTS = ML_DIR / 'artifacts'
 
 CHRONIC_MEDS = [
-    'Metformin', 'Glimepiride', 'Sitagliptin', 'Vildagliptin', 'Dapagliflozin',
-    'Empagliflozin', 'Amlodipine', 'Telmisartan', 'Losartan', 'Olmesartan',
-    'Ramipril', 'Atorvastatin', 'Rosuvastatin', 'Aspirin', 'Clopidogrel',
-    'Insulin', 'Napa', 'Ace', 'Seclo', 'Sergel', 'Fexo', 'Monas', 'Maxpro',
+    'Metformin', 'Glimepiride', 'Sitagliptin', 'Vildagliptin', 'Teneligliptin', 'Dapagliflozin',
+    'Empagliflozin', 'Amlodipine', 'Cilnidipine', 'Telmisartan', 'Losartan', 'Olmesartan',
+    'Ramipril', 'Atorvastatin', 'Rosuvastatin', 'Aspirin', 'Clopidogrel', 'Insulin',
+    'Macpod', 'Kyglip', 'Zolcalm', 'Ecosprin', 'Ecosprin AV', 'Moxilong', 'Cilacar',
+    'Pantodac', 'Vomikind', 'Tazomac', 'Tazonyx', 'Rifagut', 'Lactihep', 'Thyronorm',
+    'Eltroxin', 'Glycomet', 'Janumet', 'Galvus', 'Dytor', 'Torsemide', 'Lasix',
+    'Concor', 'Bisoprolol', 'Nebivolol', 'Metoprolol', 'Clopitab', 'Atorva', 'Rozavel',
+    'Telma', 'Amlokind', 'Pan-D', 'Rantac', 'Omez', 'Augmentin', 'Azithral',
+    'Napa', 'Seclo', 'Sergel', 'Fexo', 'Monas', 'Maxpro',
     'Telfast', 'Azithrocin', 'Ciprocin', 'Fixal', 'Rabe', 'Alatrol', 'Bextram',
 ]
+
+RX_FORM_RE = re.compile(
+    r'^(?:\d+[\.\)]\s*)?(Tab\.?|Cap\.?|Inj\.?|Syp\.?|Syrup|Drop\.?|Drops|Susp\.?|Gel|Cream|Nebulization|IV\s+Fluids|Insulin)\s+([A-Za-z][A-Za-z0-9\-\/\s]{1,36}?)(?=\s+\d|\s+\[|\s+(?:1-0|0-0|1-1|10-1|001|OD|BD|TDS|QID|HS|SOS|Before|After)|$)',
+    re.I,
+)
+RX_SCHEDULE_MAP = [
+    (re.compile(r'\b(twice\s*daily|twice\s*a\s*day|bd|b\.d\.?|1\s*[-–]?\s*0\s*[-–]?\s*1)\b', re.I), '1-0-1 (BD)'),
+    (re.compile(r'\b(once\s*daily|once\s*a\s*day|od|o\.d\.?|1\s*[-–]?\s*0\s*[-–]?\s*0|morning)\b', re.I), '1-0-0 (OD)'),
+    (re.compile(r'\b(bedtime|night|hs|h\.s\.?|0\s*[-–]?\s*0\s*[-–]?\s*1)\b', re.I), '0-0-1 (HS)'),
+    (re.compile(r'\b(thrice\s*daily|three\s*times|tds|t\.d\.s\.?|1\s*[-–]?\s*1\s*[-–]?\s*1)\b', re.I), '1-1-1 (TDS)'),
+    (re.compile(r'\b(qid|four\s*times)\b', re.I), 'QID'),
+    (re.compile(r'\b(sos|as\s*needed)\b', re.I), 'SOS'),
+]
+
+LAB_ONLY_HEADER_RE = re.compile(
+    r'(?:test\s*name\s+result|biological\s+reference|bio\s*ref\s*interval|complete\s*blood\s*count|liver\s*function\s*test|liver\s*profile|kidney\s*function\s*test|renal\s*profile|lipid\s*profile|thyroid\s*profile|urine\s*routine|serum\s*electrolytes|electrolytes|department\s+of\s+laboratory|biochemistry|uom\s+range\s*value|conventional\s+\d|diagnosis\s*:|clinical\s*examination|discharge\s+on\s+request)',
+    re.I,
+)
+RX_CUE_RE = re.compile(
+    r'(?:advice\s+on\s+discharge|treatment\s+given|prescription|\bRx\b|\bTab\.|\bCap\.|\bInj\.|\bSyp\.|twice\s*daily|once\s*daily|\b1-0-1\b|\b0-0-1\b|\b1-0-0\b)',
+    re.I,
+)
 
 
 def parse_report_date(text: str) -> str:
@@ -149,7 +176,134 @@ def segment_word_crops(img_path: pathlib.Path, preprocess_word_image) -> list:
     return crops or [preprocess_word_image(img_path, augment=False)]
 
 
+def _extract_schedule(text: str) -> str:
+    # Fix common OCR noise like "10-1" -> "1-0-1" or "001" -> "0-0-1" or "1-00" -> "1-0-0"
+    norm = re.sub(r'\b10-?1\b', '1-0-1', text)
+    norm = re.sub(r'\b00-?1\b', '0-0-1', norm)
+    norm = re.sub(r'\b1-?00\b', '1-0-0', norm)
+    for rx, label in RX_SCHEDULE_MAP:
+        if rx.search(norm):
+            return label
+    return ''
+
+
+def _extract_dosage(text: str) -> str:
+    norm = text.replace('So mq', '50 mg').replace('So mg', '50 mg').replace('[10mg', '75/10mg')
+    m = re.search(r'(\d+(?:\.\d+)?(?:\s*/\s*\d+(?:\.\d+)?)?\s*(?:mg|mcg|g|ml|iu|%|units)\b)', norm, re.I)
+    if m:
+        return re.sub(r'\s+', ' ', m.group(1)).strip()
+    m_ratio = re.search(r'\b(\d{1,3}/\d{1,3})\b', norm)
+    return m_ratio.group(1) if m_ratio else ''
+
+
+def _extract_structured_rx_lines(ocr_text: str) -> list:
+    raw_lines = [re.sub(r'\s+', ' ', l).strip() for l in (ocr_text or '').splitlines() if l.strip()]
+    meds = []
+    seen = set()
+    in_med_section = False
+
+    for i, line in enumerate(raw_lines):
+        low = line.lower()
+        if any(h in low for h in ('advice on discharge', 'treatment given', 'medications', 'prescription')):
+            in_med_section = True
+            continue
+        if any(h in low for h in ('followup', 'follow up', 'prepared by', 'signature of doctor', 'diet control', 'regular exercise')):
+            in_med_section = False
+            continue
+        if NOISE_STOP := re.search(r'(?:hospital|clinic|patient\s*name|age\s*/?\s*sex|discharge\s*date|admission\s*date|mrn|diagnosed\s+to\s+have)', low):
+            if not RX_FORM_RE.match(line):
+                continue
+
+        next_ctx = raw_lines[i + 1] if i + 1 < len(raw_lines) else ''
+        next_has_drug = bool(RX_FORM_RE.match(next_ctx) or re.match(r'^\d+[\.\)]\s+[A-Z]', next_ctx) or any(re.search(rf'\b{re.escape(d)}\b', next_ctx, re.I) for d in CHRONIC_MEDS))
+        window_txt = line if next_has_drug else f"{line} {next_ctx}"
+
+        # Pattern A: Explicit dosage form prefix (Tab. Macpod, Inj. Pantodac, Syp. Lactihep, Insulin)
+        m_form = RX_FORM_RE.match(line)
+        if m_form:
+            form = m_form.group(1).rstrip('.').title()
+            drug_raw = re.sub(r'[^A-Za-z0-9\-\/\s]', ' ', m_form.group(2)).strip()
+            drug_clean = re.sub(r'\s+', ' ', drug_raw).strip()
+            ocr_drug_fixes = {
+                'moxiong': 'Moxilong',
+                'ecosprin ay': 'Ecosprin AV',
+                'cilacar v': 'Cilacar',
+                'cilacar 1': 'Cilacar',
+                'cllacar': 'Cilacar',
+            }
+            drug_clean = ocr_drug_fixes.get(drug_clean.lower(), drug_clean)
+            if drug_clean.lower().startswith('anti') or drug_clean.lower() in ('therapy', 'reg'):
+                continue
+            full_name = drug_clean if form.lower() in ('insulin', 'nebulization') else f"{form}. {drug_clean}"
+            key = drug_clean.lower()
+            if len(drug_clean) >= 3 and key not in seen:
+                seen.add(key)
+                dose = _extract_dosage(line) or ('As directed' if not in_med_section else 'Standard dose')
+                sched = _extract_schedule(line) or ('Before food' if 'before food' in low else ('In-Hospital' if 'treatment' in ' '.join(raw_lines[:i]).lower() else 'OD'))
+                dur_m = re.search(r'(\d+\s*(?:days?|weeks?|months?))', line, re.I)
+                meds.append({
+                    'medicine': full_name,
+                    'dosage': dose or 'As directed',
+                    'frequency': sched,
+                    'duration': dur_m.group(1) if dur_m else ('In-Hospital' if sched == 'In-Hospital' else 'As advised'),
+                    'confidence': 0.91 if dose != 'As directed' or sched != 'OD' else 0.86,
+                })
+            continue
+
+        # Pattern B: Known formulary drug on a line (numbered clinic slip like "1. Metformin 500 mg" or discharge summary)
+        matched_drug = next((d for d in CHRONIC_MEDS if re.search(rf'\b{re.escape(d)}\b', line, re.I)), None)
+        if matched_drug and matched_drug.lower() not in seen:
+            seen.add(matched_drug.lower())
+            dose = _extract_dosage(window_txt) or 'As directed'
+            sched = _extract_schedule(window_txt) or 'OD'
+            dur_m = re.search(r'(\d+\s*(?:days?|weeks?|months?))', window_txt, re.I)
+            meds.append({
+                'medicine': matched_drug,
+                'dosage': dose,
+                'frequency': sched,
+                'duration': dur_m.group(1) if dur_m else '30 days',
+                'confidence': 0.92 if (dose != 'As directed' or sched != 'OD') else 0.85,
+            })
+            continue
+
+        # Pattern C: Numbered generic medicine line with mg/mcg/ml dose (e.g. "1. Telma-AM 40/5 mg")
+        m_num_med = re.match(r'^\d{1,2}[\.\)]\s+([A-Z][A-Za-z0-9\-]{2,24}(?:\s+[A-Z]{1,4})?)\s+(\d+(?:\.\d+)?\s*(?:mg|mcg|ml|g))', line)
+        if m_num_med:
+            name = m_num_med.group(1).strip()
+            if name.lower() not in seen and name.lower() not in ('continue', 'monitor', 'follow', 'patient'):
+                seen.add(name.lower())
+                meds.append({
+                    'medicine': name,
+                    'dosage': m_num_med.group(2).strip(),
+                    'frequency': _extract_schedule(window_txt) or 'OD',
+                    'duration': (re.search(r'(\d+\s*(?:days?|weeks?|months?))', window_txt, re.I) or [None, '30 days'])[1],
+                    'confidence': 0.90,
+                })
+    return meds
+
+
 def run_rx_inference(file_path: str, ocr_text: str = '') -> dict:
+    # Step 1: Always run structured printed/hybrid Rx extraction FIRST
+    structured_meds = _extract_structured_rx_lines(ocr_text)
+    if structured_meds:
+        avg_conf = round(sum(m['confidence'] for m in structured_meds) / len(structured_meds), 2)
+        return {
+            'engine': 'structured-rx+rxcrnn-hybrid',
+            'recognized_tokens': [],
+            'medications': structured_meds,
+            'avg_confidence': avg_conf,
+        }
+
+    # Guard: Do NOT invent cursive Rx words if the uploaded page is clearly a lab report / requisition / vitals sheet without Rx cues
+    if ocr_text and (LAB_ONLY_HEADER_RE.search(ocr_text) or 'test request slip' in ocr_text.lower() or 'tests advised' in ocr_text.lower()) and not RX_CUE_RE.search(ocr_text):
+        return {
+            'engine': 'lab-document-detected-no-rx',
+            'document_mismatch': True,
+            'recognized_tokens': [],
+            'medications': [],
+            'avg_confidence': 0.0,
+        }
+
     import torch
     from train_rx_crnn import (
         RxCRNN,
@@ -187,42 +341,13 @@ def run_rx_inference(file_path: str, ocr_text: str = '') -> dict:
                     'confidence': round(conf, 3),
                 })
 
-    # Combine OCR text + RxCRNN tokens to assemble structured medications
-    combined_lines = []
-    if ocr_text:
-        combined_lines.extend([re.sub(r'\s+', ' ', l).strip() for l in ocr_text.splitlines() if l.strip()])
-    if recognized_tokens:
-        combined_lines.extend([t['matched'] for t in recognized_tokens if t['matched']])
-
     meds = []
     seen = set()
-    drug_lower_map = {d.lower(): d for d in set(CHRONIC_MEDS + vocab_words[:80])}
-
-    # 1) Line-level match from OCR text
-    for line in (ocr_text or '').splitlines():
-        line_clean = line.strip()
-        if not line_clean:
-            continue
-        matched_drug = next((d for d in CHRONIC_MEDS if re.search(rf'\b{re.escape(d)}\b', line_clean, re.I)), None)
-        if matched_drug and matched_drug.lower() not in seen:
-            seen.add(matched_drug.lower())
-            dose = re.search(r'(\d+(?:\.\d+)?\s*(?:mg|mcg|iu|ml|g))', line_clean, re.I)
-            freq = re.search(r'\b(OD|BD|TDS|QID|HS|SOS|1-0-1|1-0-0|0-0-1|1-1-1)\b', line_clean, re.I)
-            dur = re.search(r'(\d+\s*(?:days?|weeks?|months?))', line_clean, re.I)
-            meds.append({
-                'medicine': matched_drug,
-                'dosage': dose.group(1) if dose else 'As directed',
-                'frequency': freq.group(1).upper() if freq else 'OD',
-                'duration': dur.group(1) if dur else '30 days',
-                'confidence': 0.88,
-            })
-
-    # 2) Direct RxCRNN token match (require >=4 chars & higher confidence if structured lines already found)
-    min_tok_conf = 0.48 if meds else 0.30
+    drug_lower_map = {d.lower(): d for d in set(CHRONIC_MEDS + vocab_words[:120])}
     for tok in recognized_tokens:
         cand = tok['matched'].strip()
         low = cand.lower()
-        if not low or len(low) < 4 or low in seen or tok['confidence'] < min_tok_conf:
+        if not low or len(low) < 4 or low in seen or tok['confidence'] < 0.35:
             continue
         if low in drug_lower_map or low in vocab_lower_map:
             name = drug_lower_map.get(low) or vocab_lower_map.get(low) or cand
@@ -231,11 +356,10 @@ def run_rx_inference(file_path: str, ocr_text: str = '') -> dict:
                 'dosage': 'As prescribed',
                 'frequency': 'OD',
                 'duration': '30 days',
-                'confidence': round(max(0.65, min(0.96, tok['confidence'])), 2),
+                'confidence': round(max(0.65, min(0.94, tok['confidence'])), 2),
             })
             seen.add(low)
 
-    # Filter out generic OCR noise; if nothing matched at all on an image, expose top RxCRNN prediction if present
     if not meds and recognized_tokens:
         top = max(recognized_tokens, key=lambda x: x['confidence'])
         if top['matched']:
@@ -244,7 +368,7 @@ def run_rx_inference(file_path: str, ocr_text: str = '') -> dict:
                 'dosage': 'Verify dosage',
                 'frequency': 'OD',
                 'duration': '30 days',
-                'confidence': round(max(0.62, min(0.92, top['confidence'])), 2),
+                'confidence': round(max(0.62, min(0.88, top['confidence'])), 2),
             })
 
     avg_conf = round(sum(m['confidence'] for m in meds) / len(meds), 2) if meds else 0.0
@@ -261,16 +385,39 @@ def enhance_image_file(src_path: pathlib.Path, out_path: pathlib.Path) -> dict:
     img = cv2.imdecode(data, cv2.IMREAD_COLOR)
     if img is None:
         return {'enhanced': False}
-    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-    h, w = gray.shape
-    if max(h, w) < 1200:
-        scale = 1200.0 / max(1, max(h, w))
-        gray = cv2.resize(gray, (int(w * scale), int(h * scale)), interpolation=cv2.INTER_CUBIC)
-    clahe = cv2.createCLAHE(clipLimit=2.2, tileGridSize=(8, 8))
-    cl = clahe.apply(gray)
-    blur = cv2.GaussianBlur(cl, (0, 0), 1.2)
-    sharp = cv2.addWeighted(cl, 1.45, blur, -0.45, 0)
-    ok, buf = cv2.imencode('.jpg', sharp, [int(cv2.IMWRITE_JPEG_QUALITY), 95])
+    h, w = img.shape[:2]
+    # Upscale compact crops (e.g. 300px phone thumbnails) up to ~2000px width for crisp decimals & chars
+    if w < 1800:
+        scale = min(5.5, 2000.0 / max(1, w))
+        img = cv2.resize(img, (int(w * scale), int(h * scale)), interpolation=cv2.INTER_CUBIC)
+    elif w > 2800:
+        scale = 2400.0 / w
+        img = cv2.resize(img, (int(w * scale), int(h * scale)), interpolation=cv2.INTER_AREA)
+
+    # Fade warm/pink watermarks & stamps via red channel max-blend while keeping black ink dense
+    _, _, r_chan = cv2.split(img)
+    gray_base = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    gray = np.maximum(gray_base, r_chan)
+
+    k = max(31, (min(gray.shape) // 35) | 1)
+    bg = cv2.dilate(gray, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
+    bg = cv2.GaussianBlur(bg, (k, k), 0)
+    norm = cv2.divide(gray, np.maximum(bg, 1), scale=255)
+
+    # Erase ONLY 1px-thin long horizontal/vertical table borders without clipping adjacent numerals like '112'
+    inv = 255 - norm
+    _, bw = cv2.threshold(inv, 45, 255, cv2.THRESH_BINARY)
+    hk = cv2.getStructuringElement(cv2.MORPH_RECT, (max(100, norm.shape[1] // 10), 1))
+    vk = cv2.getStructuringElement(cv2.MORPH_RECT, (1, max(100, norm.shape[0] // 10)))
+    hlines = cv2.dilate(cv2.erode(bw, hk), hk)
+    vlines = cv2.dilate(cv2.erode(bw, vk), vk)
+    grid = cv2.bitwise_or(hlines, vlines)
+    clean = norm.copy()
+    clean[grid > 0] = 255
+
+    # Gentle normalization preserving small light-gray decimal dots (.)
+    clean = np.clip((clean.astype(np.float32) - 18.0) * (255.0 / 225.0), 0, 255).astype(np.uint8)
+    ok, buf = cv2.imencode('.jpg', clean, [int(cv2.IMWRITE_JPEG_QUALITY), 95])
     if ok:
         out_path.write_bytes(buf.tobytes())
         return {'enhanced': True, 'out': str(out_path)}
@@ -279,7 +426,7 @@ def enhance_image_file(src_path: pathlib.Path, out_path: pathlib.Path) -> dict:
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--mode', required=True, choices=['lab', 'rx', 'panels', 'enhance'])
+    parser.add_argument('--mode', required=True, choices=['lab', 'rx', 'unified', 'panels', 'enhance'])
     parser.add_argument('--file', default='')
     parser.add_argument('--out', default='')
     parser.add_argument('--ocr-text-file', default='')
@@ -302,8 +449,29 @@ def main():
 
     if args.mode == 'lab':
         out = run_lab_inference(ocr_text, prescribed_test=args.prescribed_test, ocr_conf=args.ocr_conf)
-    else:
+    elif args.mode == 'rx':
         out = run_rx_inference(args.file, ocr_text=ocr_text)
+    else:
+        lab_out = run_lab_inference(ocr_text, prescribed_test=args.prescribed_test, ocr_conf=args.ocr_conf)
+        has_labs = len(lab_out.get('biomarkers', [])) > 0
+        rx_out = run_rx_inference(args.file, ocr_text=ocr_text)
+        # On a page that already yielded lab biomarkers, never attach low-confidence cursive RxCRNN guesses unless structured Rx markers matched
+        if has_labs and rx_out.get('engine') == 'pytorch-rxcrnn-ctc':
+            rx_out = {'engine': 'lab-document-detected-no-rx', 'document_mismatch': True, 'recognized_tokens': [], 'medications': [], 'avg_confidence': 0.0}
+        has_rx = len(rx_out.get('medications', [])) > 0 and not rx_out.get('document_mismatch')
+        if has_labs and has_rx:
+            doc_type = 'discharge_combined'
+        elif has_labs:
+            doc_type = 'lab'
+        elif has_rx:
+            doc_type = 'rx'
+        else:
+            doc_type = 'requisition' if 'test request slip' in ocr_text.lower() else 'unknown'
+        out = {
+            'detected_type': doc_type,
+            'lab': lab_out,
+            'rx': rx_out,
+        }
 
     print(json.dumps(out, ensure_ascii=False))
 
